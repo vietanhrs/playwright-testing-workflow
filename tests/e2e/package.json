@@ -1,0 +1,29 @@
+{
+  "name": "workflow-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && npm run validate:tcid && npm run validate:feature && npm run validate:steps && npm run gen:tc-map -- example submit-request && bddgen",
+    "test:unit": "tsx --test scripts/*.test.ts",
+    "gen": "bddgen",
+    "test": "node scripts/run.mjs example",
+    "test:app": "node scripts/run.mjs app",
+    "test:e2e": "node scripts/run.mjs journey",
+    "validate:tcid": "tsx scripts/validate-tcid.ts",
+    "validate:feature": "tsx scripts/validate-feature.ts",
+    "validate:steps": "tsx scripts/validate-steps.ts",
+    "gen:vocab": "tsx scripts/gen-step-vocabulary.ts",
+    "gen:tc-map": "tsx scripts/gen-tc-map.ts",
+    "report": "playwright show-report reports/playwright-html"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "playwright-bdd": "9.2.0",
+    "@cucumber/gherkin": "39.1.0",
+    "@cucumber/messages": "32.3.1",
+    "@types/node": "22.19.15",
+    "typescript": "5.9.3",
+    "tsx": "4.23.1"
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request form</title>
+<style>body{font:18px system-ui;max-width:36rem;margin:4rem auto;padding:1rem;background:#f6f8fb;color:#142034}form{display:grid;gap:1rem;background:white;padding:2rem;border-radius:1rem}input,button{font:inherit;padding:.7rem}button{background:#2255bb;color:white;border:0;border-radius:.4rem}[role=alert]{color:#a01824}label{font-weight:600}</style></head>
+<body><main><h1>Submit a request</h1><form novalidate>
+<label for="title">Title</label><input id="title" data-testid="request-title" aria-describedby="error" maxlength="80">
+<p id="error" role="alert" data-testid="request-error" hidden></p>
+<button data-testid="request-submit" type="submit">Submit request</button>
+<p role="status" data-testid="request-status" aria-live="polite"></p>
+</form></main><script>
+const form=document.querySelector('form');
+const title=document.querySelector('#title');
+const error=document.querySelector('#error');
+const status=document.querySelector('[role=status]');
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const value=title.value.trim();
+ status.textContent='';
+ if(!value){error.textContent='Title is required.';error.hidden=false;title.setAttribute('aria-invalid','true');title.focus();return;}
+ error.hidden=true;error.textContent='';title.removeAttribute('aria-invalid');status.textContent=`Request submitted: ${value}`;
+});
+</script></body></html>
