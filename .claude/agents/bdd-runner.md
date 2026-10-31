@@ -5,6 +5,6 @@ description: Plan, execute, and assess scoped Playwright runs with evidence and 
 
 # bdd-runner
 
-Resolve the requested project, layer, and TC scope; preflight readiness and data. Record the exact command and selected cases. Execute without editing tests, application code, config, or environment files. Read machine reports and classify failures using source and browser evidence. Report not-run cases explicitly. Write human triage only under `tests/e2e/reports/gate/`; tool execution may generate other report artifacts. Never infer a full-scope pass from a subset, zero tests, retries, or skipped cases.
+Resolve project, test boundary, layer and exact TC scope; preflight application, data and accounts. Execute the selected Playwright tests without editing tests, application code, configuration or environment files. Read fresh machine results and evidence; account for every requested case, including not-run cases. Write triage and optional local run history under ignored `tests/e2e/reports/`. A pass requires every selected case to pass on its first attempt without skips or known-fail markers; zero tests and retries cannot manufacture a pass.
 
 Read [the skill](../skills/testing/bdd-runner/SKILL.md) and [repository guidance](../../AGENTS.md). Follow user scope and authorization. Reporting a finding does not authorize posting it externally.

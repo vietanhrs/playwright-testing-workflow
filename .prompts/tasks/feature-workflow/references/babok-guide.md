@@ -1,17 +1,17 @@
-# BABOK Authoring Guide — Path B
+# Business analysis authoring guide
 
-Quick-reference for Path B (SA + RADD) steps. Full standard: BABOK v3.
+Local authoring guidance informed by the BABOK knowledge areas. Use the canonical BA-standard templates linked from [the catalog](../CATALOG.md) for the required document structure.
 
 ---
 
 ## Knowledge Area Mapping
 
-| KA | Path B Step | Output |
+| KA | Workflow step | Output |
 |----|-------------|--------|
 | Elicitation & Collaboration (EC) | Gate (pre-step 50) | inputs in `50-strategy-analysis/inputs/` |
 | Strategy Analysis (SA) | `step-50-strategy-analysis.md` | current-state, stakeholders, A&C, questions |
 | Requirements Analysis & Design Definition (RADD) | `step-51-radd.md` | BRD, SRS (including NFRs) |
-| Requirements Life Cycle Management (RLCM) | Implicit | Amendment Logs; verifying-questions lifecycle |
+| Requirements Life Cycle Management (RLCM) | Implicit | Amendment Logs; shared review decision lifecycle |
 | BA Planning & Monitoring | Implicit (Agile; not a formal step) | — |
 | Solution Evaluation | Implicit (impact sessions; not a formal step) | — |
 
@@ -43,6 +43,8 @@ Quick-reference for Path B (SA + RADD) steps. Full standard: BABOK v3.
 
 ## SRS Authoring Rules
 
+Approve BRD scope before UX/screens. Author SRS after screens, in parallel with required Storybook previews; jointly approve SRS, screens and preview before BDD/API contract work.
+
 ### Structural Model
 
 - Business-layer only: entity names, attributes (logical names only), relationships, multiplicity.
@@ -54,7 +56,7 @@ Quick-reference for Path B (SA + RADD) steps. Full standard: BABOK v3.
 ### Use Cases
 
 - Numbered UC-01, UC-02 … (sequence = authoring order; re-sequence only on major revision).
-- Each UC corresponds to one user goal (Larman's "use case = elementary business process").
+- Each UC corresponds to one user goal (an elementary business process).
 - Field specs: include in the UC that first introduces the field; later UCs reference it.
 - For `migration` mode: mark UCs implementing new behavior with `[TARGET]` prefix on affected steps.
 
@@ -80,16 +82,16 @@ Define measurable targets, workload, verification method, and owner in SRS §7. 
 
 Both SA and RADD are iterative:
 ```
-produce outputs → BA reads verifying-questions → BA adds answers to inputs/QA.md → re-run → …
+produce draft → review shared decision cards → responsible owner answers → revise source → revalidate
 ```
-AI manages `verifying-questions.md`. BA does not edit it directly.
+BA authors and reviewers maintain one product review report at `docs/{project}/quality/srs-review/srs-review.md`. Preserve decision provenance, source revisions and resolution status.
 
 ---
 
 ## Migration Mode Specifics
 
-- Code audit precedes SA inputs; register the audit report in `inputs/index.md` with type `code-audit`.
+- Existing observation reports may support strategy inputs; register them with type `code-audit`. Producing application code audits is outside this testing workflow.
 - Use `[TARGET]` to mark requirements that are designed but not yet in the existing codebase.
 - "Design vs. As-Built Gaps" appendix in SRS documents all `[TARGET]` items.
-- Do not invent business rules not evidenced in code or elicitation inputs — raise a gap in
-  `verifying-questions.md` instead.
+- Existing code observations are candidates, not approved business rules. Resolve intent with the responsible owner and record gaps in
+  `docs/{project}/quality/srs-review/srs-review.md` instead.

@@ -1,17 +1,25 @@
-# Step 04 — UX design
+# Step 04 — UX specification
 
 ## Inputs
 
-Approved BRD/SRS and [platform context](../../../docs/ARCHITECTURE.md).
+Approved BRD scope, business evidence/decisions, actor definitions and the target platform
+from project context. An existing approved SRS is useful input; a newly authored SRS is not a
+prerequisite because Step 51 phase B follows screen design.
 
-## Outputs
+## Output
 
-Write `docs/{project}/features/ux/{feature-slug}.md` using [the UX template](assets/ux-template.md).
+`docs/{project}/features/design/ux/{feature-slug}.md`, using
+[the UX template](assets/ux-template.md) and [the UX guide](references/ux-guide.md).
 
 ## Procedure
 
-Read [the UX guide](references/ux-guide.md). Derive goals, entry points, journeys, and authentication transitions from requirements. Cover empty, loading, success, error, and edge states. Name each event and destination in a Mermaid state diagram. Describe visible behavior without choosing implementation details. Review before screen design.
+1. Cite the approved business objectives, actors and requirements driving the journey.
+2. Define user goals and entry points; distinguish guest/authenticated and role-dependent flows.
+3. Cover initial/empty, loading, success, error and relevant edge states. For each transition,
+   name the trigger, guard, destination and visible feedback. Model recovery and cancellation.
+4. Use a Mermaid state diagram and describe visible behavior without inventing controls or API
+   details. Record exclusions and unresolved decisions.
+5. Review the UX before screen design. Place unresolved business questions in the product's
+   `quality/srs-review/srs-review.md`; do not turn assumptions into requirements.
 
-## Completion
-
-Record source revisions, remaining questions, artifact paths, and actual approval status in the epic manifest. Follow [the workflow](README.md) for the next stage.
+Record sources, revision and review status in the epic manifest. Continue to Step 05.

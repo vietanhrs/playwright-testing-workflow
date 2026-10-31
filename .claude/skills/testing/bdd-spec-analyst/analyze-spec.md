@@ -1,8 +1,8 @@
 # Skill: evaluate the spec (6 quality dimensions)
 
 Applied **while filling the charter** (`write-charter.md`), not as a separate pass.
-Each dimension is a lens; a shortfall on any lens for a charter cell → a `BUG-SPEC-*`
-(type below) recorded via `spec-issue-reporter.md`. Format-agnostic — you judge the
+Each dimension is a lens; a shortfall on any lens for a charter cell becomes a `QD-*`
+decision or `TS-*` correction recorded via [the shared review method](spec-review-report.md). You judge the
 *content*, never expected section numbers.
 
 ## The 6 dimensions → issue types
@@ -38,16 +38,16 @@ filter/search · list · file · network · action · i18n · navigation), the s
 - **Boundary:** the exact threshold ("> 3 days" must say whether 3 is included).
 - **Error/edge (§6):** each invalid input / denied permission / system failure has a stated observable result.
 
-### C. UI/UX mockup (UI-facing features) — REQUIRED
-- A UI-facing feature must ship a **UI/UX mockup, preferably as HTML** (a renderable
-  prototype), or at least an image/Figma that shows **layout · every element · each state
-  (empty / loading / error / disabled) · exact labels & copy**.
-- **No mockup for a UI feature → `MISSING`, Level A** — without it you cannot enumerate the
-  elements to assert, ground stable locators (role/label on web, ValueKey/semantics on
-  mobile), pin the exact oracle text, or see the states to cover. HTML is preferred because
-  it carries the real states and copy a static description omits.
-- Record the mockup in charter §7 (`UI/UX mockup:` line); its absence **is** the finding.
-- Purely functional / API-only features: N/A (note it, don't flag).
+### C. Storybook preview and interface contract
+- Each screen has Storybook stories for its applicable empty, loading, error, disabled,
+  populated and success states. Record source story file, stable story IDs and screen mapping.
+- Missing required preview coverage is a `MISSING` finding with the specific unreviewable
+  state and test impact. A static image alone cannot demonstrate interactions or state changes.
+- Screen §13 defines the selectors consumed by stories and Page Objects. Missing selector
+  contracts are reported to the screen owner; test writers do not invent their own contract.
+- List frontend API operations and their approved request/response contracts. A business AC can
+  be designed before a technical contract is completed only if its outcome is already grounded;
+  unresolved operation shapes remain a step-implementation prerequisite.
 
 ### D. Observability belongs to Testability, not here
 An outcome with no observable form (UI/API/DATA/NOTIF) is `UNTESTABLE`, not MISSING —
@@ -60,24 +60,27 @@ file it under Testability.
 2. **Run each claim through the 6 dimensions + the Completeness checklist above.** A claim
    that passes fills its charter cell cleanly; one that fails leaves the cell blank/partial
    + emits a finding. Also walk the checklist top-down independent of the claims (catalog
-   groups, mockup, per-element rules) so an element the spec never mentions at all is still
+   groups, Storybook states, per-element rules) so an element the spec never mentions at all is still
    caught — absence is the commonest, easiest-to-miss gap.
 3. **Prefer the sharpest lens.** If a rule is both vague and untestable, file it under the
    dimension that most blocks test design (usually Testability > Completeness > the rest).
 4. **Cross-source consistency:** when two linked specs (or the issue vs a linked doc) say
    different things, that is `CONTRADICTORY` — quote **both** and ask which is authoritative.
-   (Do not cross-check against the repo's *existing* `docs/<project>` SRS — out of scope by
-   decision; only the issue and the specs it links are in play.)
+   Include the existing project SRS even when the ticket did not link it. Use the cases in
+   [read-sources](read-sources.md): agreement, conflict, new requirement or absent SRS.
+5. **Risk cross-check:** apply [risk mapping](risk-map.md). Consult the business review's
+   [dimensions](../bdd-ba/srs-review.md) for source/decision conflicts, without claiming a
+   full requirements review when only this feature was examined.
 
 ## Quality bar (from `_shared/no-fake-finding.md`)
 - Every finding **quotes** the exact location and names **one concrete test-impact**.
-- Missing info → an `OQ-*` (question for BA/PO), never an invented rule you then flag.
+- Missing info → a `QD-*` question for the responsible owner, never an invented rule you then flag.
 - Blocking (Level A) only when test design truly cannot proceed. Don't inflate a nit.
 
-## Severity → blocking level (used by the BA digest)
+## Severity → blocking level (used by the shared report)
 - **A — blocking** 🔴: no oracle derivable / a contradiction / an unenumerable case →
   `bdd-feature-writer` cannot write the scenario. (types UNTESTABLE, CONTRADICTORY, and
   MISSING/AMBIGUOUS/DATA when they remove the oracle.)
-- **B — clarify** 🟠: the AC is writable but a value/branch is unconfirmed — a `# 🔎-PENDING`
-  would carry into the feature until answered.
+- **B — clarify** 🟠: grounded ACs can be written but another value/branch needs confirmation.
+  Keep that undecided behavior in the report; no pending-oracle exemption permits guessed tests.
 - **C — minor** 🟡: wording / traceability nit; does not block a scenario.

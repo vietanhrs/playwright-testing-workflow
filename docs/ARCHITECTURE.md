@@ -1,17 +1,21 @@
-# Architecture and environment contract
+# Test environment binding
 
-Status: TEMPLATE. Record the target application's actual stack; this workflow does not prescribe it.
+This retained filename is a configuration worksheet for the testing workflow. It does not
+require a technical design document or prescribe the host application's architecture.
 
 | Concern | Record during adoption |
 |---|---|
-| Platforms | Supported browsers, devices, breakpoints, accessibility expectations |
-| Source layout | Frontend, API, shared components, generated code |
-| Startup | Exact commands, working directories, readiness URL, ports |
-| Data | Seed/reset procedure, synthetic accounts, worker isolation |
-| Authentication | Login mechanism and per-role fixture policy |
-| APIs | Hand-maintained versus generated contracts and source of truth |
-| Quality commands | Existing lint, typecheck, unit, build, and migration commands |
-| Test environment | Base URL supplied by environment; never commit credentials |
+| Frontend | Existing framework, package manager and relevant source/component folders |
+| Browsers | Supported browsers, devices, breakpoints and locale/timezone assumptions |
+| Application readiness | Startup owner, command, working directory, base URL and readiness signal |
+| Storybook | Framework adapter, story glob, start/build command and approved story IDs |
+| Contract ownership | Authoritative API definition, revision, operation IDs, errors and generated/maintained ownership |
+| Service boundary | Dependencies live versus mocked in each scope; stub responses cite the contract |
+| Data lifecycle | Synthetic seed/reset, role accounts, cleanup and worker isolation |
+| Authentication | Login/session setup and signed-out fixture behavior |
+| Configuration | Environment variable names; values/secrets remain local or in CI |
+| Review/execution | Exact commands, requested TC set, evidence directory and retention |
 
-Harness stack: TypeScript, Playwright, playwright-bdd. Default browser: Chromium.
-The included example starts on loopback port 4173 and needs no backend or account.
+The sample serves a disposable in-memory request API and form on loopback port 4173.
+Storybook runs separately on port 6006 and performs no API calls. The API has no database,
+authentication, or external dependencies; its results demonstrate this local boundary only.

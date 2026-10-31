@@ -9,3 +9,7 @@ playwright-report/
 .auth/
 *.log
 .DS_Store
+storybook-static/
+.storybook-cache/
+__pycache__/
+*.pyc

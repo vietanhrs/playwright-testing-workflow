@@ -1,43 +1,45 @@
-# Gate Report — {feature-slug}
+# Frontend test gate — {feature-slug}
 
-Status: Draft
+Status: {draft / generated / reviewed} · Run ID: {id} · Revision: {commit or working-tree fingerprint}
 
-## Run id
+## Execution boundary
 
-{Supply sourced content or an explicit gap.}
+| Field | Recorded value |
+|---|---|
+| Command and working directory | {exact command, project/feature filter} |
+| Target | {application / Storybook; non-secret base URL} |
+| API mode / contract | {mocked / live / none; contract revision or N/A reason} |
+| Browser, viewport and environment | {actual values} |
+| Source / test / preview revisions | {revisions} |
+| Selected TC IDs / count | {ids and count; requested versus discovered} |
+| Start / end | {timestamps} |
 
-## Command
+## Machine result
 
-{Supply sourced content or an explicit gap.}
+| Passed | Failed | Skipped | Not run / interrupted | Retried / flaky | Selected |
+|---|---|---|---|---|---|
+| {count} | {count} | {count} | {count} | {count} | {count} |
 
-## Environment
+Machine verdict: {PASS / FAIL / NOT RUN}; process exit code: {code or unavailable reason}.
+Preserve the reporter's machine result. A strict passing gate requires selected tests to exist,
+run and pass without skips, interruption or retries; report unsupported checks as not run.
+Do not convert a human exception into a machine pass.
 
-{Supply sourced content or an explicit gap.}
+## Evidence
 
-## Selected tc ids/count
+| Artifact | Path / run reference | Availability / missing reason |
+|---|---|---|
+| Machine gate / result JSON | {path} | {status} |
+| HTML report | {path} | {status} |
+| Screenshots / trace / logs | {TC-specific paths} | {status or reason} |
+| Requirement coverage and TC map | {paths and generation revision} | {status} |
+| Triage / bug report | {path} | {status or none} |
 
-{Supply sourced content or an explicit gap.}
+## Scope and disposition
 
-## Pass/fail/not-run/retry counts
+[Excluded or unrun requirements/risks, approved exclusion references, unresolved findings and
+owner roles. State what a Storybook target or mocked API proves and leaves untested. Coverage
+inventory and execution counts are separate facts.]
 
-{Supply sourced content or an explicit gap.}
-
-## Machine verdict
-
-{Supply sourced content or an explicit gap.}
-
-## Evidence paths
-
-{Supply sourced content or an explicit gap.}
-
-## Excluded scope
-
-{Supply sourced content or an explicit gap.}
-
-## Unresolved findings
-
-{Supply sourced content or an explicit gap.}
-
-## Responsible approval
-
-{Supply sourced content or an explicit gap.}
+Responsible review: {role, decision, date, evidence}. This report ends the testing workflow;
+it does not authorize application changes, publication or release.

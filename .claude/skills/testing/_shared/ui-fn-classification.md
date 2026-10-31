@@ -16,8 +16,8 @@ permissions/RBAC outcomes, computed results, side effects.
 
 ## Deciding
 - Ask: *if the pixels were perfect but the behaviour wrong, would this scenario
-  still pass?* If yes → it is testing behaviour → `@fn`. If the scenario is only
-  satisfied by correct rendering → `@ui`.
+  still pass?* If yes, its primary oracle is presentation → `@ui`. If the wrong
+  behavior would fail an assertion about data, permissions or side effects → `@fn`.
 - A scenario that meaningfully asserts both can be split; if kept together, tag
   by its primary oracle.
 

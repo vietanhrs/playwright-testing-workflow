@@ -1,4 +1,4 @@
-<!-- Template Reference: Screen-spec | Version: 2.0 -->
+<!-- Template Reference: Screen-spec | Version: 3.0 -->
 <!-- Requires an approved UX Spec (Step 04) for the same feature before writing this. -->
 
 # Screen: [ScreenName]
@@ -13,17 +13,26 @@
 | Epic    | [Epic ID]      |
 | Feature | [Feature Name] |
 | Author  | [Author Name]  |
-| Date    | DD.MM.YYYY     |
+| Date    | YYYY-MM-DD     |
 
 ---
 
-Omit a section below only if it genuinely does not apply — mark it `N/A` with one sentence
+Omit a section below only if it does not apply — mark it `N/A` with one sentence
 explaining why, rather than dropping it silently. See
 [references/screen-guide.md](../references/screen-guide.md) for the full authoring rules.
 
 ## 1. Purpose
 
-[One paragraph: what the screen does and what it owns.]
+[One paragraph: what the screen does and what it owns. Cite the BRD objective and UX state.]
+
+| Design trace | Source / revision |
+|---|---|
+| UX journey and states | `docs/{project}/features/design/ux/{feature-slug}.md` |
+| SRS use cases and rules | `docs/{project}/features/srs/SRS.md` — IDs, or pending during initial screen drafting |
+| Storybook preview | `docs/{project}/features/design/storybook.md` — story IDs/states, or pending until Step 05a |
+
+SRS and Storybook links must be resolved before joint approval. A draft link is not evidence
+that a story or acceptance rule already exists.
 
 ## 2. Dependencies
 
@@ -56,9 +65,10 @@ explaining why, rather than dropping it silently. See
 ## 6. State Machine Spec
 
 > **State = display state of a widget, NOT of the screen.** A screen normally has multiple
-> state machines — one `####` subsection per stateful widget. Only declare a machine when
-> the widget has more than 3 states AND gates a business invariant; skip/mark `N/A`
-> otherwise (see [references/screen-guide.md](../references/screen-guide.md) §3).
+> state machines — one `####` subsection per stateful widget. Declare a machine whenever
+> state or transitions affect a business invariant, even if it has only two states.
+> Simple presentational states may use a table in §8 with an explicit rationale here
+> (see [references/screen-guide.md](../references/screen-guide.md) §3).
 >
 > **Widget name here must exactly match the widget's subsection name in §7.**
 
@@ -88,22 +98,24 @@ State machine for `[WidgetName]` — display state of this widget only. Layout: 
 
 ##### Transitions
 
-| Current state | Event | Next state | Notes |
-|---|---|---|---|
-| `Loading` | `[DataReceived]` | `[WidgetName]Loaded` | populate display data |
-| `Loading` | `ApiErrorReceived` | `Error` | |
+| Current state | Event | Guard | Next state | Visible result / side effect |
+|---|---|---|---|---|
+| `Loading` | `[DataReceived]` | Response is valid | `[WidgetName]Loaded` | Populate display data |
+| `Loading` | `ApiErrorReceived` | — | `Error` | Show the approved recovery action |
+
+[Add invalid/forbidden transitions, duplicate actions and recovery when relevant.]
 
 <!-- Repeat #### [WidgetName] block per stateful widget. -->
-<!-- If no widget has > 3 states gating a business invariant, delete the block above and mark:
-## 6. State Machine Spec — N/A (rationale: no widget on this screen has > 3 states gating a business invariant) -->
+<!-- If no widget has state affecting a business invariant, replace the block with N/A
+and explain how §8 covers the remaining presentational states. -->
 
-> **Data-change filter.** Include only transitions that mutate business data or trigger a
-> side-effect (API call, navigation, form submission). Omit pure UX transitions — hover,
-> focus, tooltip open/close, presentational expand/collapse — document those in §8 instead.
+> **Behavior filter.** Include transitions that affect business data, permitted actions,
+> visible loading/error/recovery or side effects (API call, navigation, submission).
+> Pure presentational transitions — hover, focus, tooltip open/close — belong in §8.
 >
-> **SubmitFlow handoff.** If the screen submits data, the state machine stops at the trigger
-> state (e.g. `ReadyToSubmit`). Do not redeclare Submitting/Success/Error — those belong to
-> the shared submit-flow component. Declare only the trigger event and payload.
+> **Shared submit handoff.** Delegate Submitting/Success/Error only if a documented shared
+> component owns them. Link its contract and trigger payload. Otherwise specify submission,
+> duplicate prevention, success and failure/recovery here; do not assume a shared component exists.
 
 ## 7. Display Rules
 
@@ -119,7 +131,7 @@ State machine for `[WidgetName]` — display state of this widget only. Layout: 
 
 > Read the UX Spec's Platforms section first. Desktop-only / mobile-only → mark `N/A` +
 > rationale. Flexible / not specified → enumerate breakpoints below, naming them from
-> `docs/{project}/components/design.md`'s `## Breakpoints` section — never an inline pixel
+> `docs/{project}/features/design/components/design.md`'s `## Breakpoints` section — never an inline pixel
 > value (see [references/screen-guide.md](../references/screen-guide.md) §7).
 
 | Breakpoint | Layout change |
@@ -164,7 +176,7 @@ filtered out of §6.]
 
 ## 9. Number Formatting
 
-See `docs/{project}/components/design.md` (Typography — Numbers, dates, currency).
+See `docs/{project}/features/design/components/design.md` (Typography — Numbers, dates, currency).
 [Add a pointer to any relevant specific rule; do not define format rules inline.]
 
 ## 10. Design Tokens
@@ -196,8 +208,9 @@ See `docs/{project}/components/design.md` (Typography — Numbers, dates, curren
 > Mandatory for web. Mobile: `N/A`. Immutable, stable, kebab-case, business-keyed (name the
 > element by its role in the business flow, not by its visual style or position) — see
 > [references/screen-guide.md](../references/screen-guide.md) §8. This matrix is the
-> contract Gate 3 implementation and Gate 2 test steps both build against; neither invents
-> its own testids.
+> contract Storybook stories, application bindings and test steps consume. Proposed selectors
+> must be marked `[TARGET]` until confirmed in the chosen test target. Do not claim an existing
+> selector without evidence, or invent a second selector in test code.
 
 | Element | Category | `data-testid` | Dynamic suffix / notes |
 |---|---|---|---|
@@ -232,11 +245,11 @@ See `docs/{project}/components/design.md` (Typography — Numbers, dates, curren
 ## 15. Heuristic Check
 
 > One row per usability heuristic. See [references/screen-guide.md](../references/screen-guide.md)
-> §Heuristic Check for how each maps onto a text-only spec. `N/A` on #8 always applies (visual
-> judgment, not assessable at spec stage). `N/A` on #10 requires stating which of the two
-> reasons applies (genuinely not needed vs. deferred — log deferrals to the help backlog).
+> §5 for review evidence. During text-only drafting, mark visual checks pending; assess them
+> against the required Storybook preview before joint approval. Record the story/state and viewport.
+> Use `N/A` only with a reason; deferred help is a gap with an owner, not an automatic pass.
 
-| # | Heuristic | Pass / N/A / Gap | Justification |
+| # | Heuristic | Pass / N/A / Gap / Pending | Evidence and justification |
 |---|---|---|---|
 | 1 | Visibility of system status | | |
 | 2 | Match system/real world | | |
@@ -245,7 +258,7 @@ See `docs/{project}/components/design.md` (Typography — Numbers, dates, curren
 | 5 | Error prevention | | |
 | 6 | Recognition not recall | | |
 | 7 | Flexibility/efficiency (shortcuts) | | |
-| 8 | Aesthetic/minimalist | N/A | Visual judgment — not assessable at spec stage |
+| 8 | Aesthetic/minimalist | Pending | Record Storybook story/state and viewport at preview review |
 | 9 | Error recovery | | |
 | 10 | Help/documentation | | |
 
@@ -256,4 +269,7 @@ See `docs/{project}/components/design.md` (Typography — Numbers, dates, curren
 | Document Type | Name / Link                | Notes                  |
 |----------------|-----------------------------|--------------------------|
 | UX Spec        | [Link to corresponding UX Spec] | Step 04 — mandatory |
-| Epic Tracker   | [Link to epic ticket]      | Original ticket for the feature |
+| SRS | [Link to applicable UC/BR IDs] | Required by joint approval |
+| Storybook | [Link to preview map and story IDs] | Required by joint approval |
+| Epic manifest | [Link to local epic manifest] | Scope and approval record |
+| External tracker | [Optional link] | Only when the project uses one |

@@ -1,13 +1,14 @@
-<!-- Read this file before opening any other input.
-     Each `type` maps to a reading strategy:
-     .prompts/tasks/feature-workflow/references/read-{type}.md
+# Input index — Requirements analysis
 
-     Type is optional. Leave it blank to read the file as free-form (no structured strategy).
+Read this index before source material. Paths resolve relative to this file unless explicitly
+repo-relative. Type codes map to `.prompts/tasks/feature-workflow/references/read-{type}.md`;
+leave type blank for free-form evidence. Keep instructions (GUIDE/PUBLISH) outside this table.
+Where a stage has `formulas.md`, its guide reads it directly.
 
-     RADD inputs supplement SA outputs. Common additions here:
-     - QA.md (type: qa) — BA answers to verifying-questions
-     - Wireframes or mockups (type empty — free-form)
-     - Refined formula definitions (type empty) -->
+| File | Type | Revision / date | Source / owner role | Approval status | Purpose / notes |
+|---|---|---|---|---|---|
 
-| File | Type | Notes |
-|------|------|-------|
+Phase A: business evidence and strategy findings. Phase B: approved BRD scope, UX and screen designs; Storybook stories progress in parallel.
+
+BRD/SRS/UX/screens/Storybook remain canonical project documents; register links to them here,
+not duplicate copies. Questions and answers join the shared SRS review report.

@@ -1,39 +1,46 @@
 # Template and reference catalog
 
-All required method guidance is local. Placeholder paths inside templates name artifacts to create during adoption.
+All guidance is local. Placeholder destinations are instantiated during adoption; canonical
+paths follow [the path guide](references/path-rule.md). Keep one authoritative copy of each artifact.
 
-## Templates
+## Canonical BA and analysis templates
 
+- [brd](../../../.claude/skills/ba-doc-standard/templates/brd-template.md)
+- [srs](../../../.claude/skills/ba-doc-standard/templates/srs-template.md)
+- [srs-review](../../../.claude/skills/ba-doc-standard/templates/srs-review-template.md)
+- [charter](../../../.claude/skills/ba-doc-standard/templates/charter-template.md)
+- [risk-map](../../../.claude/skills/ba-doc-standard/templates/risk-map-template.md)
+- [project-conventions](../../../.claude/skills/ba-doc-standard/templates/project-conventions-template.md)
+
+## Workflow templates
+
+- [api-contract-template](assets/api-contract-template.md)
 - [bp-template](assets/bp-template.md)
 - [br-from-customer-template](assets/br-from-customer-template.md)
 - [br-from-market-sizing-template](assets/br-from-market-sizing-template.md)
 - [br-from-market-template](assets/br-from-market-template.md)
-- [brd-template](assets/brd-template.md)
 - [bs-template](assets/bs-template.md)
 - [bug-report-template](assets/bug-report-template.md)
-- [charter-template](assets/charter-template.md)
 - [component-template](assets/component-template.md)
+- [coverage-map-template](assets/coverage-map-template.md)
 - [gate-report-template](assets/gate-report-template.md)
-- [impl-seed-template](assets/impl-seed-template.md)
-- [mockup-index-template](assets/mockup-index-template.md)
 - [review-report-template](assets/review-report-template.md)
 - [screen-flow-template](assets/screen-flow-template.md)
 - [screen-template](assets/screen-template.md)
-- [spec-issues-template](assets/spec-issues-template.md)
-- [srs-template](assets/srs-template.md)
+- [storybook-preview-template](assets/storybook-preview-template.md)
 - [strategy-template](assets/strategy-template.md)
-- [tdd-template](assets/tdd-template.md)
 - [ux-template](assets/ux-template.md)
 
 ## References
 
+- [api-contract-guide](references/api-contract-guide.md)
 - [babok-guide](references/babok-guide.md)
 - [bp-guide](references/bp-guide.md)
 - [bpmn-uml-guide](references/bpmn-uml-guide.md)
 - [br-guide](references/br-guide.md)
 - [bs-guide](references/bs-guide.md)
-- [impl-seed-guide](references/impl-seed-guide.md)
-- [mockup-guide](references/mockup-guide.md)
+- [coverage-guide](references/coverage-guide.md)
+- [path-rule](references/path-rule.md)
 - [plantuml-generation](references/plantuml-generation.md)
 - [read-assumptions-constraints](references/read-assumptions-constraints.md)
 - [read-brd](references/read-brd.md)
@@ -46,6 +53,6 @@ All required method guidance is local. Placeholder paths inside templates name a
 - [read-srs](references/read-srs.md)
 - [screen-guide](references/screen-guide.md)
 - [slug-rule](references/slug-rule.md)
-- [tdd-guide](references/tdd-guide.md)
+- [storybook-guide](references/storybook-guide.md)
 - [usecase-diagram](references/usecase-diagram.md)
 - [ux-guide](references/ux-guide.md)

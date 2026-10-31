@@ -1,15 +1,14 @@
-<!-- Read this file before opening any other input.
-     Each `type` maps to a reading strategy:
-     .prompts/tasks/feature-workflow/references/read-{type}.md
+# Input index — Business processes
 
-     To add a new file: create the read-{type}.md strategy first, then add a row here.
-     To see all valid types: list the read-*.md files in that references/ folder.
+Read this index before source material. Paths resolve relative to this file unless explicitly
+repo-relative. Type codes map to `.prompts/tasks/feature-workflow/references/read-{type}.md`;
+leave type blank for free-form evidence. Keep instructions (GUIDE/PUBLISH) outside this table.
+Where a stage has `formulas.md`, its guide reads it directly.
 
-     NEVER list GUIDE.md or PUBLISH.md here — they are operational files, not inputs.
-     GUIDE.md governs how to run this step. PUBLISH.md is a post-approval lifecycle action.
-     Listing either would cause the AI to treat them as source material during step execution.
+| File | Type | Revision / date | Source / owner role | Approval status | Purpose / notes |
+|---|---|---|---|---|---|
 
-     formulas.md is read directly by GUIDE.md's Formula Handling section — do not list it here either. -->
+The approved solution, source operational rules, actor responsibilities, research and calculation definitions.
 
-| File | Type | Notes |
-|------|------|-------|
+BRD/SRS/UX/screens/Storybook remain canonical project documents; register links to them here,
+not duplicate copies. Questions and answers join the shared SRS review report.

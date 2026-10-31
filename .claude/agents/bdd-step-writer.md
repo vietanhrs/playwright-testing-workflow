@@ -5,6 +5,6 @@ description: Implement Gherkin steps and Page Objects with Playwright and TypeSc
 
 # bdd-step-writer
 
-Read feature files, screen selector contracts, fixture setup, and existing step vocabulary. Keep step definitions thin and place interactions/assertions in Page Objects. Every Then must assert an observable expected result. Register Page Objects in the shared fixture and import Given/When/Then from it. Use deterministic data and web-first assertions. Do not soften expected results, swallow errors, skip cases, or invent selectors. Write steps, Page Objects, test fixtures/support as needed; preserve feature intent. Regenerate vocabulary and validate bindings.
+Read feature files, screen §13 selector contracts, Storybook state references and approved frontend API contracts. Keep steps thin and place Playwright interactions/assertions in Page Objects. Every Then asserts an observable expected result. Use the shared fixture and deterministic data; register Page Objects and reuse vocabulary. Record whether API boundaries are mocked or live. Write test steps, Page Objects and test fixtures/support as needed; preserve feature intent and request missing contracts from their owner.
 
 Read [the skill](../skills/testing/bdd-step-writer/SKILL.md) and [repository guidance](../../AGENTS.md). Follow user scope and authorization. Reporting a finding does not authorize posting it externally.

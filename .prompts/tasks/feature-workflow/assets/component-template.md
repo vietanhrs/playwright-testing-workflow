@@ -1,47 +1,53 @@
-# Component — {feature-slug}
+# Component — {component-slug}
 
-Status: Draft
+Status: Draft · Owner role: {role} · Revision/date: {revision / YYYY-MM-DD}
 
-## Purpose
+## Purpose and sources
 
-{Supply sourced content or an explicit gap.}
+[Responsibility; approved UX/screen/UC/BR references. Exclusions and unresolved decisions.]
 
-## Callers
+## Callers and composition
 
-{Supply sourced content or an explicit gap.}
+| Screen / component | Purpose | Parameters / owned state |
+|---|---|---|
+| {source path and anchor} | {purpose} | {contract} |
 
-## Inputs/outputs
+## Inputs and observable outputs
 
-{Supply sourced content or an explicit gap.}
+| Prop / callback / event | Type / allowed values | Default / required | Observable behavior |
+|---|---|---|---|
+| {name} | {contract shape} | {rule} | {user-visible result or emitted event} |
 
-## State ownership
+## State ownership and transitions
 
-{Supply sourced content or an explicit gap.}
+[Separate component-owned state from parent-owned state. Link delegated contracts.]
 
-## States/transitions
+| State | Trigger / guard | Next state | Visible result / emitted event |
+|---|---|---|---|
+| {state} | {event and condition} | {state} | {approved result} |
 
-{Supply sourced content or an explicit gap.}
+Include loading, empty, invalid, disabled, success, error and recovery when applicable. Specify
+invariants and forbidden transitions; do not assume shared submission behavior exists.
 
-## Display/interaction
+## Display, interaction and accessibility
 
-{Supply sourced content or an explicit gap.}
+[Layout and semantic tokens; labels; validation timing; keyboard/focus; dismissal and return
+focus; responsive behavior; assistive-technology feedback. Cite shared design rules.]
 
-## Accessibility
+## Selectors and Storybook states
 
-{Supply sourced content or an explicit gap.}
+| Element / state | `data-testid` or reference to screen §13 | Story ID | Fixture / expectation |
+|---|---|---|---|
+| {element/state} | {stable selector; mark proposed values TARGET} | {story ID} | {expected behavior} |
 
-## Selectors
+Use `docs/{project}/features/design/storybook.md` as the preview index. SRS and tests
+reference the component's existing selector contract rather than inventing alternate IDs.
 
-{Supply sourced content or an explicit gap.}
+## Tracking and dependencies
 
-## Tracking
+[Approved event/payload contracts, or N/A with a reason. Shared components, design tokens and
+API contract references where applicable. No credentials or private data in examples.]
 
-{Supply sourced content or an explicit gap.}
+## Review
 
-## Invariants
-
-{Supply sourced content or an explicit gap.}
-
-## Dependencies
-
-{Supply sourced content or an explicit gap.}
+[Open issues, reviewer role, source revisions, story evidence and actual approval status.]

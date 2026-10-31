@@ -34,7 +34,7 @@ When reading a file of type `market-sizing`, extract in this order:
 ## Notes
 
 - A figure with no source or date is not usable as a confirmed fact — extract it but raise a
-  gap in `verifying-questions.md` (Type: Data Gap) rather than treating it as settled.
+  gap in `docs/{project}/quality/srs-review/srs-review.md` (Type: Data Gap) rather than treating it as settled.
 - If the source has no demand-side/primary-research section at all, note that gap explicitly —
   an absent signal is itself a finding, not something to silently skip.
 - Do not recompute or reconcile TAM/SAM/SOM math yourself — extract the source's numbers and

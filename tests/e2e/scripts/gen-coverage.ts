@@ -1,0 +1,17 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, records } from './lib/features.js';
+import { buildCoverage, escapeHtml } from './lib/coverage.js';
+const [project, ...options] = process.argv.slice(2);
+if (!project || !/^[a-z0-9][a-z0-9-]*$/.test(project) || options.some(o => o !== '--require-complete')) throw new Error('Usage: gen:coverage -- <project> [--require-complete]');
+const coverage = buildCoverage(records(), project);
+const dir = path.join(ROOT, 'docs', project, 'quality/coverage');
+fs.mkdirSync(dir, { recursive: true });
+const summary = `${coverage.covered}/${coverage.total} conditions have explicit scenario references; ${coverage.gaps} gaps.`;
+const caveat = 'Explicit links show authored test coverage, not execution success or proof that assertions exercise the condition. The reviewer must check meaning. Excluded scenarios do not cover conditions. API coverage is separate.';
+const table = coverage.rows.map(row => `| ${row.id} | ${row.status} | ${row.tests.join(', ') || '—'} | ${row.excluded.join(', ') || '—'} | ${row.source} |`).join('\n');
+fs.writeFileSync(path.join(dir, 'coverage.md'), `# Condition coverage — ${project}\n\nGenerated from SRS condition IDs and scenario # srs_ref comments.\n\n${summary}\n\n${caveat}\n\n| Condition | State | TC IDs | Excluded TC IDs | Source |\n|---|---|---|---|---|\n${table}\n`);
+const rows = coverage.rows.map(row => `<tr><td>${escapeHtml(row.id)}</td><td>${row.status}</td><td>${escapeHtml(row.tests.join(', ') || '—')}</td><td>${escapeHtml(row.description)}</td></tr>`).join('');
+fs.writeFileSync(path.join(dir, 'coverage-review.html'), `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Condition coverage — ${escapeHtml(project)}</title><style>body{font:16px system-ui;max-width:1200px;margin:3rem auto;padding:0 1rem;color:#17243b}table{border-collapse:collapse;width:100%}td,th{padding:.8rem;text-align:left;border:1px solid #ccd5e2}th{background:#eef3fa}p{line-height:1.6}</style><h1>Condition coverage — ${escapeHtml(project)}</h1><p>${escapeHtml(summary)}</p><p>${escapeHtml(caveat)}</p><table><thead><tr><th>Condition</th><th>State</th><th>TC IDs</th><th>Source condition</th></tr></thead><tbody>${rows}</tbody></table></html>\n`);
+console.log(summary);
+if (options.includes('--require-complete') && coverage.gaps) process.exitCode = 1;

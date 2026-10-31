@@ -1,50 +1,76 @@
 # Screen specification guide
 
-The local [screen template](../assets/screen-template.md) is the canonical 15-section contract.
-No external process repository is needed.
+The [screen template](../assets/screen-template.md) is the canonical 15-section contract.
+Draft screens after UX, then review them with the SRS and required Storybook preview.
 
-## Component audit
+## 1. Component audit
 
-Read existing component specs and the project's design rules. Reuse, extend, or create each
-component deliberately; record dependencies and shared versus screen-owned state. For an existing
-application, read its actual source for literal UI copy and existing selectors. Keep observed
-behavior and approved target behavior distinct. Discrepancies become issues, not silent rewrites.
+Read documented shared components and project design rules. Decide which components are reused,
+extended or newly specified. Record callers, inputs and state ownership. An existing component
+or selector inventory may provide observed facts, but observations do not approve behavior.
+Use approved requirements/design decisions as the source of expected outcomes; discrepancies
+join `docs/{project}/quality/srs-review/srs-review.md`.
 
-## State machines
+## 2. Authoring order and source links
 
-Model a widget when its states or transitions affect a business invariant. List current state,
-event, guard, next state, visible outcome, and side effect. Include forbidden transitions,
-loading/error/recovery, authentication changes, and duplicate submission. Simple purely visual
-interactions belong in interaction rules. A shared submit component may own submitting/success/error
-only when that component and its contract actually exist; otherwise specify them on the screen.
+Read the approved BRD scope and UX states first. Populate all 15 screen sections, marking an
+inapplicable section N/A with a reason. Draft SRS/Storybook links may initially be pending;
+resolve UC/BR IDs and preview story IDs before joint approval. Avoid copying shared component
+contracts into each caller. A reusable drawer/modal has its own spec and parameter list.
 
-## Display and interaction rules
+## 3. State machines
 
-Cover every UX state. Specify exact copy, visibility, enablement, formatting, empty values,
-validation timing, keyboard behavior, focus, dismissal, and data changes. Name responsive
-breakpoints from project design rules. Link any calculation to its requirement or formula.
-Do not embed API implementation details or unapproved business rules.
+Model a widget whenever state or transitions affect a business invariant. Do not use a minimum
+state count to omit a two-state permission or eligibility rule. List current state, event,
+guard, next state, visible outcome and side effect. Include forbidden transitions, loading,
+error/recovery, authentication changes and duplicate submission where applicable.
 
-## Selector contract
+Widget names match §7 subsections. Pure visual interactions belong in §8. A shared submission
+component may own submitting/success/error only when its documented contract exists; otherwise
+specify those states on the screen. Every UX state has a display rule and preview evidence.
 
-Section 13 lists interactive controls, form inputs, reactive values, and state containers.
+## 4. Display, tokens and interaction
+
+Specify exact approved copy, visibility, enablement, empty values, validation timing, keyboard
+behavior, focus, dismissal and data changes. Cite formatting rules and calculation definitions.
+Use semantic design roles in prose and map them to tokens in §10. Do not introduce backend
+implementation details or new business rules through a UI description.
+
+## 5. Heuristic check
+
+Record evidence for status visibility, familiar language, undo/control, consistency, error
+prevention, recognition, keyboard efficiency, visual simplicity, recovery and help. Text drafts
+can mark visual checks pending. The required Storybook review supplies story/state/viewport
+references before joint approval. N/A needs a reason; deferred help needs an owner and issue.
+A successful build alone does not establish visual, keyboard or accessibility quality.
+
+## 6. Registries
+
+Use the paths in [the path guide](path-rule.md). Maintain screen `_index.md` and shared
+`features/design/components/design.md`. Where applicable, record shortcuts in
+`features/design/shortcuts/_index.md` and deferred help in
+`features/design/screens/_help_backlog.md`, relative to `docs/{project}/`.
+These conditional registries are project artifacts, not extra approval gates.
+
+## 7. Breakpoints
+
+Name responsive breakpoints from the shared design rules and state layout changes, focus order,
+content priority and supported viewport classes. If the feature supports one fixed viewport,
+record that approved constraint; do not assume “desktop” means no resize behavior.
+Record actual Storybook review viewports in the preview map.
+
+## 8. Selectors
+
+Section 13 lists interactive controls, form inputs, reactive values and layout/state containers.
 Use stable, kebab-case, business-meaningful `data-testid` values. Dynamic suffixes use stable
-entity IDs, never row position or translated text. Record accessible roles and labels where useful.
-Tests and implementation consume this matrix. Renaming a selector requires updating the contract,
-mockup, implementation, and tests in the same reviewed change.
+entity IDs, never row positions or translated text. Record accessible roles/labels where useful.
+Mark proposed selectors `[TARGET]` until confirmed. Stories, application bindings and tests
+consume the same matrix; update the contract before a selector rename. A missing target binding
+is a gap, not permission to weaken the expected outcome.
 
-## Tracking and usability
+## 9. Tracking and preview
 
-Section 14 is optional when no analytics layer exists; record N/A explicitly. Where used, tie
-tracking events to selector IDs and document trigger/payload without sensitive data.
-Section 15 checks status visibility, familiar language, undo/control, consistency, prevention,
-recognition, keyboard efficiency, visual simplicity, recovery, and help. Give evidence or a gap.
-
-## Registries
-
-Maintain a screen index, component design rules, keyboard shortcut registry when shortcuts exist,
-and a help backlog when help is deferred. Reference paths are project destinations:
-`docs/{project}/screens/_index.md`, `docs/{project}/components/design.md`,
-`docs/{project}/shortcuts/_index.md`, `docs/{project}/screens/_help_backlog.md`.
-A reusable drawer/modal has its own spec with callers and parameters. See the
-[mockup guide](mockup-guide.md) before the combined design review.
+Section 14 is N/A when no tracking layer exists. Otherwise tie approved events to selector IDs
+and document trigger/payload without sensitive values. Do not invent tracking requirements.
+Use [the Storybook guide](storybook-guide.md) to map screens and states to runnable stories,
+including empty/loading/error/recovery, permissions and responsive variants where applicable.

@@ -1,16 +1,34 @@
-# Input guide — 02-business-processes
+# Input guide — Business processes
 
-Copy this stage into `docs/{project}/epics/{epic}/` when creating an epic.
-Keep source evidence in `inputs/` and derived artifacts in `outputs/`.
+Copy this stage into `docs/{project}/epics/{epic}/` only when relevant. These instructions use
+repo-relative source paths so the copied workspace does not depend on its original location.
 
-1. Fill [the input index](index.md) with file, type, revision/date, source, and purpose.
-2. Read project context and architecture; resolve their actual paths during adoption.
-3. Use the appropriate reading strategy in [the workflow catalog](../../../feature-workflow/CATALOG.md).
-4. Extract facts, assumptions, conflicting statements, and unanswered questions separately.
-5. Record each unresolved question with evidence location, impact, owner role, and resolution.
-6. Preserve source documents. Do not silently turn an assumption or observed implementation into an approved requirement.
-7. Record produced files and actual approval status in [the epic manifest](../../index.md).
+## Inputs
 
-Source types include BRD, SRS, customer research, market/sizing, feasibility, problem statement,
-glossary, assumptions/constraints, Q&A, and code audit. Missing evidence is an explicit gap.
-Output prose is English. Translate source facts faithfully while retaining original source locations.
+The approved solution, source operational rules, actor responsibilities, research and calculation definitions.
+
+Read `inputs/index.md` first. Preserve source file, type, revision/date, provenance and approval
+status. A type maps to `.prompts/tasks/feature-workflow/references/read-{type}.md`; leave type
+blank for evidence without a dedicated reader. Do not list GUIDE/PUBLISH instructions as source
+requirements. Output prose is English; retain source locations when translating evidence.
+
+## Procedure and outputs
+
+Read `.prompts/tasks/feature-workflow/step-03-business-process.md` and the active templates from
+`.prompts/tasks/feature-workflow/CATALOG.md`.
+
+Use the business process template. Write docs/{project}/features/bp/{module}.md; link it from the epic. Cover main/alternate/exception paths, outcomes and handoffs. This optional analysis feeds the BRD.
+
+For every unresolved question, record evidence, impact, owner role and resolution status in
+`docs/{project}/quality/srs-review/srs-review.md`. Use its canonical BA review template. A
+stakeholder answer needs decision provenance; observed behavior does not approve a requirement.
+
+Update the local epic `index.md` with exact artifact paths and actual approval status. Approval
+is a recorded responsible-owner decision, not the result of document generation.
+
+## Formula handling
+
+Read `inputs/formulas.md` directly when calculations are in scope. Keep formula IDs stable;
+record units, input provenance, output precision, boundary/error cases and affected rule IDs.
+An unreferenced or ambiguous formula is a shared review question. Do not silently redefine a
+calculation in a screen, fixture or test.

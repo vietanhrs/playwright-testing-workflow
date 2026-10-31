@@ -1,33 +1,49 @@
 # Migration inventory and portability decisions
 
-The inventory retains all 5 BDD agent files, 22 testing method files, 46 feature-workflow
-files, and 14 epic-template Markdown files selected for this workflow. The machine-readable
-[manifest](MIGRATION-INVENTORY.json) records their portable paths. All remain present.
+This revision aligns the reusable document and testing contracts with the updated workflow,
+scoped to business requirements through frontend integration evidence. The
+[machine-readable inventory](MIGRATION-INVENTORY.json) lists maintained files and explicitly
+records replaced or retired paths. It includes the supporting scripts, schemas and examples
+needed by the documentation; it excludes dependencies, preview builds and execution evidence.
 
-Project-specific sections were rewritten rather than published. The portable equivalents preserve
-requirements analysis, approval gates, source citations, coverage techniques, selector contracts,
-charters, traceability, review, execution, and evidence rules.
+## Updated contracts
 
-| Former dependency category | Portable replacement |
+| Area | Portable workflow |
 |---|---|
-| Private tracker and authentication commands | Direct local specs or an authorized issue reference |
-| Organization process repositories | Local screen/mocking guides and canonical templates |
-| Product charter and architecture paths | PROJECT.md and ARCHITECTURE.md |
-| Organization NFR baseline | Explicit project NFRs with no invented defaults |
-| Product-specific tests and accounts | Synthetic local request-form example |
-| Cross-provider implementation pipeline | Step 09's local implementation and verification plan |
-| Legacy test grandfather lists | Mandatory source/trace validation on every scenario |
-| Product-specific run flags | PROJECT, BASE_URL, and explicit layer flags |
-| Known-defect exceptions | Strict gate; unexpected passing known defects require review |
-| Historical vocabulary/unit-design documents | Local vocabulary guide and executable validators |
-| Non-English source text | English instructions and examples |
+| BA author/reviewer | `bdd-ba` authors BRD, screens and SRS from business/design sources and reviews before owner approval |
+| Document standard | Canonical English templates in `ba-doc-standard`; structural validation supports their explicit IDs |
+| Sequence | BRD approval → UX/screens → SRS + Storybook → joint design approval → BDD chain |
+| Design preview | Required Storybook story/state mapping; optional shell decorator and walkthrough |
+| API design | Adopt or author the frontend's approved contract; map requests/responses/errors to visible states |
+| Testability review | Shared anchored project charter, QD decisions, TS fixes, risk map and exploratory charters |
+| Test metadata | Requirement/screen trace, condition-level SRS references, business summaries and boundary labels |
+| Coverage | UI-focused English condition parser, generated Markdown and coverage-review.html; gaps stay visible |
+| Run results | Versioned `workflow-run/v1`, strict requested-scope accounting, live/mocked boundaries and evidence |
+| History | Optional ignored local snapshots/dashboard with copied evidence; no product history imported |
 
-Required references are bundled or replaced with equivalent local guidance. Diagram-rendering
-tools and standards may be named for interoperability; no external private resource is needed.
-Template placeholders describe future project artifacts and are not missing bundled dependencies.
-Execution reports are generated and intentionally not committed. No source repository history,
-credentials, real account data, or product implementation was imported.
+## Deliberate scope decisions
 
-Added: discoverable skill entrypoints, worked artifact chain, runnable Playwright harness,
-negative gate/traceability tests, document/reference checks, and CI. HTML mockups work immediately;
-Storybook is an adoption option using the host application's existing setup.
+- Technical design documents, application implementation plans, application-code review and delivery orchestration are removed from the template workflow.
+- API contracts remain because frontend integration depends on them. An independent API testing pipeline is outside this scaffold.
+- Storybook replaces standalone HTML mockup artifacts. The sample renderer uses HTML/Vite; adopting projects retain their own framework adapter.
+- Private tracker integrations become local documents or authorized references; the workflow requires no tracker account.
+- Business/domain knowledge supports risk discovery and questions, while expected results remain grounded in approved specifications.
+- English templates and parsers are adapted together. No organization-specific language policy, hosts, credentials, data or names are imported.
+- Source-specific known-failure waivers are not adopted. Every selected test must pass on its first attempt; omissions and skips cannot pass.
+- Source dashboards that require separate API taxonomy, tracker actions or private scripts are replaced with self-contained UI coverage and run-history tools.
+- Runtime evidence stays ignored, including archived screenshots/traces. Coverage pages contain specification/test references, not execution data.
+
+The old BRD/SRS templates now point conceptually to the canonical BA standard; old analyst
+issue/digest documents are replaced by the shared review ledger. Removed paths and replacements
+are recorded in the manifest rather than retained as contradictory instructions.
+
+The worked example includes an actual local API boundary and a separately labeled service-error
+stub. Storybook preview checks have their own command and do not claim application integration.
+Its two uncovered NFR conditions intentionally demonstrate honest gap reporting.
+
+## Maintaining the inventory
+
+When adding/removing workflow files, update `files` and, for a superseded legacy contract, its
+`retired` entry. Run `npm run docs:check` and check the relevant commands and references. Preserve
+the source of each expected result through edits; documentation synchronization alone cannot
+establish business approval or test execution.

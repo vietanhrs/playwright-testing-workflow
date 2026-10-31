@@ -1,40 +1,48 @@
 # playwright-testing-workflow
 
-A reusable, English-language workflow for turning web application requirements into
-traceable Playwright browser tests. Includes AI agent instructions, skills, templates,
-epic workspaces, validation tools, and a local runnable example.
+An English-language scaffold for turning business requirements into reviewed, traceable
+frontend integration tests with Playwright. Includes agent roles, discoverable skills,
+document templates, Storybook previews, API contracts, coverage tools, and a runnable example.
 
 ```mermaid
 flowchart TD
-    A[BRD / SRS] --> B[UX specs: journeys and state machines]
-    B --> C[Screen specs: components and selector contracts]
-    C --> D[Design mockups: HTML or Storybook]
-    D --> E[Test charter: acceptance criteria and spec gaps]
-    E --> F[Gherkin scenarios]
-    F --> G[TypeScript steps and Page Objects]
-    G --> H[Validation and requirement-to-test map]
-    H --> I[Coverage and expected-result review]
-    I --> J[Playwright execution]
-    J --> K[Evidence and gate reports]
+    A[BRD authoring, review and approval] --> B[UX: journeys and state machines]
+    B --> C[Screen specs: components, states and selectors]
+    C --> D[SRS and Storybook preview: joint review and approval]
+    D --> E[BDD Spec Analyst: charter, decisions and risk map]
+    D --> X[API contract design or adoption]
+    E --> F[BDD Feature Writer: Gherkin scenarios]
+    F --> G[BDD Step Writer: TypeScript steps and Page Objects]
+    X --> G
+    G --> H[Validate and generate requirement-to-test map and coverage]
+    H --> I[BDD Reviewer: coverage, oracles and test implementation]
+    I --> J[BDD Runner: preflight and Playwright execution]
+    J --> K[Test results: evidence, strict gate and run history]
 ```
 
-| Stage | Instructions / agent | Output |
+| Diagram stage | Owner / instructions | Artifact or decision |
 |---|---|---|
-| BRD / SRS | Steps 00, 50, 51; or adopt an existing approved pair | Requirements with stable IDs |
-| UX specs | Step 04 | User journeys, state transitions, edge cases |
-| Screen specs | Step 05 | Components, display/interaction rules, selector matrix |
-| Design mockups | Step 05a | HTML or Storybook states reviewed with screen specs |
-| Test charter | `bdd-spec-analyst` | Normalized acceptance criteria and unresolved gaps |
-| Gherkin scenarios | `bdd-feature-writer` | `.test.feature` files with source citations and TC IDs |
-| TypeScript steps and Page Objects | `bdd-step-writer` | Executable Playwright test code |
-| Validation and requirement-to-test map | Local validation scripts | `tc-map.md` and validation results |
-| Coverage and expected-result review | `bdd-reviewer` | Findings and review verdict |
-| Playwright execution | `bdd-runner` | Actual browser results and screenshots/traces |
-| Evidence and gate reports | Reporter and `bdd-runner` | Machine gate plus human triage when needed |
+| BRD authoring, review and approval | `bdd-ba`; Step 51 BRD pass | Business objectives, scope, rules and human approval |
+| UX | Step 04 | Journeys, states, transitions and recovery |
+| Screen specs | `bdd-ba`; Step 05 | Components, state behavior, selector matrix |
+| SRS and Storybook preview | `bdd-ba`; Step 51 SRS pass + Step 05a | Stable requirement IDs, stories for screen states, joint approval |
+| API contract design or adoption | Step 07 | Approved requests/responses/errors and UI-state mapping; N/A with reason for API-free flows |
+| BDD Spec Analyst | `bdd-spec-analyst` | Shared project charter with feature sections; decisions, fixes and risks |
+| BDD Feature Writer | `bdd-feature-writer` | Gherkin, TC IDs, acceptance criteria, business oracles and condition references |
+| BDD Step Writer | `bdd-step-writer` | TypeScript steps, Page Objects, fixtures and declared live/mocked API boundary |
+| Validation and mapping | Local scripts | Source validation, step bindings, requirement-to-test map, condition coverage |
+| BDD Reviewer | `bdd-reviewer` | Coverage and expected-result findings; PASS or CHANGES-REQUESTED |
+| BDD Runner | `bdd-runner` | Readiness checks, scoped browser execution and actual results |
+| Test results | Reporter and `bdd-runner` | Evidence, strict gate, triage and optional local history/dashboard |
 
-## Run the included example
+Business sources define expected user outcomes. Screen specs define selectors. API contracts
+define technical request/response expectations. Storybook demonstrates approved design states.
+The application under test is supplied by the adopting project. Application implementation,
+technical design documents, and application-code review are outside this workflow.
 
-Requires Node.js 22+ and npm. No account, credentials, or external application required.
+## Run the example
+
+Requires Node.js 22.12+ and npm. The example uses synthetic data and a local API; no account is needed.
 
 ```bash
 npm ci
@@ -42,29 +50,50 @@ npx playwright install --with-deps chromium
 npm run check
 npm run test:unit
 npm test
-npm run report
+npm run test:e2e
+npm run coverage -- example
+npm run report:history -- example
 ```
 
-The harness starts a local example form, runs success and validation scenarios, and
-writes evidence to `tests/e2e/reports/`. The same command runs in CI.
-The HTML design mockup is separate from the example implementation so tests exercise the application.
+`npm test` starts the local request application and API. Scenarios exercise successful submission,
+validation, a length boundary, and recovery from a declared API stub. `npm run test:e2e` runs
+the correction journey against the live local service. Evidence goes to ignored `tests/e2e/reports/`.
 
-## Adopt it for a web application
+## Preview the design in Storybook
 
-1. Use this repository as a template or copy the workflow folders and test harness into an existing repository.
-2. Fill [project context](docs/PROJECT.md), [architecture](docs/ARCHITECTURE.md), and [NFRs](docs/NFR.md).
-3. Follow the [adoption guide](docs/ADOPTION.md); use `docs/{project}/` for your requirements and design artifacts.
-4. Start with approved BRD/SRS, then follow [the feature workflow](.prompts/tasks/feature-workflow/README.md).
-5. Set `BASE_URL` to your test application, set `PROJECT` to its test folder, and run `npm run test:app`.
-6. Replace the example with your fixtures, Page Objects, and scenarios. Record the intended test scope and review results before treating the run as a release gate.
+```bash
+npm run storybook
+```
+
+Open `http://localhost:6006`. The five request-form stories show empty, required-field,
+submitting, confirmed, and service-error states. The preview uses fixed synthetic states.
+The application tests run against the separate local application and API.
+
+```bash
+npm run build-storybook
+npm run test:storybook
+```
+
+The build produces a static preview; the browser checks verify story rendering and selector
+contracts. Storybook supports [static builds](https://storybook.js.org/docs/sharing/publish-storybook)
+and [framework-specific configuration](https://storybook.js.org/docs/api/main-config/main-config).
+During adoption, keep the host application's Storybook framework adapter.
+
+## Adopt the workflow
+
+1. Use this repository as a template or merge its workflow and harness into an existing project.
+2. Fill [project context](docs/PROJECT.md), [test environment binding](docs/ARCHITECTURE.md), and applicable [NFRs](docs/NFR.md).
+3. Follow [adoption](docs/ADOPTION.md) and [the feature workflow](.prompts/tasks/feature-workflow/README.md). Existing approved requirements can be retained and reconciled with the design package.
+4. Map your Storybook stories, API contracts, and stable requirement IDs to your screen specs and charter.
+5. Start the target application, then set `BASE_URL` and `PROJECT` for `npm run test:app`.
+6. Review coverage and the selected execution boundary before treating results as acceptance evidence.
 
 ## Contents
 
-- [Agent roles](.claude/agents/README.md) and [skill entrypoints](.claude/skills/README.md)
-- [Feature workflow, references, and templates](.prompts/tasks/feature-workflow/README.md)
-- [Epic workspace template](.prompts/tasks/epic-template/index.md)
-- [Documentation index](docs/README.md), [worked example](docs/example/README.md), and [test harness](tests/e2e/README.md)
-- [Migration inventory](docs/MIGRATION-INVENTORY.md): retained files, portable replacements, and reference policy
-- [Contribution guide](CONTRIBUTING.md) and [security guidance](SECURITY.md)
+- [Agents](.claude/agents/README.md), [skills](.claude/skills/README.md), and [repository rules](AGENTS.md)
+- [Feature workflow and templates](.prompts/tasks/feature-workflow/README.md), [epic template](.prompts/tasks/epic-template/index.md)
+- [Documentation index](docs/README.md), [worked example](docs/example/README.md), [test harness](tests/e2e/README.md)
+- [Migration inventory](docs/MIGRATION-INVENTORY.md), [contributing](CONTRIBUTING.md), [evidence policy](SECURITY.md)
 
-AI roles are optional helpers. Every document can be authored manually and every validation/test command runs without an AI assistant. Tool and package names identify required integrations; all business examples are generic.
+Agents are optional AI roles, skills are their procedures, and templates produce project artifacts.
+All documentation and tests can be maintained manually. No AI provider or issue tracker is required.

@@ -27,5 +27,5 @@ When reading a file of type `brd`, extract in this order:
 ## Notes
 
 - If the BRD is not in English, extract and translate all of the above — write extracted facts in English.
-- Conflicting objectives: note the conflict; raise a gap in `verifying-questions.md`.
+- Conflicting objectives: note the conflict; raise a gap in `docs/{project}/quality/srs-review/srs-review.md`.
 - Missing success criteria: raise a gap — do not invent metrics.

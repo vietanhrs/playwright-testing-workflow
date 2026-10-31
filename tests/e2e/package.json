@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit && npm run validate:tcid && npm run validate:feature && npm run validate:steps && npm run gen:tc-map -- example submit-request && bddgen",
-    "test:unit": "tsx --test scripts/*.test.ts",
+    "test:unit": "tsx --test scripts/*.test.ts && node --test ../../scripts/*.test.mjs",
     "gen": "bddgen",
     "test": "node scripts/run.mjs example",
     "test:app": "node scripts/run.mjs app",
@@ -15,6 +15,9 @@
     "validate:steps": "tsx scripts/validate-steps.ts",
     "gen:vocab": "tsx scripts/gen-step-vocabulary.ts",
     "gen:tc-map": "tsx scripts/gen-tc-map.ts",
+    "gen:coverage": "tsx scripts/gen-coverage.ts",
+    "coverage": "tsx scripts/gen-coverage.ts",
+    "report:history": "tsx scripts/report-history.ts",
     "report": "playwright show-report reports/playwright-html"
   },
   "devDependencies": {

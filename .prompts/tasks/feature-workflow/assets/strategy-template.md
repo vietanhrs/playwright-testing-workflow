@@ -1,43 +1,34 @@
-# Strategy — {feature-slug}
+# Strategy analysis — {epic}
 
-Status: Draft
+Status: Draft · Owner role: {role} · Source revision/date: {revision / YYYY-MM-DD}
 
-## Problem statement
+## Problem and desired outcomes
 
-{Supply sourced content or an explicit gap.}
+[Who has the problem, current impact, business objective, success measure and approved scope.
+Separate confirmed evidence from assumptions; include out-of-scope decisions.]
 
-## Current state
+## Current state and stakeholders
 
-{Supply sourced content or an explicit gap.}
+| Stakeholder / actor | Current task and constraint | Evidence | Desired outcome |
+|---|---|---|---|
+| {role} | {observed workflow} | {source and revision} | {confirmed intent or question} |
 
-## Stakeholder map
+## Options and feasibility
 
-{Supply sourced content or an explicit gap.}
+| Option | Benefit / limitation | Dependencies / constraints | Evidence and uncertainty |
+|---|---|---|---|
+| {option} | {tradeoff} | {business/operational constraint} | {source or gap} |
 
-## Desired outcomes
+[Recommended option and decision owner. Avoid prescribing application internals.]
 
-{Supply sourced content or an explicit gap.}
+## Assumptions, constraints and glossary
 
-## Options
+| ID | Type | Statement / term definition | Source / confidence | Validation owner |
+|---|---|---|---|---|
+| {ASM/CON/term} | {assumption/constraint/glossary} | {meaning} | {evidence} | {role} |
 
-{Supply sourced content or an explicit gap.}
+## Decisions and next artifacts
 
-## Feasibility
-
-{Supply sourced content or an explicit gap.}
-
-## Assumptions/constraints
-
-{Supply sourced content or an explicit gap.}
-
-## Glossary
-
-{Supply sourced content or an explicit gap.}
-
-## Evidence
-
-{Supply sourced content or an explicit gap.}
-
-## Verifying questions
-
-{Supply sourced content or an explicit gap.}
+[Link decision cards in `docs/{project}/quality/srs-review/srs-review.md`; include open questions,
+impact and owners. Link the BRD destination and epic manifest. Do not create a parallel question
+tracker or mark an unconfirmed assumption approved.]

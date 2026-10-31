@@ -1,14 +1,15 @@
 # Epic manifest: request-v1
 
-Illustrative artifacts are draft; no production approval is implied.
+The epic groups project-level artifacts without duplicating them. All are illustrative drafts.
 
 ## Rows
 
 | Artifact | Gate | Owner | Status | Approval date |
 |---|---|---|---|---|
-| docs/example/epics/request-v1/51-radd/outputs/BRD.md | 0 | Product | draft | |
-| docs/example/epics/request-v1/51-radd/outputs/SRS.md | 0 | Product | draft | |
-| docs/example/features/ux/submit-request.md | 1 | Design | draft | |
-| docs/example/screens/RequestForm.md | 1 | Design | draft | |
-| docs/example/mockup/screens/RequestForm.html | 1 | Design | draft | |
-| docs/example/spec-review/submit-request/charter.md | 2 | QA | draft | |
+| docs/example/features/brd/requests.md | Business scope | Product | draft | |
+| docs/example/features/design/ux/submit-request.md | Design | Design | draft | |
+| docs/example/features/design/screens/RequestForm.md | Design | Design | draft | |
+| docs/example/features/design/storybook.md | Design | Design | draft | |
+| docs/example/features/srs/requests.md | Design | Product | draft | |
+| docs/example/contracts/openapi.yaml | Contract | API owner | draft | |
+| docs/example/quality/spec-review/charter.md | Test readiness | QA | draft | |

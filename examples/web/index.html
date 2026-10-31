@@ -12,11 +12,23 @@ const form=document.querySelector('form');
 const title=document.querySelector('#title');
 const error=document.querySelector('#error');
 const status=document.querySelector('[role=status]');
-form.addEventListener('submit',event=>{
+const submit=document.querySelector('[data-testid=request-submit]');
+form.addEventListener('submit',async event=>{
  event.preventDefault();
+ if(submit.disabled)return;
  const value=title.value.trim();
  status.textContent='';
  if(!value){error.textContent='Title is required.';error.hidden=false;title.setAttribute('aria-invalid','true');title.focus();return;}
- error.hidden=true;error.textContent='';title.removeAttribute('aria-invalid');status.textContent=`Request submitted: ${value}`;
+ error.hidden=true;error.textContent='';title.removeAttribute('aria-invalid');
+ submit.disabled=true;status.textContent='Submitting…';
+ try{
+  const result=await fetch('/api/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:value})});
+  if(!result.ok)throw new Error('Submission failed');
+  const saved=await result.json();
+  if(typeof saved.id!=='string'||saved.title!==value||saved.status!=='submitted')throw new Error('Invalid response');
+  status.textContent=`Request submitted: ${saved.title}`;
+ }catch{
+  status.textContent='';error.textContent='Unable to submit. Try again.';error.hidden=false;
+ }finally{submit.disabled=false;}
 });
 </script></body></html>

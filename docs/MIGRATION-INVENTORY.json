@@ -1,11 +1,24 @@
 {
-  "description": "Portable source-file inventory. Each listed path is retained, with organization-specific procedures replaced by self-contained equivalents.",
+  "schema": 1,
+  "description": "Maintained portable workflow files. Removed legacy paths are explicitly mapped or scoped out; generated execution evidence and dependencies are excluded.",
   "files": [
+    ".claude/agents/README.md",
+    ".claude/agents/bdd-ba.md",
     ".claude/agents/bdd-feature-writer.md",
     ".claude/agents/bdd-reviewer.md",
     ".claude/agents/bdd-runner.md",
     ".claude/agents/bdd-spec-analyst.md",
     ".claude/agents/bdd-step-writer.md",
+    ".claude/skills/README.md",
+    ".claude/skills/ba-doc-standard/SKILL.md",
+    ".claude/skills/ba-doc-standard/scripts/validate-ba.mjs",
+    ".claude/skills/ba-doc-standard/templates/brd-template.md",
+    ".claude/skills/ba-doc-standard/templates/charter-template.md",
+    ".claude/skills/ba-doc-standard/templates/project-conventions-template.md",
+    ".claude/skills/ba-doc-standard/templates/risk-map-template.md",
+    ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+    ".claude/skills/ba-doc-standard/templates/srs-template.md",
+    ".claude/skills/feature-workflow/SKILL.md",
     ".claude/skills/testing/_shared/doc-sources.md",
     ".claude/skills/testing/_shared/env-rules.md",
     ".claude/skills/testing/_shared/gherkin-style.md",
@@ -14,20 +27,40 @@
     ".claude/skills/testing/_shared/project-conventions.md",
     ".claude/skills/testing/_shared/test-design-techniques.md",
     ".claude/skills/testing/_shared/ui-fn-classification.md",
+    ".claude/skills/testing/_shared/usability-heuristics.md",
+    ".claude/skills/testing/bdd-ba/SKILL.md",
+    ".claude/skills/testing/bdd-ba/business-language.md",
+    ".claude/skills/testing/bdd-ba/change-impact.md",
+    ".claude/skills/testing/bdd-ba/house-format.md",
+    ".claude/skills/testing/bdd-ba/screen-spec.md",
+    ".claude/skills/testing/bdd-ba/sources.md",
+    ".claude/skills/testing/bdd-ba/srs-review.md",
+    ".claude/skills/testing/bdd-ba/validation.md",
+    ".claude/skills/testing/bdd-feature-writer/SKILL.md",
     ".claude/skills/testing/bdd-feature-writer/write-e2e-feature.md",
     ".claude/skills/testing/bdd-feature-writer/write-feature.md",
     ".claude/skills/testing/bdd-feature-writer/write-monkey-feature.md",
+    ".claude/skills/testing/bdd-reviewer/SKILL.md",
     ".claude/skills/testing/bdd-reviewer/review-checklist.md",
+    ".claude/skills/testing/bdd-runner/SKILL.md",
     ".claude/skills/testing/bdd-runner/gate-and-report.md",
     ".claude/skills/testing/bdd-runner/run-and-report.md",
     ".claude/skills/testing/bdd-runner/run-planner.md",
+    ".claude/skills/testing/bdd-spec-analyst/SKILL.md",
     ".claude/skills/testing/bdd-spec-analyst/analyze-spec.md",
+    ".claude/skills/testing/bdd-spec-analyst/conventions-scan.md",
     ".claude/skills/testing/bdd-spec-analyst/read-sources.md",
-    ".claude/skills/testing/bdd-spec-analyst/spec-issue-reporter.md",
-    ".claude/skills/testing/bdd-spec-analyst/spec-review-for-ba.md",
+    ".claude/skills/testing/bdd-spec-analyst/risk-map.md",
+    ".claude/skills/testing/bdd-spec-analyst/spec-review-report.md",
     ".claude/skills/testing/bdd-spec-analyst/write-charter.md",
+    ".claude/skills/testing/bdd-step-writer/SKILL.md",
     ".claude/skills/testing/bdd-step-writer/step-vocabulary.md",
     ".claude/skills/testing/bdd-step-writer/write-steps.md",
+    ".claude/skills/testing/coverage/index.md",
+    ".claude/skills/testing/test-report/index.md",
+    ".github/pull_request_template.md",
+    ".github/workflows/ci.yml",
+    ".gitignore",
     ".prompts/tasks/epic-template/00-business-research/inputs/GUIDE.md",
     ".prompts/tasks/epic-template/00-business-research/inputs/index.md",
     ".prompts/tasks/epic-template/00-business-research/outputs/.gitkeep",
@@ -47,24 +80,32 @@
     ".prompts/tasks/epic-template/51-radd/inputs/index.md",
     ".prompts/tasks/epic-template/51-radd/outputs/.gitkeep",
     ".prompts/tasks/epic-template/index.md",
+    ".prompts/tasks/feature-workflow/CATALOG.md",
     ".prompts/tasks/feature-workflow/README.md",
+    ".prompts/tasks/feature-workflow/assets/api-contract-template.md",
     ".prompts/tasks/feature-workflow/assets/bp-template.md",
     ".prompts/tasks/feature-workflow/assets/br-from-customer-template.md",
     ".prompts/tasks/feature-workflow/assets/br-from-market-sizing-template.md",
     ".prompts/tasks/feature-workflow/assets/br-from-market-template.md",
-    ".prompts/tasks/feature-workflow/assets/brd-template.md",
     ".prompts/tasks/feature-workflow/assets/bs-template.md",
-    ".prompts/tasks/feature-workflow/assets/impl-seed-template.md",
+    ".prompts/tasks/feature-workflow/assets/bug-report-template.md",
+    ".prompts/tasks/feature-workflow/assets/component-template.md",
+    ".prompts/tasks/feature-workflow/assets/coverage-map-template.md",
+    ".prompts/tasks/feature-workflow/assets/gate-report-template.md",
+    ".prompts/tasks/feature-workflow/assets/review-report-template.md",
+    ".prompts/tasks/feature-workflow/assets/screen-flow-template.md",
     ".prompts/tasks/feature-workflow/assets/screen-template.md",
-    ".prompts/tasks/feature-workflow/assets/srs-template.md",
-    ".prompts/tasks/feature-workflow/assets/tdd-template.md",
+    ".prompts/tasks/feature-workflow/assets/storybook-preview-template.md",
+    ".prompts/tasks/feature-workflow/assets/strategy-template.md",
     ".prompts/tasks/feature-workflow/assets/ux-template.md",
+    ".prompts/tasks/feature-workflow/references/api-contract-guide.md",
     ".prompts/tasks/feature-workflow/references/babok-guide.md",
     ".prompts/tasks/feature-workflow/references/bp-guide.md",
     ".prompts/tasks/feature-workflow/references/bpmn-uml-guide.md",
     ".prompts/tasks/feature-workflow/references/br-guide.md",
     ".prompts/tasks/feature-workflow/references/bs-guide.md",
-    ".prompts/tasks/feature-workflow/references/impl-seed-guide.md",
+    ".prompts/tasks/feature-workflow/references/coverage-guide.md",
+    ".prompts/tasks/feature-workflow/references/path-rule.md",
     ".prompts/tasks/feature-workflow/references/plantuml-generation.md",
     ".prompts/tasks/feature-workflow/references/read-assumptions-constraints.md",
     ".prompts/tasks/feature-workflow/references/read-brd.md",
@@ -77,7 +118,7 @@
     ".prompts/tasks/feature-workflow/references/read-srs.md",
     ".prompts/tasks/feature-workflow/references/screen-guide.md",
     ".prompts/tasks/feature-workflow/references/slug-rule.md",
-    ".prompts/tasks/feature-workflow/references/tdd-guide.md",
+    ".prompts/tasks/feature-workflow/references/storybook-guide.md",
     ".prompts/tasks/feature-workflow/references/usecase-diagram.md",
     ".prompts/tasks/feature-workflow/references/ux-guide.md",
     ".prompts/tasks/feature-workflow/step-00-create-epic.md",
@@ -85,13 +126,240 @@
     ".prompts/tasks/feature-workflow/step-02-business-solution.md",
     ".prompts/tasks/feature-workflow/step-03-business-process.md",
     ".prompts/tasks/feature-workflow/step-04-ux-design.md",
+    ".prompts/tasks/feature-workflow/step-04a-app-shell.md",
     ".prompts/tasks/feature-workflow/step-05-screen-ui-design.md",
-    ".prompts/tasks/feature-workflow/step-05a-html-mockup.md",
+    ".prompts/tasks/feature-workflow/step-05a-storybook-preview.md",
+    ".prompts/tasks/feature-workflow/step-05b-prototype.md",
     ".prompts/tasks/feature-workflow/step-06-e2e-test-cases.md",
     ".prompts/tasks/feature-workflow/step-07-api-design.md",
-    ".prompts/tasks/feature-workflow/step-08-technical-design.md",
-    ".prompts/tasks/feature-workflow/step-09-implementation-plan.md",
     ".prompts/tasks/feature-workflow/step-50-strategy-analysis.md",
-    ".prompts/tasks/feature-workflow/step-51-radd.md"
-  ]
+    ".prompts/tasks/feature-workflow/step-51-radd.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "SECURITY.md",
+    "docs/ADOPTION.md",
+    "docs/ARCHITECTURE.md",
+    "docs/DEVELOPMENT_STANDARDS.md",
+    "docs/MIGRATION-INVENTORY.json",
+    "docs/MIGRATION-INVENTORY.md",
+    "docs/NFR.md",
+    "docs/PROJECT.md",
+    "docs/README.md",
+    "docs/SDLC_OVERVIEW.md",
+    "docs/example/README.md",
+    "docs/example/contracts/api-contract.md",
+    "docs/example/contracts/openapi.yaml",
+    "docs/example/epics/request-v1/index.md",
+    "docs/example/features/brd/requests.md",
+    "docs/example/features/design/screens/RequestForm.md",
+    "docs/example/features/design/storybook.md",
+    "docs/example/features/design/ux/submit-request.md",
+    "docs/example/features/srs/requests.md",
+    "docs/example/quality/coverage/coverage-review.html",
+    "docs/example/quality/coverage/coverage.md",
+    "docs/example/quality/spec-review/charter.md",
+    "docs/example/quality/spec-review/risk-map.md",
+    "docs/example/quality/spec-review/submit-request/review.md",
+    "docs/example/quality/spec-review/submit-request/tc-map.md",
+    "docs/example/quality/srs-review/srs-review.md",
+    "examples/storybook/.storybook/main.ts",
+    "examples/storybook/.storybook/preview.ts",
+    "examples/storybook/README.md",
+    "examples/storybook/checks/preview.spec.ts",
+    "examples/storybook/playwright.config.ts",
+    "examples/storybook/stories/RequestForm.stories.ts",
+    "examples/storybook/stories/preview.css",
+    "examples/storybook/tsconfig.json",
+    "examples/web/index.html",
+    "examples/web/server.mjs",
+    "package-lock.json",
+    "package.json",
+    "scripts/lib/epic.mjs",
+    "scripts/lib/metadata.mjs",
+    "scripts/validate-docs.mjs",
+    "scripts/validate-epic-manifest.py",
+    "scripts/validators.test.mjs",
+    "tests/e2e/.env.example",
+    "tests/e2e/README.md",
+    "tests/e2e/STEP-VOCABULARY.md",
+    "tests/e2e/features/example/e2e/correct-request.test.feature",
+    "tests/e2e/features/example/requests/submit-request.test.feature",
+    "tests/e2e/package.json",
+    "tests/e2e/playwright.config.ts",
+    "tests/e2e/scripts/contracts.test.ts",
+    "tests/e2e/scripts/gate.test.ts",
+    "tests/e2e/scripts/gen-coverage.ts",
+    "tests/e2e/scripts/gen-step-vocabulary.ts",
+    "tests/e2e/scripts/gen-tc-map.ts",
+    "tests/e2e/scripts/lib/coverage.ts",
+    "tests/e2e/scripts/lib/features.ts",
+    "tests/e2e/scripts/lib/history.ts",
+    "tests/e2e/scripts/lib/steps.ts",
+    "tests/e2e/scripts/report-history.ts",
+    "tests/e2e/scripts/run.mjs",
+    "tests/e2e/scripts/trace.test.ts",
+    "tests/e2e/scripts/validate-feature.ts",
+    "tests/e2e/scripts/validate-steps.ts",
+    "tests/e2e/scripts/validate-tcid.ts",
+    "tests/e2e/src/fixtures/test.ts",
+    "tests/e2e/src/pages/_base/BasePage.ts",
+    "tests/e2e/src/pages/example/RequestPage.ts",
+    "tests/e2e/src/steps/example/request.steps.ts",
+    "tests/e2e/src/support/evidence.ts",
+    "tests/e2e/src/support/gate-reporter.ts",
+    "tests/e2e/src/support/gate.ts",
+    "tests/e2e/src/support/tags.ts",
+    "tests/e2e/tsconfig.json"
+  ],
+  "retired": [
+    {
+      "path": ".claude/skills/testing/bdd-spec-analyst/spec-issue-reporter.md",
+      "replacement": ".claude/skills/testing/bdd-spec-analyst/spec-review-report.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-spec-analyst/spec-review-for-ba.md",
+      "replacement": ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/brd-template.md",
+      "replacement": ".claude/skills/ba-doc-standard/templates/brd-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/charter-template.md",
+      "replacement": ".claude/skills/ba-doc-standard/templates/charter-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/impl-seed-template.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/mockup-index-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/assets/storybook-preview-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/spec-issues-template.md",
+      "replacement": ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/srs-template.md",
+      "replacement": ".claude/skills/ba-doc-standard/templates/srs-template.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/tdd-template.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/impl-seed-guide.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/mockup-guide.md",
+      "replacement": ".prompts/tasks/feature-workflow/references/storybook-guide.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/tdd-guide.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-05a-html-mockup.md",
+      "replacement": ".prompts/tasks/feature-workflow/step-05a-storybook-preview.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-08-technical-design.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-09-implementation-plan.md",
+      "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": "docs/example/components/design.md",
+      "replacement": "docs/example/features/design/screens/RequestForm.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/epics/request-v1/51-radd/outputs/BRD.md",
+      "replacement": "docs/example/features/brd/requests.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/epics/request-v1/51-radd/outputs/SRS.md",
+      "replacement": "docs/example/features/srs/requests.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/features/ux/submit-request.md",
+      "replacement": "docs/example/features/design/ux/submit-request.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/mockup/README.md",
+      "replacement": "docs/example/features/design/storybook.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/mockup/screens/RequestForm.html",
+      "replacement": "examples/storybook/stories/RequestForm.stories.ts",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/screens/RequestForm.md",
+      "replacement": "docs/example/features/design/screens/RequestForm.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/spec-review/submit-request/SPEC-REVIEW-for-BA.md",
+      "replacement": "docs/example/quality/srs-review/srs-review.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/spec-review/submit-request/charter.md",
+      "replacement": "docs/example/quality/spec-review/charter.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/spec-review/submit-request/review.md",
+      "replacement": "docs/example/quality/spec-review/submit-request/review.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/spec-review/submit-request/spec-issues.md",
+      "replacement": "docs/example/quality/srs-review/srs-review.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "docs/example/spec-review/submit-request/tc-map.md",
+      "replacement": "docs/example/quality/spec-review/submit-request/tc-map.md",
+      "reason": "Superseded by the current canonical artifact contract."
+    }
+  ],
+  "scope": {
+    "included": [
+      "business requirements",
+      "UX and screen specifications",
+      "Storybook preview",
+      "API contracts",
+      "BDD test implementation and review",
+      "frontend integration with Playwright",
+      "coverage and evidence"
+    ],
+    "excluded": [
+      "technical design documents",
+      "application implementation",
+      "application-code review",
+      "delivery orchestration",
+      "independent API test suite"
+    ]
+  }
 }

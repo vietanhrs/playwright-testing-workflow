@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { records, traceRows, validateRecord } from './lib/features.js';
 const all=records();
 test('example references resolve and outline rows keep their IDs',()=>{
- all.forEach(validateRecord);
- assert.ok(all.flatMap(traceRows).some(r=>r.id==='TC-REQUEST-002a'));
+ all.forEach(r => validateRecord(r));
+ assert.ok(all.flatMap(r => traceRows(r)).some(r=>r.id==='TC-REQUEST-002a'));
 });
 test('missing trace fails closed',()=>assert.throws(()=>traceRows({...all[0],comments:[]})));
 test('unknown requirement fails closed',()=>assert.throws(()=>traceRows({...all[0],comments:['# trace: req=srs:request-v1#UC-999 screen=none']})));

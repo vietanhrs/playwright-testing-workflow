@@ -24,7 +24,7 @@ Rules:
 
 ## Extraction Rules
 
-- Extract every Q/A pair as a confirmed stakeholder knowledge item
-- Treat each `A:` as authoritative evidence — use it to resolve entries in `verifying-questions.md`
-- If `A:` is empty or absent: flag that question as unanswered; add to `verifying-questions.md` if not already present
-- Q/A answers take precedence over unconfirmed assumptions — if an answer contradicts an ASM-xx entry, note the conflict explicitly
+- Extract Q/A pairs with their source revision and responsible stakeholder role; identify which answers are confirmed decisions
+- Use confirmed answers to resolve decision cards in `docs/{project}/quality/srs-review/srs-review.md`
+- If `A:` is empty or absent: flag that question as unanswered; add to `docs/{project}/quality/srs-review/srs-review.md` if not already present
+- Confirmed stakeholder answers take precedence over unconfirmed assumptions — if an answer contradicts an ASM-xx entry, note the conflict explicitly

@@ -1,35 +1,29 @@
-# Screen Flow — {feature-slug}
+# Screen flow — {feature-slug}
 
-Status: Draft
+Status: Draft · Source revision: {revision} · Owner role: {role}
 
-## User goal
+## Goal, actor and preconditions
 
-{Supply sourced content or an explicit gap.}
+[Approved BRD objective, UX journey and UC IDs. Entry routes, authentication/permission state
+and required starting data. Keep unknown requirements as shared review questions.]
 
-## Actor
+## Journey
 
-{Supply sourced content or an explicit gap.}
+| Step | Current screen / state | Action and guard | Next screen / state | Visible outcome | Story ID |
+|---|---|---|---|---|---|
+| {number} | {screen spec and state anchor} | {event} | {destination} | {approved result} | {preview story} |
 
-## Entry conditions
+Include main, alternate and failure/recovery paths. Describe browser back/refresh or cancellation
+when the approved contract includes them. Optional interactive walkthroughs use Storybook
+stories/decorators and do not replace the required screen/state preview map.
 
-{Supply sourced content or an explicit gap.}
+## Data and state handoff
 
-## Screens
+| Transition | Data / state preserved | Data reset | Source rule |
+|---|---|---|---|
+| {from → to} | {logical fields} | {fields} | {UC/BR reference} |
 
-{Supply sourced content or an explicit gap.}
+## Outcome and traceability
 
-## Main/alternate/exception transitions
-
-{Supply sourced content or an explicit gap.}
-
-## Data handoff
-
-{Supply sourced content or an explicit gap.}
-
-## Final outcome
-
-{Supply sourced content or an explicit gap.}
-
-## Requirement ids
-
-{Supply sourced content or an explicit gap.}
+[Final user-visible success, error or cancellation result; covered UC/BR IDs; unresolved gaps;
+link to `docs/{project}/features/design/storybook.md`.]

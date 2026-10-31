@@ -1,24 +1,54 @@
-# Step 06 — BDD test authoring
+# Step 06 — Frontend integration test workflow
 
 ## Inputs
 
-Approved BRD/SRS, screen specs, mockup map, and an issue reference or direct local spec paths.
+Jointly approved SRS, screen specifications and Storybook preview/state map; source revisions;
+project scope; and local evidence paths or an authorized issue reference. The
+[API contract](step-07-api-design.md) runs alongside early test authoring and is required before
+API-dependent steps/fixtures are implemented, or explicitly N/A for a feature with no API.
+Document/scenario work and API-independent preview checks can proceed from approved sources
+while a contract decision is pending. Contract-dependent mocks, assertions and runs wait.
 
-## Outputs
+## Stages and outputs
 
-Produce charter/spec issues, Gherkin scenarios, TypeScript steps and Page Objects, and `tc-map.md`.
+| Stage in the workflow diagram | Owner | Output and completion condition |
+|---|---|---|
+| **7a. Test charter and risk map** | [bdd-spec-analyst](../../../.claude/agents/bdd-spec-analyst.md) | Feature sections in product `quality/spec-review/charter.md` and `risk-map.md`; QD/TS items in `quality/srs-review/srs-review.md`. No feature-scoped blocking question remains open. |
+| **8. Gherkin scenarios** | [bdd-feature-writer](../../../.claude/agents/bdd-feature-writer.md) | `tests/e2e/features/{project}/**/*.test.feature`: AC/TC IDs, expected-result oracles, trace/SRS references and risk coverage. |
+| **9. TypeScript steps and Page Objects** | [bdd-step-writer](../../../.claude/agents/bdd-step-writer.md) | `tests/e2e/src/steps/{project}/` and `src/pages/{project}/`; fixtures registered through the shared test fixtures. API responses and selectors follow approved contracts. |
+| **10. Validation, traceability and coverage** | Local validators | `quality/spec-review/{feature-slug}/tc-map.md`, SRS coverage report and validation output. Broken sources, unresolved IDs and omitted scope remain failures. |
+| **11. BDD review** | [bdd-reviewer](../../../.claude/agents/bdd-reviewer.md) | Reviewed scenarios/assertions, source coverage, data boundaries and severity-ranked findings. Review the test code and test specification. |
+| **12. Playwright execution** | [bdd-runner](../../../.claude/agents/bdd-runner.md) | Preflight, explicit test target and API boundary, selected TC IDs, real browser execution and captured evidence. |
+| **13. Evidence and gate report** | Reporter and runner | Machine result plus a [gate report](assets/gate-report-template.md); failures use the [bug report](assets/bug-report-template.md). |
 
-## Procedure
+Document output paths are relative to `docs/{project}/`. Charter and risk map are one file per
+project, with stable feature anchors. `tc-map.md` is per-feature. Use the canonical
+[charter template](../../../.claude/skills/ba-doc-standard/templates/charter-template.md),
+[risk template](../../../.claude/skills/ba-doc-standard/templates/risk-map-template.md) and
+[review template](../../../.claude/skills/ba-doc-standard/templates/srs-review-template.md).
 
-1. Use [bdd-spec-analyst](../../../.claude/agents/bdd-spec-analyst.md) to normalize acceptance criteria. Resolve blocking issues before test design.
-2. Use [bdd-feature-writer](../../../.claude/agents/bdd-feature-writer.md) to derive scenario coverage, IDs, oracles, and trace records.
-3. Use [bdd-step-writer](../../../.claude/agents/bdd-step-writer.md) to bind steps to screen-contract selectors.
-4. Run validation and `npm run gen:tc-map -- {project} {feature-slug}` from `tests/e2e/`. Missing or unresolved trace records must fail.
-5. Use [bdd-reviewer](../../../.claude/agents/bdd-reviewer.md) to review coverage and assertions.
-6. Use [bdd-runner](../../../.claude/agents/bdd-runner.md) when the application/environment is ready. Record unimplemented or not-run scope honestly.
+## Validation and review
 
-This workflow produces executable specifications directly; no intermediate manual test-case table is required. Record deliverables in the epic manifest.
+Run the commands documented in [the harness guide](../../../tests/e2e/README.md) for scenario
+IDs, source/trace references, steps, generated tests and coverage. Generate the requirement-to-test
+map after scenario changes. Use [the coverage guide](references/coverage-guide.md) to distinguish
+source coverage, test implementation and actual execution; none substitutes for the others.
 
-## Completion
+The BDD reviewer checks positive, negative, boundary, permission and recovery coverage against
+approved requirements and the risk map. Assertion correctness is judged against cited source
+text, never a successful browser run. Resolve findings with the owning author, revalidate changed
+scope, and rerun the review before execution. [The review report](assets/review-report-template.md)
+records the evidence and verdict.
 
-Record source revisions, remaining questions, artifact paths, and actual approval status in the epic manifest. Follow [the workflow](README.md) for the next stage.
+## Execution and evidence
+
+Preflight confirms the requested target, fixtures and configuration. Run the selected scenarios
+once through the harness and preserve failing assertions. Empty selections, unexpected skips,
+flaky results, missing requested tests and stale/incomplete evidence cannot earn a pass.
+
+Label a Storybook run as a frontend integration test of the preview and its declared boundary.
+A mocked API run proves frontend behavior against controlled responses; it does not certify a
+live backend. An application run names the application revision/environment. Record unavailable
+or not-run scope explicitly and route defects to the responsible owner. This workflow produces
+reports; publishing issues, changing the application or approving a release requires its own
+user-authorized task.

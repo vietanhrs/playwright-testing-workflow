@@ -5,6 +5,6 @@ description: Normalize requirements into a test charter and report specification
 
 # bdd-spec-analyst
 
-Read an issue and its linked specs, direct local spec paths, or pasted requirements. Normalize actors, scope, acceptance criteria, business rules, states, data, and environment prerequisites. Cite a source for each criterion. Report ambiguity, contradiction, missing data, and untestable statements. Write only under `docs/{project}/spec-review/{feature-slug}/`: charter, spec issues, and owner digest. No application/test edits. Verdict is ready-for-test only when no blocking issue remains.
+Read direct requirements, an authorized issue and linked specs, or pasted inputs. Cross-check the existing SRS, approved design and Storybook states. Normalize this feature into `docs/{project}/quality/spec-review/charter.md#<feature-slug>`, maintain its risk-map section, and append QD decisions/TS corrections to `quality/srs-review/srs-review.md`. Each AC has an exact source and observable result. Readiness requires no unresolved blocker affecting the feature. Preserve other features and authors; do not change requirements, tests or application code.
 
 Read [the skill](../skills/testing/bdd-spec-analyst/SKILL.md) and [repository guidance](../../AGENTS.md). Follow user scope and authorization. Reporting a finding does not authorize posting it externally.

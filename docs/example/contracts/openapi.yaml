@@ -1,0 +1,102 @@
+openapi: 3.1.0
+info:
+  title: Example request contract
+  version: 1.0.0
+  description: Synthetic local API. Records last only while the example server runs.
+servers:
+  - url: http://127.0.0.1:4173
+paths:
+  /api/requests:
+    post:
+      operationId: createRequest
+      summary: Save a request with a valid trimmed title
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                  description: Client trims surrounding spaces; server validates again after trimming.
+      responses:
+        '201':
+          description: Saved request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+        '400':
+          description: Invalid title or malformed JSON
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Body exceeds the example service limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Service unavailable; deterministic frontend test uses an explicit contract stub
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              example:
+                code: UNAVAILABLE
+                message: Service temporarily unavailable.
+  /api/requests/{id}:
+    get:
+      operationId: getRequest
+      summary: Retrieve a saved request during the server lifetime
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Matching saved request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Request'
+        '404':
+          description: Unknown request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Request:
+      type: object
+      additionalProperties: false
+      required: [id, title, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 1
+          maxLength: 80
+        status:
+          type: string
+          const: submitted
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string

@@ -1,5 +1,5 @@
-<!-- Template Reference: UX-spec | Version: 1.0 -->
-<!-- Requires an approved BP (Step 03) for the same feature before writing this. -->
+<!-- Template Reference: UX-spec | Version: 2.0 -->
+<!-- Requires approved BRD scope (Step 51 phase A) for the same feature before writing this. -->
 
 # UX Spec: [Feature Name]
 
@@ -14,7 +14,7 @@
 | Feature | [Feature Name]            |
 | Persona | [Guest / Registered / ... — from the product's actor list] |
 | Author  | [Author Name]             |
-| Date    | DD/MM/YYYY                |
+| Date    | YYYY-MM-DD                |
 
 ---
 
@@ -28,8 +28,9 @@
 
 ## 4. Platforms
 
-[Pulled from the product's `docs/ARCHITECTURE.md` §1 Stack — e.g. "Web only" or
-"Web + mobile app". Note any flow differences by platform where they exist.]
+[Read approved project context and BRD scope. Specify supported browser/device classes,
+viewport constraints and accessibility needs. Record any differences in the user journey;
+do not infer product requirements from the test environment configuration.]
 
 ## 5. States
 
@@ -75,5 +76,7 @@ stateDiagram-v2
 
 | Document Type | Name / Link                | Notes                        |
 |----------------|-----------------------------|-------------------------------|
-| Gate 0 output  | [Link to BP+BS (Path A), SRS+BRD (Path B step 51), or pre-existing BRD+SRS] | Mandatory |
-| Epic Tracker   | [Link to epic ticket]      | Original ticket for the feature |
+| BRD | `docs/{project}/features/brd/BRD.md` and objective/scope IDs | Approved before UX |
+| Supporting evidence | [Link to research, business process or approved decisions] | When relevant |
+| SRS | [Link to existing SRS, or pending] | Authored/refined after screens; not a prerequisite for new UX |
+| Epic manifest | [Link to local epic manifest] | Scope and approval record |

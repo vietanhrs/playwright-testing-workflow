@@ -1,6 +1,13 @@
 # Repository guidance
 
-Follow [AGENTS.md](AGENTS.md). The five roles in [.claude/agents/](.claude/agents/README.md)
-use the skills in [.claude/skills/](.claude/skills/README.md). Read only the method files
-relevant to the requested stage. All shell commands and evidence paths are documented in
-[the test harness](tests/e2e/README.md). No external tracker, AI service, or private repository is required.
+Follow [AGENTS.md](AGENTS.md). The six roles in [the agent index](.claude/agents/README.md)
+use [the skill entrypoints](.claude/skills/README.md). Read only methods relevant to the stage.
+
+The workflow covers business requirements, UX, screen specifications, Storybook, API contracts,
+BDD test design and implementation, coverage review, Playwright execution, and evidence.
+Use the [workflow diagram and table](.prompts/tasks/feature-workflow/README.md) together.
+SRS and Storybook are reviewed jointly after screen design. The BRD is approved before UX.
+
+All reusable guidance and examples are English. Configure paths and environment details in
+[project context](docs/PROJECT.md) and [test binding](docs/ARCHITECTURE.md). External trackers
+and AI services are optional. Agent instructions never authorize unrelated external actions.
