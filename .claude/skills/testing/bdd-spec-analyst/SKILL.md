@@ -1,21 +1,14 @@
 ---
 name: bdd-spec-analyst
-description: Normalize requirements into a test charter and report specification gaps.
+description: Inspect supplied Gherkin for scope, oracle clarity, conflicts and automation prerequisites.
 ---
 
 # bdd-spec-analyst
 
-Read direct requirements, an authorized issue and linked specs, or pasted inputs. Cross-check the existing SRS, approved design and Storybook states. Normalize this feature into `docs/{project}/quality/spec-review/charter.md#<feature-slug>`, maintain its risk-map section, and append QD decisions/TS corrections to `quality/srs-review/srs-review.md`. Each AC has an exact source and observable result. Readiness requires no unresolved blocker affecting the feature. Preserve other features and authors; do not change requirements, tests or application code.
+Inspect the supplied Gherkin and record executable scope without authoring upstream requirements. Write intake and decisions; leave scenario/test changes to their owners.
 
-## Method files
+- [Read inputs](read-sources.md) and [assess readiness](analyze-spec.md).
+- [Write the intake charter](write-charter.md) and [shared decisions](spec-review-report.md).
+- Use [risk notes](risk-map.md) or an optional [conventions scan](conventions-scan.md) when useful.
 
-- [read-sources](read-sources.md)
-- [write-charter](write-charter.md)
-- [analyze-spec](analyze-spec.md)
-- [shared decisions and corrections](spec-review-report.md)
-- [risk map and exploratory charters](risk-map.md)
-- [conventions scan](conventions-scan.md) — only for adoption or inconsistent test expectations
-
-## Shared contracts
-
-Read [project conventions](../_shared/project-conventions.md), [source rules](../_shared/doc-sources.md), [test design](../_shared/test-design-techniques.md), [Gherkin style](../_shared/gherkin-style.md), [no fake pass](../_shared/no-fake-pass.md), and [no fake finding](../_shared/no-fake-finding.md) as applicable. Commands run from `tests/e2e/` unless stated otherwise.
+Follow [operating rules](../_shared/agent-operating-rules.md), [project conventions](../_shared/project-conventions.md), [input authority](../_shared/doc-sources.md), [Gherkin style](../_shared/gherkin-style.md), [no fake pass](../_shared/no-fake-pass.md) and [no fake finding](../_shared/no-fake-finding.md). Commands run from `tests/e2e/` unless stated otherwise.

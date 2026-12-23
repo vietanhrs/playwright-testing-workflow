@@ -1,13 +1,16 @@
 # Contributing
 
-Keep workflow guidance portable and English-only. Change the source spec before changing an
-expected test result. Explain which requirement a change affects and how it was validated.
+Start with [AGENTS.md](AGENTS.md) and the [workflow](.prompts/tasks/feature-workflow/README.md).
+Keep the first input as Gherkin and maintain the same stages in diagrams, tables, agents,
+skills, templates, and runnable commands.
 
-Run `npm run check`, `npm run test:unit`, and `npm test` before submitting a change.
-Include new reference files in the documentation index and migration inventory. Build and check
-Storybook when preview code changes. Do not hand-edit generated `STEP-VOCABULARY.md`, `tc-map.md`,
-or coverage pages; regenerate them. Review both successful and failing
-paths when changing the harness. Keep package versions pinned and commit the lockfile.
+Update the [migration inventory](docs/MIGRATION-INVENTORY.json) for added or retired files.
+Keep generic English examples and local references; do not import private names, hosts, data,
+credentials, or unrelated application-delivery tooling.
 
-Use [the pull request template](.github/pull_request_template.md). Do not include execution
-artifacts containing application data in public commits.
+Run `npm run check`, `npm run test:unit`, and browser tests affected by the change. Changes to
+reporters or gates need negative cases for missing, stale, skipped, retried, and malformed
+results as applicable. State tests actually run and remaining limitations in the pull request.
+
+Agent review is not business approval or test execution. Report evidence separately and
+preserve strict failures. See [evidence handling](SECURITY.md).

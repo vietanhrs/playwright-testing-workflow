@@ -1,34 +1,28 @@
 {
   "name": "playwright-testing-workflow",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=22.12"
   },
   "scripts": {
-    "check": "npm run docs:check && npm run ba:check && npm run check:storybook && npm --prefix tests/e2e run check",
+    "check": "npm run docs:check && npm --prefix tests/e2e run check",
     "docs:check": "node scripts/validate-docs.mjs",
-    "ba:check": "node .claude/skills/ba-doc-standard/scripts/validate-ba.mjs --project example",
-    "check:storybook": "tsc --noEmit --project examples/storybook/tsconfig.json",
     "test:unit": "npm --prefix tests/e2e run test:unit",
     "test": "npm --prefix tests/e2e test --",
     "test:app": "npm --prefix tests/e2e run test:app --",
     "test:e2e": "npm --prefix tests/e2e run test:e2e --",
     "report": "npm --prefix tests/e2e run report",
-    "storybook": "storybook dev -p 6006 -c examples/storybook/.storybook --ci --disable-telemetry",
-    "build-storybook": "storybook build -c examples/storybook/.storybook -o storybook-static --disable-telemetry",
-    "test:storybook": "playwright test --config examples/storybook/playwright.config.ts",
     "coverage": "npm --prefix tests/e2e run gen:coverage --",
-    "report:history": "npm --prefix tests/e2e run report:history --"
+    "report:history": "npm --prefix tests/e2e run report:history --",
+    "verify:result": "npm --prefix tests/e2e run verify:result --",
+    "verify:commands": "npm --prefix tests/e2e run verify:commands --"
   },
   "workspaces": [
     "tests/e2e"
   ],
   "devDependencies": {
-    "@storybook/html-vite": "10.6.5",
-    "storybook": "10.6.5",
-    "vite": "8.3.5",
     "yaml": "2.9.1"
   }
 }

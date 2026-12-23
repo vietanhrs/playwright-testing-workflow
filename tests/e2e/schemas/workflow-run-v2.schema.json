@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "workflow-run/v2"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "startedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "requested": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TC-[A-Z0-9]+-\\d{3,}[a-z]?$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "command": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "inputHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "dirty": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "target": {
+      "enum": [
+        "example",
+        "journey",
+        "app"
+      ]
+    },
+    "finishedAt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notRun": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^TC-[A-Z0-9]+-\\d{3,}[a-z]?$"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "selected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "ERROR"
+      ]
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 0
+    },
+    "runnerStatus": {
+      "enum": [
+        "passed",
+        "failed",
+        "timedout",
+        "interrupted"
+      ]
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^TC-[A-Z0-9]+-\\d{3,}[a-z]?$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "outcome": {
+            "enum": [
+              "expected",
+              "unexpected",
+              "flaky",
+              "skipped"
+            ]
+          },
+          "expectedStatus": {
+            "enum": [
+              "passed",
+              "failed",
+              "timedOut",
+              "skipped",
+              "interrupted"
+            ]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 0
+          },
+          "file": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "boundary": {
+            "enum": [
+              "mocked-api",
+              "live-api",
+              "browser-only"
+            ]
+          },
+          "attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "passed",
+                    "failed",
+                    "timedOut",
+                    "skipped",
+                    "interrupted"
+                  ]
+                },
+                "retry": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 0
+                },
+                "attachments": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    },
+                    "required": [
+                      "name"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "status",
+                "retry",
+                "errors",
+                "attachments"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "outcome",
+          "expectedStatus",
+          "tags",
+          "attempts"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schema",
+    "runId",
+    "startedAt",
+    "project",
+    "requested",
+    "command",
+    "inputHash",
+    "revision",
+    "dirty",
+    "target",
+    "finishedAt",
+    "notRun",
+    "selected",
+    "verdict",
+    "reasons",
+    "runnerStatus",
+    "cases"
+  ],
+  "additionalProperties": false
+}

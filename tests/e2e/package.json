@@ -7,9 +7,9 @@
     "check": "tsc --noEmit && npm run validate:tcid && npm run validate:feature && npm run validate:steps && npm run gen:tc-map -- example submit-request && bddgen",
     "test:unit": "tsx --test scripts/*.test.ts && node --test ../../scripts/*.test.mjs",
     "gen": "bddgen",
-    "test": "node scripts/run.mjs example",
-    "test:app": "node scripts/run.mjs app",
-    "test:e2e": "node scripts/run.mjs journey",
+    "test": "tsx scripts/run.ts example",
+    "test:app": "tsx scripts/run.ts app",
+    "test:e2e": "tsx scripts/run.ts journey",
     "validate:tcid": "tsx scripts/validate-tcid.ts",
     "validate:feature": "tsx scripts/validate-feature.ts",
     "validate:steps": "tsx scripts/validate-steps.ts",
@@ -18,7 +18,9 @@
     "gen:coverage": "tsx scripts/gen-coverage.ts",
     "coverage": "tsx scripts/gen-coverage.ts",
     "report:history": "tsx scripts/report-history.ts",
-    "report": "playwright show-report reports/playwright-html"
+    "report": "playwright show-report reports/playwright-html",
+    "verify:result": "tsx scripts/verify-result.ts",
+    "verify:commands": "tsx scripts/verify-commands.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.59.1",
@@ -27,6 +29,7 @@
     "@cucumber/messages": "32.3.1",
     "@types/node": "22.19.15",
     "typescript": "5.9.3",
-    "tsx": "4.23.1"
+    "tsx": "4.23.1",
+    "@cucumber/cucumber-expressions": "19.0.0"
   }
 }

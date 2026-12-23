@@ -1,18 +1,14 @@
-# Execute and retain evidence
+# Execute and retain fresh evidence
 
-1. Complete the run plan and preflight application readiness, test data, and accounts.
-2. Run validators, generate bindings, and execute the selected tests using the harness scripts.
-3. Read process exit status and fresh `tests/e2e/reports/gate/results.json` and `gate-decision.md`.
-4. Inspect HTML report, screenshots, traces, and failure error text. A missing artifact must be noted, not fabricated.
-5. Classify each failure and write the human bug report under the same reports gate directory.
-6. If local history is requested, run [the history command](../test-report/index.md) after judging
-   this fresh round. Preserve scope and run identity; history is not another judgment.
+1. Complete the run plan and preflight. Record failed/unavailable prerequisites honestly.
+2. Execute the selected suite through its wrapper so validation, generation, selection and reporting remain consistent.
+3. Read the process status and fresh `tests/e2e/reports/gate/` manifest, execution log, result, gate decision and `verification.json`. Run `npm run verify:result` from `tests/e2e/` before reporting a result as verified; a readable result JSON alone is insufficient.
+4. Reconcile every requested TC ID with cases and `notRun`, including all outline rows. Verify project, command/scope, timestamps, run identity, unchanged input fingerprints and evidence content. Read the verdict and reason: both a verified FAIL and an ERROR exit nonzero, but they mean different things.
+5. Inspect error text, screenshots, traces and the browser report. List missing evidence with its reason. Diagnose scenario/script/environment causes before reporting a product bug.
+6. The wrapper retains round files under `tests/e2e/reports/rounds/{runId}/`, and the reporter copies attachments into that round's `assets/` directory. Check these paths before claiming evidence was retained. Use [local history](../test-report/index.md) when a project dashboard or a further snapshot is useful. Keep the original verdict/attempts visible.
 
-Playwright execution always produces a machine report when tests are discovered; configuration or
-startup failures may occur earlier. In that case report the command/error and do not reuse an old
-report as current evidence. The runner script clears the gate directory before generation.
-No test or application changes are allowed in this role. Route fixes to the relevant owner.
+Startup or configuration failures can occur before a reporter produces results. Report the actual command and error with ERROR/blocked scope; never reuse a previous run's JSON as this run's evidence. The wrapper clears the gate directory before generation, and a missing current result cannot be hand-filled as PASS or a product FAIL. Invalid or changed evidence is ERROR even if an earlier report said PASS.
 
-For an explicit TC list, reconcile requested IDs against result cases and `notRun`: each request
-must be accounted for, no outside case may influence its verdict, and missing execution is never
-PASS. Record the browser/environment and mocked/live boundary alongside the exact command.
+The runner does not fix tests or the application. Route findings to their owner. A necessary rerun uses a new identity and records the reason; no expectation edits, hidden retries or merging of unrelated environments can erase the original result.
+
+The human report is an interpretation of machine evidence, not another competing result schema. Keep all execution artifacts under the ignored report paths.

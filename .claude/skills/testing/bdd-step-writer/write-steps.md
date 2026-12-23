@@ -1,26 +1,13 @@
-# Implement steps
+# Implement scenario bindings
 
-Read the scenario and its screen contract, then search [the step vocabulary](../../../../tests/e2e/STEP-VOCABULARY.md).
-Read the screen's Storybook state map and any approved operations in
-`docs/{project}/contracts/openapi.yaml` before implementing request/response assertions or mocks.
-Reuse an existing step when its meaning matches. Otherwise add a clear, parameterized expression
-under `tests/e2e/src/steps/{project}/` and a Page Object under `src/pages/{project}/`.
+Read the selected Gherkin, intake decisions and [vocabulary](../../../../tests/e2e/STEP-VOCABULARY.md). Reuse expressions only when their semantics match. Place thin step definitions under `tests/e2e/src/steps/{project}/` and Page Objects under `src/pages/{project}/`.
 
-Import Given/When/Then from the shared fixture. Extend the existing Page Object base and register
-new Page Objects as fixtures. Steps delegate interactions and assertions; Page Objects own locators,
-waits, and browser behavior. Each Then must have an observable falsifiable assertion.
+Import Given/When/Then from the shared fixture, extend the existing Page Object base and register fixtures. Page Objects own locators, waits, interactions and assertions. Every Then/And/But outcome reaches a falsifiable assertion using supplied expected values. A helper returning a value without asserting it does not satisfy a Then.
 
-Use screen-contract test IDs and accessible roles/labels. Prefer web-first assertions and explicit
-readiness over sleeps. Keep expected values from the specification and scenario. Do not catch
-assertion errors or silently skip missing prerequisites. Use the existing unauthenticated context
-unless the charter requires another role; implement required authentication fixtures explicitly.
+Prefer accessible roles/labels and existing stable test IDs. Read selector documentation when available; otherwise inspect controls to establish a stable binding and record it as test-binding context. Do not require authoring full screen specifications. Inspecting actual controls may identify a locator, not the expected result.
 
-For a mocked boundary, verify the frontend sends the contract's method/path/body and handles its
-documented success/error shapes. For a live boundary, use authorized test data and verify the
-observable application outcome. Keep both test modes labeled; a Storybook story or stubbed response
-does not prove live integration. Missing contract details or selector definitions go back to their
-owners before implementing dependent assertions. Do not create an application implementation here.
+Use web-first assertions, deterministic scenario data and explicit readiness. Avoid fixed sleeps, hardcoded environment URLs, swallowed failures and implicit account fallback. Every case gets isolated browser state; shared service data also needs unique records or a deliberate serial strategy and cleanup. Implement `@isolated` authentication resets when using shared storage state.
 
-Regenerate vocabulary, validate steps, typecheck, and generate bindings. Changes to shared support
-or config need proportionate review and must stay within the requested scope; preserve gate semantics.
-Hand test execution to the runner after review. See [vocabulary lifecycle](step-vocabulary.md).
+For API assertions/mocks, read the actual operation, method/path, request shape, response and errors. Verify that frontend calls and stubs agree with that contract. Mark boundaries as mocked or live. A browser-only scenario that makes no API-contract assertion need not invent an API specification.
+
+Keep application behavior and feature expectations unchanged. Missing required contract facts return to the appropriate owner. Regenerate vocabulary, run static checks/typechecking and generate bindings. Hand the implementation to independent review before execution. Shared helper changes require proportionate regression scope; do not weaken framework gates for one case.

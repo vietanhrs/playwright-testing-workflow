@@ -1,38 +1,20 @@
-# Plan a test run
+# Plan an exact test run
 
-Resolve project, feature/TC scope, and requested layers. Read the package scripts and configuration.
-Record prerequisites, selected IDs, expected case count, environment, and exact command in the report.
-Record whether the test exercises `mocked-api`, `live-api` or `browser-only` behavior. Confirm
-required Storybook/design review and API-contract dependencies were handed off before execution.
+Read the current harness scripts/configuration, reviewed scenario scope and requested test target. Record project, source/review identity, concrete TC IDs, layer, browser, environment, expected count, command and `browser-only`, `mocked-api` or `live-api` boundary.
 
 From repository root:
-- `npm test`: bundled example feature tests.
-- `npm run test:e2e`: bundled example journeys, serial.
-- `npm run test:app`: real application, requires `BASE_URL` and `PROJECT` environment variables.
-- `npm run test:app -- --grep @TC-MODULE-001`: one case within the configured project.
 
-Default runs exclude `@e2e`, `@monkey`, and `@not-implemented`; enable layers explicitly with
-`INCLUDE_E2E=1`, `INCLUDE_MONKEY=1`, or `INCLUDE_NOT_IMPLEMENTED=1` as appropriate.
-Each feature folder is selected through `PROJECT`, not hardcoded customer tags.
-No monkey scenario ships in the starter; add seeded invariants before selecting that layer.
+- `npm test`: bundled example feature scope.
+- `npm run test:e2e`: bundled example journeys.
+- `npm run test:app`: adopted application, with `BASE_URL` and `PROJECT` set.
+- `REQUESTED_TC_IDS=TC-MODULE-001 npm run test:app`: one exact case in that project.
 
-Do not claim full requirement coverage when a subset is requested. Missing environment,
-zero matches, or missing data is a blocked/not-run result, not a pass. Use fresh round results;
-manual retries do not merge or overwrite the interpretation of the original run.
+For an explicit list, set `REQUESTED_TC_IDS` to the exact comma/space-separated concrete IDs and use the run wrapper. It derives the browser selection and rejects user-supplied `--grep`, reporter, configuration and other scope overrides. Only `--headed` and `--workers=N` wrapper options are supported. Do not silently discard unknown IDs or add cases. Outline requests use row IDs, not the parent tag. Without an explicit list, the wrapper records the active concrete inventory as the requested set before execution.
 
-## Exact requested IDs
+Enable journey, monkey, usability or unimplemented scopes only when requested using the supported flags in [the harness](../../../../tests/e2e/README.md). A filtered-out requested case remains not run and prevents PASS. No monkey engine ships by default.
 
-When a caller provides an explicit list, preserve it exactly. Set `REQUESTED_TC_IDS` to the
-comma- or space-separated TC IDs and use the normal run wrapper; it constructs the selection
-and rejects a conflicting separate `--grep`. Do not quietly drop unknown IDs or add others.
-For Scenario Outlines request concrete row IDs such as `TC-REQUEST-002a`, not the parent outline tag.
-Resolve the correct project and opt-in layer flags before generation; filtered-out requested
-IDs must remain `notRun` and prevent PASS. Preflight still applies to explicitly scoped runs.
+Preflight installed tools/dependencies/browser, feature validity/bindings, application availability, role credentials and fixture data required for this boundary. Existing API contracts are required for their dependent assertions; BRD/SRS/UX/Storybook are not execution prerequisites. Missing setup or zero matches is blocked/not run, never pass.
 
-The portable result format is `workflow-run/v1`, produced by the existing reporter. Do not invent
-a second gate verdict or use a source repository's unrelated schema. Read the current harness
-commands before selecting a run; callers request scope, not weaker gate semantics.
+`WORKFLOW_TIMEOUT_SECONDS` bounds each wrapper command (default 300, supported range 1–3600). The wrapper executes structured argument arrays, runs prerequisites in order and stops after a failed command; later commands remain explicitly skipped. Read `execution.json` to distinguish a test failure from a launch error, timeout or skipped browser run. Additional verification commands use the documented `verify:commands` manifest rather than shell command strings.
 
-For optional usability testing, verify the feature's functional run passed first, then select
-the usability layer explicitly and report it separately. Read
-[the usability method](../_shared/usability-heuristics.md) only for that request.
+Run only the authorized target and scope. Record broader prerequisite checks separately. Do not change configuration, environment files, assertions or application behavior to prepare a passing result. If relevant test artifacts changed after review, obtain the affected review before relying on it.

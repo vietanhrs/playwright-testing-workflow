@@ -1,22 +1,9 @@
-# Read and reconcile sources
+# Read supplied scenarios and supporting context
 
-Accept an authorized issue reference, direct repository documents or pasted specifications.
-A tracker is optional. Follow relevant linked sources to close the requirement context. Record
-inaccessible content as an open QD question; never guess it or expose credentials attempting access.
+Start with the requested `.feature` files or pasted Gherkin, project slug and intended test target. Read existing test configuration and relevant [source context](../_shared/doc-sources.md). Preserve original paths/IDs and record the revision or source identity used for intake.
 
-Resolve the project once. Read approved BRD/SRS, UX, screen specifications and Storybook state
-references from the [source map](../_shared/doc-sources.md). Record source paths, revisions and
-precise sections. Read API contracts when frontend request/response expectations depend on them.
+List concrete scenarios, including each Examples row, with Given state, When action and Then outcome. Separate supplied expected behavior from inferred details. Inspect linked API/selector contracts only when needed for the selected tests. Existing BRD/SRS/design files may clarify a conflict but their absence is not a prerequisite failure.
 
-Cross-check an existing SRS in every input mode:
-- Matching requirement agrees: cite its approved UC/BR and condition.
-- Matching requirement disagrees: quote both sources and raise a decision. A change request
-  can propose different behavior but does not silently amend approved requirements.
-- No matching requirement: record a new requirement needing an authoring/approval pass.
-- No SRS: record that absence; business input can be analyzed, but do not label an unapproved
-  package ready for the full documented testing workflow.
+Application inspection can locate routes, accessible names, fixtures and supported integration paths. Do not derive expected text, permissions, calculations or response statuses from the application. An observed mismatch is evidence to investigate, not an automatic instruction to rewrite the scenario.
 
-Distinguish requirements, approved presentation/interface contracts, observations and assumptions.
-A running app, Storybook output or existing test supplies no independent authority for a business rule.
-Read source story files to confirm preview coverage, not to invent expected text or data.
-List every source actually read and its role. Review contradictions with their test impact.
+If sources disagree, quote both and identify affected IDs. Ask the narrow decision needed to implement the test; continue independent scenarios where possible. Inaccessible optional context is not automatically blocking. Inaccessible source material needed to determine an expected result is a specific blocked assertion.

@@ -1,16 +1,9 @@
-# Write seeded exploratory scenarios
+# Optional seeded exploration
 
-This is an optional extension; the starter ships no monkey engine or default monkey scenarios.
-Add one only when the project benefits from state exploration beyond deterministic examples.
+The starter ships no monkey engine. Add it only when supplied scenarios or an explicit request call for bounded state exploration.
 
-Derive invariants from the charter and SRS: no unauthorized action, no data loss, consistent totals,
-and valid state transitions. Define actions allowed per state, initial data, role, seed, maximum
-steps, time budget, and cleanup. An invariant needs an observable falsifiable assertion.
+Use settled scenario/contract invariants, with an initial state, actor, deterministic seed, allowed actions, maximum steps/time and cleanup. Each invariant needs a falsifiable assertion. Guessed permissions, thresholds or state transitions cannot become acceptance oracles.
 
-Place scenarios under `tests/e2e/features/{project}/monkey/`, tag `@monkey` plus a classification
-and TC ID, and preserve oracle/trace records. Implement a bounded seeded action generator and
-record its seed and action history with failure evidence. Replay must use the same seed and initial
-state. Exploratory observations outside a cited invariant are findings awaiting confirmation.
+Place scenarios under `tests/e2e/features/{project}/monkey/` with `@monkey`, a classification and unique TC IDs. Implement the generator before enabling the layer. Retain seed and action history for replay. Best-effort random actions cannot suppress invariant failures.
 
-Implement supporting fixtures and steps before enabling `INCLUDE_MONKEY=1`. Zero matching scenarios
-must fail. Do not claim that random exploration establishes exhaustive coverage.
+Report observations outside the stated invariants separately. Zero matches fail the selection gate; random exploration never proves exhaustive coverage.

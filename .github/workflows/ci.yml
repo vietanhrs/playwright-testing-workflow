@@ -3,7 +3,26 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  validate-and-test:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run test:unit
+      - run: npm run coverage -- example --require-complete
+      - name: Generated maps and coverage must be current
+        run: git diff --exit-code
+  browser:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [feature, journey]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -13,26 +32,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run check
-      - run: npm run test:unit
-      - run: npm run build-storybook
-      - run: npm run test:storybook
-      - run: npm test
+      - if: matrix.suite == 'feature'
+        run: npm test
+      - if: matrix.suite == 'journey'
+        run: npm run test:e2e
+      - run: npm run verify:result
       - run: npm run report:history -- example
-      - name: Upload feature evidence
+      - name: Preserve execution evidence, including failed attempts
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: feature-evidence
-          path: tests/e2e/reports/
-          retention-days: 7
-      - run: npm run test:e2e
-      - run: npm run report:history -- example
-      - run: npm run coverage -- example
-      - name: Upload journey evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: journey-evidence
+          name: ${{ matrix.suite }}-evidence
           path: tests/e2e/reports/
           retention-days: 7

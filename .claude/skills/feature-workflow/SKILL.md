@@ -1,33 +1,33 @@
 ---
 name: feature-workflow
-description: Author or adopt approved business requirements, UX and screen contracts, a required Storybook preview, and frontend API contracts; hand them to traceable Playwright integration tests. Use when creating or updating these artifacts or coordinating their approval and BDD handoff.
+description: Coordinate supplied Gherkin scenarios through Playwright step implementation, independent test review, scoped execution, and verified results. Use for adopting or running this testing workflow, not business or design authoring.
 ---
 
-# Feature workflow
+# Gherkin-to-results coordinator
 
-Read [the workflow](../../../.prompts/tasks/feature-workflow/README.md). Resolve project,
-epic and feature scope, then load the active instruction and its templates from
-[the catalog](../../../.prompts/tasks/feature-workflow/CATALOG.md). Keep drafts, observed
-behavior and approved requirements distinct. Use the
-[epic manifest](../../../.prompts/tasks/epic-template/index.md) to track actual approvals.
+Read the [workflow diagram and matching stage table](../../../.prompts/tasks/feature-workflow/README.md).
+Resolve the current project, supplied feature files and requested test scope. Use the
+[project binding](../../../docs/PROJECT.md) and [environment binding](../../../docs/ARCHITECTURE.md).
 
-## Order and handoffs
+Dispatch [intake](../testing/bdd-spec-analyst/SKILL.md),
+[normalization](../testing/bdd-feature-writer/SKILL.md),
+[step implementation](../testing/bdd-step-writer/SKILL.md), executable validation/mapping,
+[independent review](../testing/bdd-reviewer/SKILL.md), and
+[execution/result verification](../testing/bdd-runner/SKILL.md) in that order.
 
-1. Approve the BRD and scope before UX. Use the canonical
-   [BA standard](../ba-doc-standard/SKILL.md) for BRD/SRS structure and review.
-2. Specify journeys/states, then screens/components and selector contracts.
-3. Author SRS and required Storybook stories in parallel from the screen design. Record
-   story IDs and all required states. Obtain one joint SRS + screens + Storybook approval.
-4. Run `bdd-spec-analyst` for the product charter, risk map and shared decision cards, then
-   `bdd-feature-writer` for sourced Gherkin scenarios.
-5. Design or adopt the frontend API contract after joint approval, alongside BDD authoring.
-   It and the mocked/live policy must be ready before API-dependent step implementation;
-   record N/A with a reason if the feature has no API.
-6. Run `bdd-step-writer`, validation/map/coverage generation, `bdd-reviewer`, then `bdd-runner`.
-   Keep requirement coverage, assertions and actual execution evidence distinct.
+Existing Gherkin is the first input. Preserve its meaning and stable IDs; unresolved expectations
+remain owner decisions. Adopt relevant API/selector contracts without adding upstream BRD/SRS,
+UX, Storybook or API-design stages. Use [templates](../../../.prompts/tasks/feature-workflow/CATALOG.md)
+for artifacts that the selected scope actually needs.
 
-Use the [path guide](../../../.prompts/tasks/feature-workflow/references/path-rule.md).
-Existing approved documents may be adopted at their recorded paths after checking the same
-contracts; never create competing copies. Optional shell decorators and walkthrough stories
-belong in Storybook. Application technical design, development and release are outside this
-workflow. External publication or messaging needs user authorization.
+Carry source/test revisions, selected TC/Examples IDs, declared dependency boundary and open
+findings across handoffs. Use a fresh review context. Changed inputs invalidate affected review
+and execution evidence. A review PASS or map is not an executed test result.
+
+Use [verification mechanics](../../../docs/VERIFICATION.md) and actual
+[harness commands](../../../tests/e2e/README.md). Never erase failure, missing scope or flaky
+execution to produce PASS. Stop affected execution on blocked prerequisites and report what
+was not run, its owner and next action. Retain earlier attempts when rerunning.
+
+Finish with verified machine status, evidence locations, triage and unrun scope. Application
+changes, tracker posting and release actions are outside this workflow's authorization.

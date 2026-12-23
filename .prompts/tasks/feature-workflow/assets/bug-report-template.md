@@ -1,33 +1,15 @@
-# Frontend test finding — {feature-slug}
+# Confirmed defect — {short title}
 
-ID: {id} · Status: Draft · Severity: {severity} · Owner role: {role}
-Class: {application / test / environment / specification / unresolved}
+ID: {local ID} · TC: {id} · Run: {id} · Classification: {application / test / environment / scenario decision}
 
-## Context and expected behavior
+- Expected: {Then outcome or applicable contract quote and source}.
+- Actual: {observed difference}.
+- Reproduction: {minimal steps, synthetic data, environment and role}.
+- Evidence: {trace/screenshot/log/result paths and run identity}.
+- Reproduction status: {confirmed/unconfirmed; do not label an unconfirmed candidate a defect}.
+- Impact and owner: {affected behavior and responsible role}.
+- Boundary: {mocked/live dependencies; checks not performed}.
+- Related attempt or decision: {reference}.
 
-- TC IDs and feature file: {IDs and path:line}
-- Approved expected result: {UC/BR/screen anchor, exact requirement and revision}
-- Target and API boundary: {application or Storybook; mocked/live/none; contract revision}
-- Affected state/story/browser: {identifiers}
-
-## Actual result and reproduction
-
-[Observed outcome, first failing assertion and error location. Exact reproduction command,
-filter, deterministic input data, preconditions and actions. Redact credentials and personal data.]
-
-## Evidence and triage
-
-| Evidence | Path / run reference | Observation / unavailable reason |
-|---|---|---|
-| Screenshot | {path} | {fact} |
-| Playwright trace | {path} | {fact} |
-| Console/network/assertion log | {path} | {fact} |
-| Machine gate | {path and run ID} | {result} |
-
-[Explain the classification using evidence. Keep suspected causes separate from observed facts;
-a missing screenshot or trace must be stated. Do not weaken assertions to clear the finding.]
-
-## Resolution and verification
-
-[Responsible role, required decision/fix, source revisions affected, rerun command and actual
-result when available. Link specification ambiguities to the shared SRS review report.]
+Check environment, fixture and locator causes before attributing the defect to the application.
+No external issue or message is created by this template; that requires authorization.

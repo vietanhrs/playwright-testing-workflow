@@ -16,8 +16,9 @@ export interface StepDef {
   line: number;
 }
 
-export function listStepFiles(): string[] {
-  if (!fs.existsSync(STEPS_DIR)) return [];
+export function listStepFiles(root = ROOT): string[] {
+  const stepDir = path.join(root, 'src/steps');
+  if (!fs.existsSync(stepDir)) return [];
   const walk = (dir: string): string[] =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
       const p = path.join(dir, d.name);
@@ -26,17 +27,17 @@ export function listStepFiles(): string[] {
       if (d.name.endsWith('.steps.ts') && !d.name.startsWith('_')) return [p];
       return [];
     });
-  return walk(STEPS_DIR).sort();
+  return walk(stepDir).sort();
 }
 
 const STEP_RE = /\b(Given|When|Then)\(\s*(['"`])((?:\\.|(?!\2).)*)\2/gs;
 const PARAM_RE = /\{(\w+)\}/g;
 
-export function parseSteps(): StepDef[] {
+export function parseSteps(root = ROOT): StepDef[] {
   const out: StepDef[] = [];
-  for (const file of listStepFiles()) {
+  for (const file of listStepFiles(root)) {
     const src = fs.readFileSync(file, 'utf8');
-    const rel = path.relative(ROOT, file).split(path.sep).join('/');
+    const rel = path.relative(root, file).split(path.sep).join('/');
     let m: RegExpExecArray | null;
     STEP_RE.lastIndex = 0;
     while ((m = STEP_RE.exec(src)) !== null) {

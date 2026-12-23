@@ -1,30 +1,14 @@
-# Project paths and source identity
+# Paths and ownership
 
-Resolve one non-empty `{project}` slug for docs, features, steps and Page Objects. Use the
-existing project identity rather than guessing from a feature title. New feature/screen slugs
-follow [the slug rule](slug-rule.md); preserve existing IDs and linked filenames.
+Use one project slug and [project binding](../../../../docs/PROJECT.md). First inputs live in
+`tests/e2e/features/{project}/`; implementations live in `src/steps/{project}/` and
+`src/pages/{project}/` under the same harness. Generated specs and runtime reports stay ignored.
 
-| Artifact | Canonical path relative to the repository |
-|---|---|
-| BRD | `docs/{project}/features/brd/BRD.md` |
-| SRS | `docs/{project}/features/srs/SRS.md` |
-| UX | `docs/{project}/features/design/ux/{feature-slug}.md` |
-| Screens and sitemap | `docs/{project}/features/design/screens/{screen}.md`, `_index.md` |
-| Components and design rules | `docs/{project}/features/design/components/` |
-| Storybook preview map | `docs/{project}/features/design/storybook.md` |
-| API notes and REST contract | `docs/{project}/contracts/api-contract.md`, `openapi.yaml` |
-| Charter and risk map | `docs/{project}/quality/spec-review/charter.md`, `risk-map.md` — feature sections |
-| Shared business/spec decisions | `docs/{project}/quality/srs-review/srs-review.md` |
-| Generated requirement-to-test map | `docs/{project}/quality/spec-review/{feature-slug}/tc-map.md` |
-| Epic status manifest | `docs/{project}/epics/{epic}/index.md` |
-| Gherkin | `tests/e2e/features/{project}/` |
-| Steps and Page Objects | `tests/e2e/src/steps/{project}/`, `tests/e2e/src/pages/{project}/` |
+Keep charter/risk/decisions in `docs/{project}/quality/spec-review/`, maps/reviews in its
+`{scope}/` subfolder, binding coverage in `quality/coverage/`, and applicable existing API/selector
+contracts at their canonical locations. The [epic manifest](../../epic-template/index.md) is
+optional coordination and never requires business-authoring folders.
 
-Stories live in the host project's actual story source directory; the preview map records it.
-The included example uses `examples/storybook/`. Report locations follow the harness guide;
-execution evidence is generated and untracked.
-
-When adopting an existing project, document any supported alternate source path once in project
-context and use it consistently. Link canonical artifacts from the epic; never copy a second
-requirement file into an epic output folder. Keep source revisions and approval dates explicit.
-All reusable instructions/templates and example content are English and generic.
+Paths must remain repository-relative where tools require them; reject traversal, unsupported
+placeholders and accidental cross-project scope. Link an existing authoritative document
+rather than creating a second copy. Runtime run directories identify individual attempts.

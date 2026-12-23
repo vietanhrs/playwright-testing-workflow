@@ -1,5 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
+import { requestedIds } from './src/support/gate.js';
 import { tagPattern } from './src/support/tags.js';
 
 const project = process.env.PROJECT || 'example';
@@ -14,7 +15,11 @@ const excluded = [
   process.env.INCLUDE_NOT_IMPLEMENTED !== '1' && '@not-implemented',
   process.env.INCLUDE_USABILITY !== '1' && '@usability',
 ].filter((x): x is string => Boolean(x));
+const requested = requestedIds(process.env.REQUESTED_TC_IDS);
+const scopeTags = requested ? `(${[...new Set(requested.map(id => '@' + id.replace(/[a-z]$/, '')))].join(' or ')})` : '';
+const generationTags = [scopeTags, ...excluded.map(tag => `not ${tag}`)].filter(Boolean).join(' and ');
 const testDir = defineBddConfig({
+  tags: generationTags || undefined,
   features: `features/${project}/**/*.feature`,
   steps: ['src/fixtures/test.ts', 'src/steps/**/*.ts'],
   outputDir: '.features-gen',

@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, TEST_ROOT } from './lib/features.js';
+import { safePath, validateCommands, runCommands, commandVerdict } from './lib/verification.js';
+const [file] = process.argv.slice(2);
+if (!file) throw new Error('Usage: verify:commands -- <repository-relative-json-file>');
+const manifest = JSON.parse(fs.readFileSync(safePath(ROOT, file), 'utf8'));
+if (manifest.schema !== 'workflow-verification/v1' || Object.keys(manifest).some(key => !['schema', 'verification_commands'].includes(key))) throw new Error('Expected workflow-verification/v1 manifest');
+validateCommands(manifest.verification_commands);
+const results = await runCommands(manifest.verification_commands, ROOT);
+const verdict = commandVerdict(results);
+const dir = path.join(TEST_ROOT, 'reports/verification', new Date().toISOString().replace(/[:.]/g, '-'));
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(path.join(dir, 'commands.json'), JSON.stringify({ schema: 'workflow-verification-result/v1', verdict, results }, null, 2) + '\n');
+console.log(`${verdict}: ${path.relative(ROOT, dir)}/commands.json`);
+if (verdict !== 'PASS') process.exitCode = 1;

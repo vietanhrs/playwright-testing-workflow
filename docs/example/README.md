@@ -1,20 +1,19 @@
 # Worked example: request submission
 
-This synthetic example demonstrates the entire document-to-test chain. Approval/readiness
-labels are illustrative and do not represent a real stakeholder's sign-off.
+The first inputs are the [request scenarios](../../tests/e2e/features/example/requests/submit-request.test.feature)
+and the [correction journey](../../tests/e2e/features/example/e2e/correct-request.test.feature).
+They specify valid submission, blank/whitespace validation, a title boundary, and recovery.
 
-1. [BRD](features/brd/requests.md), [UX](features/design/ux/submit-request.md), and [screen contract](features/design/screens/RequestForm.md).
-2. [SRS](features/srs/requests.md) and [Storybook state mapping](features/design/storybook.md), reviewed as one design package.
-3. [API contract](contracts/openapi.yaml) and [API-to-UI mapping](contracts/api-contract.md).
-4. [Shared charter](quality/spec-review/charter.md#submit-request), [review ledger](quality/srs-review/srs-review.md), and [risk map](quality/spec-review/risk-map.md#submit-request).
-5. [Gherkin feature](../../tests/e2e/features/example/requests/submit-request.test.feature) and [journey](../../tests/e2e/features/example/e2e/correct-request.test.feature).
-6. [Steps](../../tests/e2e/src/steps/example/request.steps.ts), [Page Object](../../tests/e2e/src/pages/example/RequestPage.ts), [generated trace map](quality/spec-review/submit-request/tc-map.md), and [coverage](quality/coverage/coverage.md).
-7. [Review checklist record](quality/spec-review/submit-request/review.md), then `npm test` and `npm run test:e2e`.
+The existing local application/API in `examples/web/` is the test target. Supporting inputs:
+[API definition](contracts/openapi.yaml), [API binding](contracts/api-contract.md), and
+[selectors](contracts/selectors.md). No BRD/SRS or design preview is required.
 
-The [application](../../examples/web/index.html) calls the [local service](../../examples/web/server.mjs).
-Requests are stored only in server memory. Successful browser scenarios verify actual saved
-records. The unavailable-service scenario explicitly mocks one response and is labeled accordingly.
-The separate [Storybook example](../../examples/storybook/README.md) supplies fixed design states.
+The [charter](quality/spec-review/charter.md), [risk map](quality/spec-review/risk-map.md),
+[decision ledger](quality/spec-review/scenario-review.md), and [review checklist](quality/spec-review/submit-request/review.md)
+show the handoffs. The [map](quality/spec-review/submit-request/tc-map.md) and
+[binding coverage](quality/coverage/coverage.md) are generated from the scenarios and steps.
 
-Execution reports, screenshots and local run history are generated under `tests/e2e/reports/`
-and ignored. Condition coverage records authored links; it does not establish execution success.
+Run `npm test` for five application cases and `npm run test:e2e` for the correction journey.
+The outage is explicitly stubbed; normal submission/retrieval and the retry use the live local
+service. Generated execution evidence stays under `tests/e2e/reports/` and is not committed.
+Illustrative review documents are not evidence of an independent production approval.

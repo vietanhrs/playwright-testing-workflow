@@ -1,17 +1,9 @@
-# Write journey scenarios
+# Normalize journey scenarios
 
-Use the ready charter to identify a user goal spanning states, screens, roles, or integrations.
-Inventory main, alternative, and exception flows, including each handoff and persistence boundary.
-Cite every requirement involved and give each scenario a unique TC ID with `@e2e` and `@fn`
-or `@ui` classification. Put files under `tests/e2e/features/{project}/e2e/`.
+For supplied multi-screen, multi-actor or cross-service journeys, preserve the stated goal, handoffs, state transitions and outcome. Use unique concrete TC IDs, `@e2e` and one `@fn` or `@ui`; place files under `tests/e2e/features/{project}/e2e/`.
 
-Keep steps business-readable and reuse vocabulary. Actor switching needs explicit session and data
-isolation; do not reuse a privileged session by accident. State external prerequisites and cleanup.
-Use trace records for every covered requirement and all relevant screen paths.
-Use `# srs_ref:` for the specific journey steps and transitions, not every condition of every
-screen visited. Include request/response expectations from approved API contracts when needed,
-and distinguish a mocked frontend journey from a live application/service integration.
+Record session/account switches, required seeded state, live or mocked integration boundaries and cleanup. Actor switches must not reuse a privileged session accidentally. A saved-state assertion should use an authorized read-back or later visible state when the supplied journey requires persistence.
 
-The starter's correction flow demonstrates the journey mechanism on one screen. Real multi-screen
-journeys require project-specific fixtures and Page Objects. Execute with the correct project and
-`INCLUDE_E2E=1`; serial execution is the default until data isolation is proven.
+Reuse established vocabulary and Page Objects. Additional state transitions or failure branches are proposals until their outcomes are confirmed. Do not cite every requirement on a visited screen as covered by the journey.
+
+Select the correct project and enable the journey layer explicitly. Serial execution is a conservative default until fixture/data isolation is demonstrated. The bundled one-screen correction journey demonstrates orchestration, not coverage of an adopted application's multi-screen flow.

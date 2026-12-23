@@ -1,60 +1,41 @@
-# Epic manifest — {epic}
+# Test epic manifest — {epic}
 
-Project: {project} · Scope: {feature slugs} · Responsible owner role: {role}
+Project: {project} · Scope: {feature/TC IDs} · Responsible owner: {role}
 
-This manifest locates canonical documents and their actual approval status. Copy the epic
-workspace to `docs/{project}/epics/{epic}/`, resolve placeholders and keep requirement/design
-artifacts at their canonical project paths. Input evidence may live in epic `inputs/`; derived
-research may live in `outputs/`. Link the BRD/SRS instead of making epic-specific copies.
+Optional coordination manifest for existing scenarios and their automation. Copy to
+`docs/{project}/epics/{epic}/index.md`. This does not create an upstream business/design workflow.
 
 ## Rows
 
 | Artifact | Gate | Owner | Status | Approval date |
 |---|---|---|---|---|
-| `docs/{project}/features/brd/BRD.md` | BRD scope | Business owner / BA | todo | |
-| `docs/{project}/features/design/ux/{feature-slug}.md` | Design review | Design owner | todo | |
-| `docs/{project}/features/design/screens/{screen}.md` | Joint design approval | Design owner | todo | |
-| `docs/{project}/features/srs/SRS.md` | Joint design approval | Business owner / BA | todo | |
-| `docs/{project}/features/design/storybook.md` | Joint design approval | Design owner | todo | |
-| `docs/{project}/contracts/api-contract.md` | Test implementation readiness | Contract owner | todo | |
-| `docs/{project}/quality/srs-review/srs-review.md` | Shared decisions | BA | todo | |
-| `docs/{project}/quality/spec-review/charter.md` | Test design | Test analyst | todo | |
-| `docs/{project}/quality/spec-review/risk-map.md` | Test design | Test analyst | todo | |
+| `tests/e2e/features/{project}/{feature}.test.feature` | Scenario intake | Scenario owner | todo | |
+| `docs/{project}/quality/spec-review/charter.md` | Scope readiness | Test analyst | todo | |
+| `docs/{project}/quality/spec-review/scenario-review.md` | Decisions | Scenario owner / QA | todo | |
+| `docs/{project}/quality/spec-review/risk-map.md` | Scope review | Test analyst | todo | |
+| `docs/{project}/quality/spec-review/{scope}/tc-map.md` | Binding validation | Test author | todo | |
+| `docs/{project}/quality/spec-review/{scope}/review.md` | Independent test review | Reviewer | todo | |
 
 ## Row rules
 
-The repository's `scripts/validate-epic-manifest.py` checks structural status/date/path rules.
+- One repository-relative file per row; no directory, glob, anchor, traversal or duplicate.
+- Status: `todo`, `draft`, `approved`, or `superseded`.
+- Approved/superseded files must exist and carry a real ISO `YYYY-MM-DD` approval date.
+- Todo/draft rows have no approval date; resolve placeholders when instantiating.
+- Record actual owner decisions, not inferred approvals from generation or test success.
+- Add applicable existing contract and implementation files once their exact paths are known.
 
-- One row per artifact file, with a repo-relative path. No directory, glob, anchor or duplicate path.
-- Status is `todo`, `draft`, `approved` or `superseded`.
-- Approval date is a real ISO `YYYY-MM-DD` date only for `approved` or `superseded`; leave it empty otherwise.
-- Approved/superseded artifact files must exist. Future todo/draft destinations need not exist yet.
-- Keep placeholders as todo in this template; resolve them when instantiating. Add one row per
-  actual screen/UX file. Shared product files appear once even when they contain several features.
-- A generated artifact or passing test does not approve a requirement. Only record approval
-  supported by the responsible review decision and named source revision.
+The [validator](../../../scripts/validate-epic-manifest.py) checks structure, not approval truth.
+Record reviewed revisions and decision evidence below. Runtime evidence stays in its ignored run
+directory; link run IDs in the report rather than approving nonexistent artifact files here.
 
-## Sequence and approval record
+## Review and run handoff
 
-Approve BRD scope first. Draft UX and screens, then SRS and required Storybook stories in
-parallel. Record one joint approval covering SRS + all in-scope screens + Storybook preview.
-API contract design/adoption begins after that approval, alongside the BDD charter/scenarios,
-and is ready before API-dependent steps. When no API applies, record N/A with a reason in
-`contracts/api-contract.md` rather than fabricating an OpenAPI document.
+| Decision | Scope and input revision | Owner | Evidence |
+|---|---|---|---|
+| Scenario readiness | {TC IDs and feature revision} | {role} | {actual decision} |
+| Test implementation review | {source/code/contract revisions} | {reviewer} | {review reference} |
+| Execution | {exact command, target, boundary and run ID} | {runner} | {verified result reference} |
 
-| Decision | Source revisions / feature scope | Responsible role | Date | Evidence |
-|---|---|---|---|---|
-| BRD scope | {revision and scope} | {role} | {actual date when approved} | {review reference} |
-| Joint design | {SRS, screens, preview map and story revision} | {roles} | {actual date} | {review reference} |
-| API test boundary | {contract revision / N/A reason; mocked/live/none} | {role} | {actual date} | {decision reference} |
-
-## Test artifact handoff
-
-Add file rows for adopted API schemas, feature files, generated `quality/spec-review/{feature-slug}/tc-map.md`,
-coverage assessment and BDD review when their exact paths are known. Record execution run IDs,
-result/evidence paths and review decisions in the run report. Generated execution evidence may
-remain untracked; do not mark a nonexistent report file approved in this manifest.
-
-The testing sequence is charter/risk map → Gherkin → TypeScript steps and Page Objects →
-validation/traceability/coverage → BDD review → Playwright execution → evidence. Keep requirement
-coverage and actual execution separate. A frontend test result is not a release authorization.
+Follow all seven [workflow stages](../feature-workflow/README.md). Machine gate status remains
+separate from document status and does not authorize release.

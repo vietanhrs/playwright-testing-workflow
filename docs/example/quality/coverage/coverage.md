@@ -1,21 +1,14 @@
-# Condition coverage — example
+# Scenario binding coverage — example
 
-Generated from SRS condition IDs and scenario # srs_ref comments.
+6/6 scenarios have unique step bindings; 0 gaps; 0 explicitly excluded.
 
-9/11 conditions have explicit scenario references; 2 gaps.
+This is scenario binding coverage, not business-requirement coverage, assertion correctness, or execution success. The reviewer checks Page Objects and expected outcomes; bddgen checks runnable bindings. The inventory supports quoted Cucumber expressions with built-in parameter types.
 
-Explicit links show authored test coverage, not execution success or proof that assertions exercise the condition. The reviewer must check meaning. Excluded scenarios do not cover conditions. API coverage is separate.
-
-| Condition | State | TC IDs | Excluded TC IDs | Source |
-|---|---|---|---|---|
-| BR-01 | EXPLICIT | TC-REQUEST-001 | — | docs/example/features/srs/requests.md |
-| BR-02 | EXPLICIT | TC-REQUEST-002a, TC-REQUEST-003 | — | docs/example/features/srs/requests.md |
-| BR-03 | EXPLICIT | TC-REQUEST-004 | — | docs/example/features/srs/requests.md |
-| NFR-01 | GAP | — | — | docs/example/features/srs/requests.md |
-| NFR-02 | GAP | — | — | docs/example/features/srs/requests.md |
-| UC-01-A1 | EXPLICIT | TC-JOURNEY-001 | — | docs/example/features/srs/requests.md |
-| UC-01-E1 | EXPLICIT | TC-JOURNEY-001, TC-REQUEST-002a, TC-REQUEST-003 | — | docs/example/features/srs/requests.md |
-| UC-01-E2 | EXPLICIT | TC-REQUEST-005 | — | docs/example/features/srs/requests.md |
-| UC-01-F-TITLE | EXPLICIT | TC-REQUEST-004 | — | docs/example/features/srs/requests.md |
-| UC-01-MAIN-S1 | EXPLICIT | TC-REQUEST-001 | — | docs/example/features/srs/requests.md |
-| UC-01-MAIN-S2 | EXPLICIT | TC-JOURNEY-001, TC-REQUEST-001 | — | docs/example/features/srs/requests.md |
+| TC ID | State | Source | Missing or ambiguous steps |
+|---|---|---|---|
+| TC-JOURNEY-001 | BOUND | tests/e2e/features/example/e2e/correct-request.test.feature:8 | — |
+| TC-REQUEST-001 | BOUND | tests/e2e/features/example/requests/submit-request.test.feature:7 | — |
+| TC-REQUEST-002a | BOUND | tests/e2e/features/example/requests/submit-request.test.feature:14 | — |
+| TC-REQUEST-003 | BOUND | tests/e2e/features/example/requests/submit-request.test.feature:25 | — |
+| TC-REQUEST-004 | BOUND | tests/e2e/features/example/requests/submit-request.test.feature:33 | — |
+| TC-REQUEST-005 | BOUND | tests/e2e/features/example/requests/submit-request.test.feature:42 | — |

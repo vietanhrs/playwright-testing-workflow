@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 export function validateEpicRows(source, root) {
   const errors = [], seen = new Set();
-  const rows = source.split(/\r?\n/).filter(line => /^\|\s*`?docs\//.test(line));
+  const rows = source.split(/\r?\n/).filter(line => /^\|\s*`?(?:docs|tests)\//.test(line));
   if (!rows.length) errors.push('No artifact rows found');
   for (const line of rows) {
     const cells = line.split('|').slice(1, -1).map(cell => cell.trim().replaceAll('`', ''));

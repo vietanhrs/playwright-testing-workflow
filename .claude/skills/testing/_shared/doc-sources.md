@@ -1,29 +1,18 @@
-# Source hierarchy and document map
+# Scenario inputs and supporting context
 
-| Source | Canonical location | Supplies |
-|---|---|---|
-| BRD | `docs/{project}/features/brd/BRD.md` | Business outcomes, actors and scope |
-| SRS | `docs/{project}/features/srs/SRS.md` | Approved business behavior and test conditions |
-| UX | `docs/{project}/features/design/ux/` | Journeys, state machines and user-visible failure/recovery |
-| Screen specifications | `docs/{project}/features/design/screens/` | Components, visible behavior, copy and §13 selector contracts |
-| Storybook | `docs/{project}/features/design/storybook.md` plus referenced story files | Reviewable rendering of approved screen states |
-| API contracts | `docs/{project}/contracts/openapi.yaml` | Frontend operations, schemas, statuses, authentication and error envelopes |
-| Test charter | `docs/{project}/quality/spec-review/charter.md#<feature-slug>` | Normalized, source-grounded ACs |
-| Decisions | `docs/{project}/quality/srs-review/srs-review.md` | Owner answers and unresolved QD/TS items |
+The supplied Gherkin is the first input and the primary behavioral contract for this workflow. Its Given/When/Then steps and Examples rows define preconditions, actions and expected outcomes. No BRD, SRS, UX document, Storybook preview or upstream approval artifact is required to start.
 
-An adopted project's existing unambiguous filename can remain stable; resolve its actual path
-through the project index. The bundled Storybook is under `examples/storybook/`.
+| Input | Use |
+|---|---|
+| Supplied `.feature` files or pasted Gherkin | Primary expected behavior and requested scenario inventory |
+| Intake charter | Selected TC IDs, source revision, assumptions, dependencies and unresolved decisions |
+| Existing API contract | Request/response, operation, status and schema assertions when the scenario exercises that interface |
+| Selector/accessibility documentation | Locator binding; existing accessible roles/labels may also be discovered in the application |
+| Existing requirement/design documents | Optional corroboration or clarification when supplied or relevant |
+| Application code, browser observations and previous runs | Locate controls, understand plumbing and diagnose actual results; never replace the expected result |
 
-Approved requirements govern business outcomes. Approved screen specs govern presentation;
-approved API contracts govern request/response expectations. A contract can specify how a business
-outcome is represented, but cannot silently change who may act or what the outcome means.
-Record conflicts and route them to the owner instead of choosing whichever source makes tests pass.
+Preserve supplied scenarios when importing them. Record source paths/revision or an immutable intake copy for pasted input, plus any normalization changes. A new expected outcome needs an explicit source or owner decision before it becomes executable. Conflicting scenario and contract expectations remain a decision; do not silently choose whichever matches the implementation.
 
-Cite repository path, section/requirement ID and exact quote in each scenario's `# oracle:`.
-Optional domain knowledge and approved testing conventions suggest coverage, data and questions,
-not new expected business values. Existing tests and observed application behavior are evidence
-of execution only. Storybook review proves preview coverage, not a live backend integration.
+An absent value becomes a precise question only when it affects an in-scope assertion or setup. Missing broad product documentation is not itself a testing defect. Storybook, when available, is supporting preview context; it does not establish that a live backend works.
 
-Read [project NFRs](../../../../docs/NFR.md) and the approved SRS for applicable measurable
-requirements. Keep reusable documentation English; preserve quoted interface values from the
-approved contract when testing a localized application.
+Use [oracle review](oracle-source.md) to classify citations and [Gherkin style](gherkin-style.md) for optional source metadata. A generic testing convention may suggest a question or test technique; it cannot supply a missing business rule.

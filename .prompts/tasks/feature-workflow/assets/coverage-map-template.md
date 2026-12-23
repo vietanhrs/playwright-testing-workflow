@@ -1,28 +1,13 @@
-# Frontend coverage review — {project} / {feature-slug}
+# Scenario-to-test map — {scope}
 
-Status: Draft
+Input revision: {revision/content identity}. Generator/command: {actual command}.
 
-| Field | Value |
-|---|---|
-| SRS revision / scope | {path, revision, UC/AC/BR inventory} |
-| Charter section / risk map | {paths#feature anchors} |
-| Test revision | {commit or draft revision} |
-| Generated TC map / coverage report | {paths and generation command} |
-
-## Requirement and risk denominator
-
-| Source ID / anchor | Behavior / flow / boundary / permission | Risk | TC IDs | Test assertions | Implementation status | Gap / exclusion decision |
+| TC / Examples ID | Gherkin source | Then outcome | Step binding(s) | Page Object / fixture | Boundary | Binding status |
 |---|---|---|---|---|---|---|
-| {source} | {testable obligation} | {risk reference} | {real IDs or Missing} | {observable check} | Implemented / Missing | {owner and decision} |
+| {id} | {path:line} | {expected result} | {path:expression} | {path} | {live/mock/none} | {bound/missing/ambiguous} |
 
-## Execution join
+Requested cases: {count and IDs}. Expanded cases: {count}. Missing/ambiguous cases: {IDs}.
+Exclusions: {IDs and reasons}. Optional upstream references: {when provided}.
 
-| TC ID | Run ID | UI target | API boundary | Outcome | Evidence | Not-run reason |
-|---|---|---|---|---|---|---|
-| {id} | {current run} | Storybook / Application | Mocked / Live / N/A | {actual result} | {report/trace} | {reason if needed} |
-
-## Review conclusion
-
-{Count required obligations, covered obligations, explicit exclusions and open gaps separately.
-Source links, implemented steps and successful execution are distinct evidence. Never invent
-an execution result from the existence of a scenario or a preview story.}
+This is structural binding coverage of the supplied scenarios. Record actual execution and
+semantic-review outcomes separately; do not present this as complete business-requirement coverage.

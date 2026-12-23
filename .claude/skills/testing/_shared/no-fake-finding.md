@@ -1,35 +1,11 @@
-# No fake finding (method layer — portable)
+# No fake findings
 
-The spec-review counterpart of `no-fake-pass.md`. A spec analyst is only useful if
-its findings are **real and actionable** — never invented, never opinion without a
-test consequence.
+Every actionable finding names its source location, relevant quote or observation, and a concrete effect on an in-scope test. For absent information, identify the searched inputs and the exact assertion or setup that cannot be determined.
 
-## 1. Every finding is grounded in the spec
-- Quote the **exact location + verbatim text** the finding is about (source name +
-  section/heading/line or a short quote). A finding with no citation is not a finding.
-- If the text is not there at all, that is a **MISSING** finding — say "the spec does
-  not state X anywhere I read" and list what you read (so a reader can verify absence).
+Do not invent a business rule and then report the supplied scenario as violating it. Application behavior is evidence of actual behavior, not the reference for expected behavior. A proposed extra scenario is a coverage suggestion, not proof that the supplied scope is incomplete.
 
-## 2. Every finding names a concrete test-impact
-- State the one thing you **cannot test** because of it: "cannot derive the expected
-  value for X", "rule A and rule B contradict — the oracle would be ambiguous",
-  "no observable outcome to assert", "cannot enumerate the boundary".
-- No test-impact → it is a **nit** (style/wording), reported separately, never as a
-  blocking spec bug. Downstream owners route by test-impact, so a finding without one
-  wastes their time.
+Keep severity proportional. A missing oracle, contradiction or broken binding can block the affected scenario. Wording and optional upstream artifacts do not block an otherwise executable test. State what specific answer or correction would resolve the finding.
 
-## 3. Don't fabricate the spec
-- Missing information becomes an **Open Question for BA/PO**, not an invented rule you
-  then flag. Never write "the rule should be N" and treat your own guess as the spec.
-- Never infer a business rule from the app's behaviour (the app may be wrong — that is
-  what testing is for). The spec, not the build, is the subject here.
+Before classifying a failure as a product defect, check the scenario/contract, actual assertion, selected account, seeded data, environment and evidence. Reproduce when needed within the authorized scope. A timeout alone does not identify the cause. Distinguish product, scenario, script and environment defects; retain uncertainty when the evidence cannot decide.
 
-## 4. Severity is honest
-- **Blocking (Level A)** only when test design genuinely cannot proceed (no oracle, a
-  contradiction, an unenumerable case). Do not inflate a wording nit to blocking, and
-  do not wave through a real oracle gap because the spec "reads fine".
-
-## 5. Findings are falsifiable
-- Write each finding so BA/PO can **close it with a specific edit or answer**. "Spec is
-  vague" is not falsifiable; "§Approval does not say whether a request >3 days needs L2
-  or just L1 — which is it?" is. The rescan pass must be able to check it as RESOLVED.
+Deduplicate findings against the shared review and known-issue references. An issue's existence does not prove that the current failure has the same cause. Never fabricate screenshots, run commands, issue links or review approvals.

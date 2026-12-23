@@ -1,12 +1,15 @@
-# Development standards
+# Test implementation standards
 
-- TypeScript test code uses strict type checking and the shared fixture export.
-- Steps express intent; Page Objects own browser interactions and assertions.
-- Prefer screen-contract test IDs, accessible roles, and labels over position or CSS classes.
-- Use web-first assertions and observable readiness; avoid fixed sleeps.
-- Keep each test's data independent. Shared environments require explicit isolation or serial execution.
-- Every expected result cites a requirement; every `Then` performs a falsifiable assertion.
-- Business oracles come from approved requirements; technical API expectations come from the approved contract. Keep both traceable.
-- Storybook state IDs and selectors match screen specs. Mark contract-backed mocks and real-service boundaries explicitly.
-- Preserve existing application stack and quality tooling during adoption.
-- Run `npm run check`, `npm run test:unit`, and relevant `npm test` scenarios.
+Use TypeScript, Playwright and the existing BDD bindings. Keep step definitions, Page Objects,
+fixtures and feature files in the project namespaces under `tests/e2e/`.
+
+- Keep expected outcomes in the supplied scenarios; implementation code only realizes them.
+- Use accessible locators or stable selector contracts; avoid sleeps and positional selectors.
+- Use Playwright assertions and observable readiness rather than timing guesses.
+- Isolate test data and sessions. Make cleanup explicit, even after failures.
+- Match API stubs to the declared contract and report their boundary.
+- Avoid duplicate/ambiguous step expressions, skipped cases, retry-based acceptance and assertions hidden in broad catches.
+- Keep review and execution tied to the exact input/test revision. Generated specs are not hand-edited.
+
+Run [the harness checks](../tests/e2e/README.md), then perform an independent semantic review.
+Static binding coverage cannot prove the assertion is meaningful or the application is correct.

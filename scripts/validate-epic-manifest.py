@@ -15,7 +15,6 @@ Exit 1 (naming every violation) on any check failure; exit 0 otherwise.
 """
 import datetime as dt
 import re
-import subprocess
 import sys
 from pathlib import Path
 
@@ -69,12 +68,18 @@ def validate_manifest(root: Path, manifest: Path) -> list[str]:
 
     seen_paths: dict[str, int] = {}
     for line_no, cells in parse_rows(text):
-        if len(cells) < 4:
-            errors.append(f"{rel}:{line_no} — row has fewer than 4 columns: {cells}")
+        if len(cells) != 5:
+            errors.append(f"{rel}:{line_no} — row must have exactly 5 columns: {cells}")
             continue
         artifact, gate, owner, status = cells[0], cells[1], cells[2], cells[3]
         approval_date = cells[4] if len(cells) > 4 else ""
         path_str = unquote(artifact)
+
+        if not gate or not owner:
+            errors.append(f"{rel}:{line_no} — gate and owner are required")
+        target = (root / path_str).resolve()
+        if not path_str or root.resolve() not in target.parents or re.search(r"[?#*\[\]]", path_str):
+            errors.append(f"{rel}:{line_no} — invalid artifact path: {path_str}")
 
         if status not in STATUSES:
             errors.append(
@@ -86,7 +91,9 @@ def validate_manifest(root: Path, manifest: Path) -> list[str]:
                 errors.append(f"{rel}:{line_no} — status '{status}' requires an Approval date (path: {path_str})")
             else:
                 try:
-                    dt.date.fromisoformat(approval_date)
+                    parsed = dt.date.fromisoformat(approval_date)
+                    if parsed.isoformat() != approval_date:
+                        raise ValueError("Noncanonical date")
                 except ValueError:
                     errors.append(f"{rel}:{line_no} — Approval date '{approval_date}' is not YYYY-MM-DD (path: {path_str})")
 

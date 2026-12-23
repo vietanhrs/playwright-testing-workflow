@@ -1,11 +1,11 @@
-## Behavior
+## Scenario scope
 
-What requirement changes, and what does the user observe?
+Which supplied Gherkin scenarios change? List stable TC IDs and any approved expected-outcome decisions.
 
-## Traceability
+## Implementation and review
 
-Requirement IDs, screen specs, test case IDs, and affected contracts.
+Affected steps, Page Objects, fixtures, selectors and API contracts. Record independent review findings and live/mocked boundaries.
 
-## Validation
+## Verification
 
-Commands run, selected scope, results, and unresolved findings. Do not attach sensitive evidence.
+Commands, exact selected IDs, binding coverage, actual result and evidence-integrity verdict. Explain missing, skipped, flaky or known-fail cases; never present them as green. Keep sensitive evidence out of the pull request.

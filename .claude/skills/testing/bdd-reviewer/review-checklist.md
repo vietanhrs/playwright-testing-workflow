@@ -1,56 +1,35 @@
-# Review checklist
+# Independent test review
 
-Produce findings only; do not edit the artifacts being reviewed.
+Review the supplied scenario baseline, normalized features and test implementation independently. Write findings only. Do not run an authoring fix in the same reviewer pass or silently update expected values from browser results.
 
-## Rebuild coverage
+## Inventory and coverage
 
-Independently inventory requirements, actors, input partitions/boundaries, condition combinations,
-state transitions, main/alternate/exception flows, and display rules. Compare to actual scenarios,
-not just the author's coverage notes. Missing required behavior or claimed-but-absent coverage is High.
+Rebuild the concrete TC inventory, including outline rows, from supplied input. Compare it with normalized features and the [scenario map](../coverage/index.md). Account for every requested case, exclusions and missing bindings. A mapped expression is not proof of a correct assertion.
 
-Generate the [SRS condition map](../coverage/index.md) for the requested project, then review only
-the agreed feature scope. Every claimed `# srs_ref:` must exist and be exercised by the actual test;
-a false claim is High. Missing main/alternate/exception/rule/transition behavior is High; uncovered
-field, screen or journey detail is Medium unless its business consequence raises the severity.
-An exclusion needs a reason, owner decision and alternative coverage or accepted-risk statement.
+Check whether any expected value, role, branch or required case changed during normalization. An additional test must have a confirmed outcome. Distinguish missing requested coverage from suggestions about unrequested product behavior. Never require BRD/SRS/Storybook authoring to validate a clear supplied scenario.
 
-Review the risk map: BLOCKER/CRITICAL risks need a real TC or a named manual exploratory commitment.
-An unexecuted manual plan does not contribute to the automated gate. Check English business
-descriptions and any reviewer decisions on links. A passing result never establishes oracle validity.
+## Expected results
 
-## Verify each oracle
+Apply [oracle-source](../_shared/oracle-source.md): compare every Then and Examples value with the real assertion and any supplemental source. Check exact contract operations/statuses/shapes where applicable. Reject fabricated citations, app-derived expectations, weakened comparisons and unasserted outcomes.
 
-Open the source path and section, verify the exact quote, and compare it to every Then assertion.
-Fabricated sources/quotes or assertions that cannot fail are Critical. Overclaiming beyond the cited
-rule, wrong expected values, or missing assertions are High. Source-existence validation is only a
-mechanical aid; reviewers must assess meaning. Known-fail passing requires investigation.
+Inspect skips, focus markers, catches around assertions, best-effort required actions, overly broad selectors and tautological checks. An unexpectedly passing known-fail requires investigation; do not presume either a product fix or a weakened test without evidence.
 
-## Inspect implementation
+## Implementation and environment boundary
 
-Check unique IDs, classification, outline row IDs, trace records, selector contracts, fixture
-isolation, authenticated role boundaries, deterministic data, waits, and cleanup. Check for swallowed
-assertions, `.only`, `.skip`, false positives from weak checks, and expected values learned from a run.
-Do not label a stubbed test end-to-end against a real integration unless that integration is exercised.
-Verify request/response assertions and mocks against approved API contracts, business results against
-the SRS, and UI state/selector assertions against screen specifications. Compare Storybook state
-coverage with the screen contract. This is a review of test design and test artifacts, not of the
-application's implementation.
+Check fixture registration, step matching, locators, deterministic data, roles, session and service-data isolation, waits and cleanup. Confirm that the scenario's observation proves its stated outcome rather than merely completing a click.
 
-For an explicitly requested `@usability` suite, apply the
-[separate usability checklist](../_shared/usability-heuristics.md): functional gate prerequisite,
-separate selection/reporting and observable approved expectations. Missing usability scenarios do
-not fail an ordinary functional review.
+Check mocked/live labels and contract-based stubs; a mock does not prove live integration. Existing selector or Storybook context may help inspect bindings but is not a mandatory upstream deliverable. Apply [usability guidance](../_shared/usability-heuristics.md) only to an included usability scope.
 
-## Run mechanical checks
+## Mechanical verification
 
-From `tests/e2e/`, run `npm run check`. Inspect relevant steps and Page Objects manually because static
-scanners are incomplete. Generated vocabulary and trace maps must match sources. Do not weaken the
-checks or rewrite tests during review.
+Run the relevant TC-ID, feature, step, type and binding checks. Generate maps in an allowed output or scratch checkout if generation would alter tracked files; reviewer-owned output is the review report only. Record each command/result. Unavailable checks are `not_run`, not manual substitutes for a pass.
 
-## Findings
+## Report and handoff
 
-Use `severity | file:line | evidence | test impact | proposed correction | owner role`.
-Critical: can falsely pass a broken behavior. High: wrong oracle, missing coverage, broken isolation
-or traceability. Medium: brittle implementation or unclear scenario. Low: readability/style.
-End with PASS or CHANGES-REQUESTED and list reviewed scope and exclusions. Save to
-`docs/{project}/quality/spec-review/{feature-slug}/review.md`.
+Write `docs/{project}/quality/spec-review/{feature-slug}/review.md` with reviewed revision/content identity, exact TC scope, commands and a finding table:
+
+`ID | severity | file:line | evidence | test impact | correction | owner`
+
+Use PASS only when no correctness/verification blocker remains and the required mechanical gates executed successfully. Otherwise use CHANGES-REQUESTED, or BLOCKED for unavailable verification, and identify the affected scope. Style nits do not become false blockers. Route normalization defects to the feature writer, implementation defects to the step writer and unresolved intent to the scenario owner.
+
+Re-review affected artifacts after fixes. The runner receives the verified scope and its revision, not an unqualified assertion that the whole application is correct.

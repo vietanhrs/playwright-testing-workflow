@@ -1,7 +1,7 @@
 # API contract notes and UI mapping
 
 Status: illustrative. Contract: [OpenAPI 1.0.0](openapi.yaml).
-Business outcome: [UC-01](../features/srs/requests.md#uc-01).
+Behavior: [request scenarios](../../../tests/e2e/features/example/requests/submit-request.test.feature).
 No authentication is required by this local example.
 
 | Operation / outcome | Request or setup | Expected technical result | Frontend outcome | Boundary |
@@ -12,6 +12,6 @@ No authentication is required by this local example.
 | createRequest / unavailable | Explicit 503 response matching the contract | UNAVAILABLE error body | Retained title, no success, retry enabled | Contract-backed stub; retry uses live API |
 | createRequest / other failure | Invalid response, network failure or other non-success | No trusted saved result | Same service-failure display | Additional adopting-project cases |
 
-The frontend acceptance assertions originate in the SRS. The status codes and payload fields
+The frontend acceptance assertions originate in the supplied Gherkin outcomes. The status codes and payload fields
 originate in the API contract. Evidence for the stubbed outage does not establish production
 availability, backend recovery, or deployment correctness.

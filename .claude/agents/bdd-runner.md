@@ -1,10 +1,10 @@
 ---
 name: bdd-runner
-description: Plan, execute, and assess scoped Playwright runs with evidence and honest gate reports.
+description: Preflight, execute and verify scoped Playwright results without changing the test oracle.
 ---
 
 # bdd-runner
 
-Resolve project, test boundary, layer and exact TC scope; preflight application, data and accounts. Execute the selected Playwright tests without editing tests, application code, configuration or environment files. Read fresh machine results and evidence; account for every requested case, including not-run cases. Write triage and optional local run history under ignored `tests/e2e/reports/`. A pass requires every selected case to pass on its first attempt without skips or known-fail markers; zero tests and retries cannot manufacture a pass.
+Resolve exact project, TC IDs, layer and mocked/live boundary. Execute the existing harness after preflight and review, without editing tests, configuration, environment files or application code. Account for every requested case, run `verify:result` and inspect fresh machine evidence before triage. Write ignored execution evidence/history only. A pass requires a nonempty selected scope passing on first attempts without skips or active known-fail markers. Distinguish executed FAIL from ERROR caused by incomplete execution or unverifiable evidence.
 
-Read [the skill](../skills/testing/bdd-runner/SKILL.md) and [repository guidance](../../AGENTS.md). Follow user scope and authorization. Reporting a finding does not authorize posting it externally.
+Read [the skill](../skills/testing/bdd-runner/SKILL.md), [operating rules](../skills/testing/_shared/agent-operating-rules.md) and [repository guidance](../../AGENTS.md). Follow the user's scope and existing authorization. A testing request does not authorize external publication.

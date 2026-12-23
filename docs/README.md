@@ -1,14 +1,12 @@
 # Documentation index
 
-- [Project/document binding](PROJECT.md), [test environment binding](ARCHITECTURE.md), [NFRs](NFR.md), [development standards](DEVELOPMENT_STANDARDS.md)
-- [Workflow overview](SDLC_OVERVIEW.md), [adoption](ADOPTION.md), [migration inventory](MIGRATION-INVENTORY.md)
-- [Worked example](example/README.md)
-- [Feature workflow](../.prompts/tasks/feature-workflow/README.md)
-- [Epic template](../.prompts/tasks/epic-template/index.md)
-- [Agents](../.claude/agents/README.md), [skills](../.claude/skills/README.md)
-- [Test harness](../tests/e2e/README.md)
-- [Canonical BA templates and rules](../.claude/skills/ba-doc-standard/SKILL.md)
-- [Storybook preview example](../examples/storybook/README.md)
+- [Workflow, diagram and stage table](../.prompts/tasks/feature-workflow/README.md)
+- [Adoption](ADOPTION.md), [project binding](PROJECT.md), [environment binding](ARCHITECTURE.md)
+- [Verification mechanics](VERIFICATION.md), [flow overview](SDLC_OVERVIEW.md)
+- [Test standards](DEVELOPMENT_STANDARDS.md), [quality constraints](NFR.md)
+- [Templates and references](../.prompts/tasks/feature-workflow/CATALOG.md), [epic manifest](../.prompts/tasks/epic-template/index.md)
+- [Worked example](example/README.md), [runtime commands](../tests/e2e/README.md)
+- [Migration inventory and source limits](MIGRATION-INVENTORY.md)
 
-Create project-specific artifacts under `docs/{project}/`. Braced and angle-bracketed paths
-in templates are destinations to instantiate, not links to existing example documents.
+Start with existing Gherkin. Business requirements and design-authoring artifacts are outside
+this scaffold; existing contracts remain useful supporting inputs.

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Parser, AstBuilder, GherkinClassicTokenMatcher } from '@cucumber/gherkin';
-import { IdGenerator, type Scenario } from '@cucumber/messages';
+import { IdGenerator, type Scenario, type Step } from '@cucumber/messages';
 import { parseDocument } from 'yaml';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../..');
@@ -16,14 +16,14 @@ export function walk(dir: string, suffix = '.feature'): string[] {
   return fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(e =>
     e.isDirectory() ? walk(path.join(dir, e.name), suffix) : e.name.endsWith(suffix) ? [path.join(dir, e.name)] : []);
 }
-export type Record = { file: string; project: string; scenario: Scenario; tags: string[]; comments: string[]; source: string; charter: string; ids: string[] };
+export type Record = { file: string; project: string; scenario: Scenario; tags: string[]; comments: string[]; source: string; charter: string; ids: string[]; backgroundSteps: Step[]; scope: string };
 export function parseFeature(file: string, root = ROOT): Record[] {
   const source = fs.readFileSync(file, 'utf8');
   const lines = source.split(/\r?\n/);
   const doc = new Parser(new AstBuilder(IdGenerator.incrementing()), new GherkinClassicTokenMatcher()).parse(source);
   if (!doc.feature) throw new Error(`${file}: missing Feature`);
   const out: Record[] = [];
-  function add(scenario: Scenario, inherited: string[]) {
+  function add(scenario: Scenario, inherited: string[], backgroundSteps: Step[]) {
     const tags = [...inherited, ...scenario.tags.map(t => t.name)];
     const comments: string[] = [];
     for (let i = scenario.location.line - 2; i >= 0; i--) {
@@ -41,12 +41,14 @@ export function parseFeature(file: string, root = ROOT): Record[] {
     }) : tagIds;
     if (scenario.examples.length && ids.some(id => !new RegExp(`^${tagIds[0]}[a-z]$`).test(id))) throw new Error(`${file}: outline row ID must extend its TC tag with one letter`);
     const charter = lines.find(l => /^#\s*charter:/.test(l))?.replace(/^#\s*charter:\s*/, '').trim() || '';
-    out.push({ file, project: relative(file, path.join(root, 'tests/e2e/features')).split('/')[0], scenario, tags, comments, source, charter, ids });
+    const scope = lines.find(l => /^#\s*scope:/.test(l))?.replace(/^#\s*scope:\s*/, '').trim() || charter.split('#')[1] || path.basename(file).replace(/(?:\.test)?\.feature$/, '');
+    out.push({ file, backgroundSteps, scope, project: relative(file, path.join(root, 'tests/e2e/features')).split('/')[0], scenario, tags, comments, source, charter, ids });
   }
   const base = doc.feature.tags.map(t => t.name);
+  const background = doc.feature.children.flatMap(child => child.background?.steps || []);
   for (const child of doc.feature.children) {
-    if (child.scenario) add(child.scenario, base);
-    if (child.rule) for (const item of child.rule.children) if (item.scenario) add(item.scenario, [...base, ...child.rule.tags.map(t => t.name)]);
+    if (child.scenario) add(child.scenario, base, background);
+    if (child.rule) for (const item of child.rule.children) if (item.scenario) add(item.scenario, [...base, ...child.rule.tags.map(t => t.name)], [...background, ...child.rule.children.flatMap(c => c.background?.steps || [])]);
   }
   return out;
 }
@@ -132,7 +134,7 @@ export function srsRefs(r: Record): string[] {
 export type TraceRow = { requirement: string; id: string; screens: string; feature: string };
 export function traceRows(r: Record, root = ROOT): TraceRow[] {
   const traces = r.comments.filter(c => c.startsWith('# trace:'));
-  if (!traces.length) throw new Error(`${r.file}: missing # trace:`);
+  if (!traces.length) return [];
   return traces.flatMap(line => {
     const m = /^# trace: req=(srs|brd|bp|bs):([a-z0-9][a-z0-9.-]*)#([A-Za-z0-9][A-Za-z0-9.-]*) screen=(\S+)$/.exec(line);
     if (!m) throw new Error(`${r.file}: malformed trace: ${line}`);
@@ -148,7 +150,7 @@ export function traceRows(r: Record, root = ROOT): TraceRow[] {
 }
 export function featureRecords(all: Record[], project: string, feature: string): Record[] {
   const references = [`docs/${project}/quality/spec-review/charter.md#${feature}`, `docs/${project}/quality/spec-review/${feature}/charter.md`, `docs/${project}/spec-review/${feature}/charter.md`];
-  const selected = all.filter(r => r.project === project && references.includes(r.charter));
+  const selected = all.filter(r => r.project === project && (r.scope === feature || references.includes(r.charter)));
   if (!selected.length) throw new Error(`No scenarios reference the ${project}/${feature} charter`);
   return selected;
 }
@@ -182,19 +184,29 @@ export function validateApiContract(r: Record, root = ROOT) {
 }
 export function validateRecord(r: Record, root = ROOT) {
   if (r.tags.filter(t => t === '@ui' || t === '@fn').length !== 1) throw new Error(`${r.file}: exactly one @ui or @fn required`);
-  if (!r.charter) throw new Error(`${r.file}: missing charter`);
-  repoFile(r.charter, root);
+  if (r.charter) repoFile(r.charter, root);
+  if (!/^[a-z0-9][a-z0-9.-]*$/.test(r.scope)) throw new Error(`${r.file}: scope must be a lowercase slug`);
+  const steps = [...r.backgroundSteps, ...r.scenario.steps];
+  if (!steps.some(s => s.keywordType === 'Outcome')) throw new Error(`${r.file}: scenario needs an observable Then outcome`);
   if (r.tags.includes('@mocked') && (!r.tags.includes('@isolated') || r.tags.includes('@live-api'))) throw new Error(`${r.file}: mocked API cases require @isolated and cannot claim @live-api`);
   validateApiContract(r, root);
   const oracle = r.comments.find(c => c.startsWith('# oracle:'));
   const match = oracle && /^# oracle: (\S+#\S+) \("(.+)"\)$/.exec(oracle);
-  if (!match) throw new Error(`${r.file}: oracle needs repository path#anchor and exact quote`);
-  if (!repoFile(match[1], root).section.includes(match[2])) throw new Error(`${r.file}: oracle quote not found in cited section`);
-  for (const key of ['ac', 'business', 'business_expected']) if (!commentValue(r, key)) throw new Error(`${r.file}: missing # ${key}: description`);
-  const inventory = conditionInventory(r.project, root);
+  if (oracle) {
+    if (!match) throw new Error(`${r.file}: oracle needs repository path#anchor and exact quote`);
+    const [reference, anchor] = match[1].split('#');
+    if (reference.endsWith('.feature')) {
+      const file = repoFile(reference, root).file;
+      const source = parseFeature(file, root).find(item => item.ids.includes(anchor) || item.tags.includes('@' + anchor));
+      if (!source || !source.scenario.steps.some(step => step.keywordType === 'Outcome' && (step.keyword + step.text).includes(match[2]))) throw new Error(`${r.file}: oracle quote not found in cited scenario outcome`);
+    } else if (!repoFile(match[1], root).section.includes(match[2])) throw new Error(`${r.file}: oracle quote not found in cited section`);
+  }
+  // Existing upstream trace metadata remains optional, but cannot point to invented sources.
   const refs = srsRefs(r);
-  if (inventory.size && !refs.length) throw new Error(`${r.file}: missing # srs_ref:`);
-  for (const ref of refs) if (!inventory.has(ref)) throw new Error(`${r.file}: undefined SRS condition ${ref}`);
+  if (refs.length) {
+    const inventory = conditionInventory(r.project, root);
+    for (const ref of refs) if (!inventory.has(ref)) throw new Error(`${r.file}: undefined SRS condition ${ref}`);
+  }
   const known = r.tags.includes('@known-fail');
   if (known !== r.scenario.name.startsWith('🔴') || known && !commentValue(r, 'known-fail')) throw new Error(`${r.file}: inconsistent known-fail marker`);
   if (r.tags.includes('@out-of-scope') && !commentValue(r, 'scope-decision')) throw new Error(`${r.file}: out-of-scope requires an approved scope-decision reference`);

@@ -1,0 +1,24 @@
+{
+  "schema": "workflow-verification/v1",
+  "verification_commands": [
+    {
+      "cwd": ".",
+      "argv": [
+        "node",
+        "scripts/validate-docs.mjs"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "cwd": ".",
+      "argv": [
+        "npm",
+        "--prefix",
+        "tests/e2e",
+        "run",
+        "check"
+      ],
+      "timeout_seconds": 180
+    }
+  ]
+}

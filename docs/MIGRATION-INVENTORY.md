@@ -1,49 +1,59 @@
-# Migration inventory and portability decisions
+# Migration inventory and scope decisions
 
-This revision aligns the reusable document and testing contracts with the updated workflow,
-scoped to business requirements through frontend integration evidence. The
-[machine-readable inventory](MIGRATION-INVENTORY.json) lists maintained files and explicitly
-records replaced or retired paths. It includes the supporting scripts, schemas and examples
-needed by the documentation; it excludes dependencies, preview builds and execution evidence.
+This update narrows the reusable workflow to **existing Gherkin → e2e automation → verified test
+results**. The [machine-readable inventory](MIGRATION-INVENTORY.json) lists maintained files,
+retired paths, and inspected source fingerprints. It excludes dependencies and runtime evidence.
 
-## Updated contracts
+## Available source and limits
 
-| Area | Portable workflow |
+The supplied updated main snapshot was inspected on 2026-12-23. It has no Git metadata, so no
+upstream commit identity is asserted. Relevant available inputs are the shared testing rules,
+feature-workflow e2e/QC steps, structured QC runtime modules, manifest/result checks, and
+standalone test validators. The inventory records exact available shared/runtime source paths.
+
+The source explicitly moves its testing agents, coverage/history/bug-ledger skills and harness
+self-checks into an optional external QC repository. That directory is empty in the snapshot.
+Both noninteractive SSH and HTTPS read-access checks timed out. Its latest contents therefore
+could not be imported or verified. Existing portable agents were adapted from available rules;
+new local equivalents are not represented as verbatim copies of inaccessible implementations.
+The scaffold has no runtime dependency on that external repository.
+
+## Adapted contracts
+
+| Area | Maintained behavior |
 |---|---|
-| BA author/reviewer | `bdd-ba` authors BRD, screens and SRS from business/design sources and reviews before owner approval |
-| Document standard | Canonical English templates in `ba-doc-standard`; structural validation supports their explicit IDs |
-| Sequence | BRD approval → UX/screens → SRS + Storybook → joint design approval → BDD chain |
-| Design preview | Required Storybook story/state mapping; optional shell decorator and walkthrough |
-| API design | Adopt or author the frontend's approved contract; map requests/responses/errors to visible states |
-| Testability review | Shared anchored project charter, QD decisions, TS fixes, risk map and exploratory charters |
-| Test metadata | Requirement/screen trace, condition-level SRS references, business summaries and boundary labels |
-| Coverage | UI-focused English condition parser, generated Markdown and coverage-review.html; gaps stay visible |
-| Run results | Versioned `workflow-run/v1`, strict requested-scope accounting, live/mocked boundaries and evidence |
-| History | Optional ignored local snapshots/dashboard with copied evidence; no product history imported |
+| Entry | Supplied Gherkin; clear Then outcomes and stable TC/Examples IDs |
+| Agents | Intake analyst, scenario normalizer, step writer, independent reviewer, runner |
+| Skills and rules | Explicit operating scope, oracle evidence, honest blockers, no fake pass/finding |
+| Supporting inputs | Existing API and selector contracts; optional existing design context |
+| Traceability | Scenario-to-test map and structural binding coverage; no mandatory SRS parser |
+| Implementation | TypeScript, fixtures and Page Objects; meaningful assertions and declared API boundaries |
+| Execution | Structured argv, declared cwd/timeouts, fail-fast outcomes, exact selected scope |
+| Result integrity | Fresh input/run identity, strict status/count reconciliation, canonical result and artifact verification |
+| Evidence | Separate FAIL/ERROR/not-run handling, preserved rounds, redacted diagnostics and optional local history |
+| Coordination | Test-only charter, risk map, decision/review/gate/bug templates and epic manifest |
 
-## Deliberate scope decisions
+## Retired or deliberately excluded
 
-- Technical design documents, application implementation plans, application-code review and delivery orchestration are removed from the template workflow.
-- API contracts remain because frontend integration depends on them. An independent API testing pipeline is outside this scaffold.
-- Storybook replaces standalone HTML mockup artifacts. The sample renderer uses HTML/Vite; adopting projects retain their own framework adapter.
-- Private tracker integrations become local documents or authorized references; the workflow requires no tracker account.
-- Business/domain knowledge supports risk discovery and questions, while expected results remain grounded in approved specifications.
-- English templates and parsers are adapted together. No organization-specific language policy, hosts, credentials, data or names are imported.
-- Source-specific known-failure waivers are not adopted. Every selected test must pass on its first attempt; omissions and skips cannot pass.
-- Source dashboards that require separate API taxonomy, tracker actions or private scripts are replaced with self-contained UI coverage and run-history tools.
-- Runtime evidence stays ignored, including archived screenshots/traces. Coverage pages contain specification/test references, not execution data.
+- Business research, BRD/SRS authoring, BA agents/standard, UX/screens and preview authoring.
+- Mandatory Storybook runtime, sample stories, design approval gates and preview dependencies.
+- API design as a workflow stage; existing API contracts remain available test inputs.
+- Technical designs, application implementation/code review, deployment, release acceptance,
+  vendor-routing orchestration, private telemetry, tracker posting and source-specific waivers.
+- Mandatory SRS-condition coverage and the sample requirements/design documents.
 
-The old BRD/SRS templates now point conceptually to the canonical BA standard; old analyst
-issue/digest documents are replaced by the shared review ledger. Removed paths and replacements
-are recorded in the manifest rather than retained as contradictory instructions.
+Charter/risk/decision templates moved into the workflow's assets. The old test decision ledger
+became `quality/spec-review/scenario-review.md`. Existing application-owned requirements are
+not deleted by adoption. A legacy e2e entrypoint remains as a short router to the seven-stage flow.
 
-The worked example includes an actual local API boundary and a separately labeled service-error
-stub. Storybook preview checks have their own command and do not claim application integration.
-Its two uncovered NFR conditions intentionally demonstrate honest gap reporting.
+The reusable files are English and contain no imported private hostnames, personal names,
+company/product examples, accounts or runtime evidence. Tool/package names remain where needed.
+The target's existing strict gate is retained: source-specific known-failure exceptions do not
+turn an incomplete or failing run into PASS.
 
-## Maintaining the inventory
+## Maintenance
 
-When adding/removing workflow files, update `files` and, for a superseded legacy contract, its
-`retired` entry. Run `npm run docs:check` and check the relevant commands and references. Preserve
-the source of each expected result through edits; documentation synchronization alone cannot
-establish business approval or test execution.
+Update the inventory when adding or retiring files and run `npm run docs:check`. Verify skill
+entrypoints, local references, executable behavior and the [stage-by-stage mechanics](VERIFICATION.md).
+Inventory presence is not a claim of semantic correctness; source-derived instructions and new
+portable implementations both need their relevant reviews and tests.

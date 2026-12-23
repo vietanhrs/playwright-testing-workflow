@@ -1,70 +1,64 @@
-# Requirements to frontend integration tests
+# Gherkin to verified e2e results
 
-This workflow produces approved business/design contracts, a required Storybook preview,
-and traceable Playwright tests of the frontend. It supports a controlled mocked API boundary
-or an explicitly configured live API. Test reports identify which boundary actually ran.
-
-Use one non-empty `{project}` slug in documentation and tests. New projects use the layered
-paths in [the path guide](references/path-rule.md). Existing approved documents may be adopted
-by recording their revisions and checking them against the same contracts. Do not create a
-second BRD/SRS just to satisfy a folder example.
+The first input is an existing `.feature` file. Preserve its intended Given/When/Then behavior
+through normalization, implementation, review and execution. Resolve unclear outcomes with the
+scenario owner instead of creating a new requirements-authoring workflow.
 
 ```mermaid
 flowchart TD
-    A["1. Business evidence"] --> B["2. BRD and scope approval"]
-    B --> C["3. UX specification"]
-    C --> D["4. Screen specifications"]
-    D --> E["5a. Storybook preview"]
-    D --> F["5b. SRS"]
-    E --> G["6. Joint design approval"]
-    F --> G
-    G --> H["7a. Test charter and risk map"]
-    G --> I["7b. API contract"]
-    H --> J["8. Gherkin scenarios"]
-    J --> K["9. TypeScript steps and Page Objects"]
-    I --> K
-    K --> L["10. Validation, traceability and coverage"]
-    L --> M["11. BDD review"]
-    I --> M
-    M --> N["12. Playwright execution"]
-    N --> O["13. Evidence and gate report"]
+    A["1. Gherkin intake and scope"] --> B["2. Scenario validation and normalization"]
+    B --> C["3. TypeScript steps, fixtures and Page Objects"]
+    C --> D["4. Validate bindings and generate scenario-to-test map"]
+    D --> E["5. Independent BDD review"]
+    E -->|PASS at reviewed revision| F["6. Preflight and scoped Playwright execution"]
+    E -->|Implementation changes| C
+    E -->|Scenario normalization| B
+    E -->|Unresolved intent| A
+    F --> G["7. Verify result, evidence and gate report"]
+    G -->|Test defect| C
+    G -->|Environment or data blocker| F
+    G -->|Scenario ambiguity| A
+    X["Supporting inputs: existing API and selector contracts"] -.-> A
+    X -.-> C
+    X -.-> E
 ```
 
-| Diagram stage | Instructions / owner | Required output |
+| Stage | Owner / instructions | Output and verification |
 |---|---|---|
-| **1. Business evidence** | [00 workspace](step-00-create-epic.md), [01 research](step-01-business-research.md), [50 strategy](step-50-strategy-analysis.md); existing approved inputs may substitute | Sources, actors, scope, decisions and explicit gaps |
-| **2. BRD and scope approval** | [51 phase A](step-51-radd.md#phase-a--brd), `bdd-ba` author then review; business owner approval | `features/brd/BRD.md` |
-| **3. UX specification** | [04](step-04-ux-design.md) | `features/design/ux/{feature-slug}.md`: journeys and states |
-| **4. Screen specifications** | [05](step-05-screen-ui-design.md), `bdd-ba` author then review | `features/design/screens/{screen}.md`: components, behavior and §13 selector contract |
-| **5a. Storybook preview** | [05a](step-05a-storybook-preview.md) | Runnable stories and `features/design/storybook.md` mapping screens/states to story IDs |
-| **5b. SRS** | [51 phase B](step-51-radd.md#phase-b--srs), `bdd-ba` author then review | `features/srs/SRS.md`: UC/BR/NFR IDs, expected behavior, links to screens/stories |
-| **6. Joint design approval** | Business/design owners | One recorded approval of **SRS + screen specs + Storybook preview** at named revisions |
-| **7a. Test charter and risk map** | [06](step-06-e2e-test-cases.md), `bdd-spec-analyst` | Product `quality/spec-review/charter.md` and `risk-map.md`, one section per feature; decision cards in `quality/srs-review/srs-review.md` |
-| **7b. API contract** | [07](step-07-api-design.md), contract owner | `contracts/api-contract.md` plus `contracts/openapi.yaml` or the adopted contract; explicit N/A when no API applies |
-| **8. Gherkin scenarios** | [06](step-06-e2e-test-cases.md), `bdd-feature-writer` | `tests/e2e/features/{project}/**/*.test.feature` with AC IDs, TC IDs, oracles and source references |
-| **9. TypeScript steps and Page Objects** | [06](step-06-e2e-test-cases.md), `bdd-step-writer` | Namespaced test code, fixtures and contract-based API setup |
-| **10. Validation, traceability and coverage** | [06](step-06-e2e-test-cases.md), local validators | Requirement-to-test map, SRS coverage inventory and validation evidence |
-| **11. BDD review** | [06](step-06-e2e-test-cases.md), `bdd-reviewer` | Test quality/coverage findings and review verdict |
-| **12. Playwright execution** | [06](step-06-e2e-test-cases.md), `bdd-runner` | Actual results from the declared application or Storybook target and API boundary |
-| **13. Evidence and gate report** | Reporter and `bdd-runner` | Machine result, screenshots/traces, triage and honest not-run scope |
+| 1. Gherkin intake and scope | `bdd-spec-analyst`; [01](step-01-scenario-intake.md) | Original feature revision, selected TC IDs, target boundary, charter, relevant risks and unresolved decisions |
+| 2. Scenario validation and normalization | `bdd-feature-writer`; [02](step-02-scenario-validation.md) | Parseable scenarios, stable IDs, classification, deterministic Examples and observable Then outcomes; preserve semantics |
+| 3. TypeScript steps, fixtures and Page Objects | `bdd-step-writer`; [03](step-03-step-implementation.md) | Real assertions, isolated data, stable locators and contract-backed stubs where declared |
+| 4. Validate bindings and generate scenario-to-test map | Harness scripts; [04](step-04-validation-and-mapping.md) | Source checks, unambiguous step bindings, generated specs, TypeScript check, selected scenario/Examples inventory and map |
+| 5. Independent BDD review | `bdd-reviewer`; [05](step-05-test-review.md) | Expected-result, scope, assertion and test-implementation review at recorded input revisions; PASS, CHANGES-REQUESTED or BLOCKED |
+| 6. Preflight and scoped Playwright execution | `bdd-runner`; [06](step-06-test-execution.md) | Checked environment, exact selected scope, bounded command, fresh report and process status |
+| 7. Verify result, evidence and gate report | Reporter, verifier and `bdd-runner`; [07](step-07-results-and-evidence.md) | Reconciled counts, provenance, artifact references, strict verdict, triage and optional history |
 
-All document paths in the table are relative to `docs/{project}/` unless they start with
-`tests/`. Stage numbers identify the diagram/table; instruction filenames retain their
-established numbers. Step 51 runs twice: BRD before UX and SRS after screens. Storybook and
-SRS can be authored in parallel, but both must exist before joint approval. Early wireframes
-are design inputs; the required Storybook preview realizes the screen contract.
+The diagram and table have the same seven stages. Each numbered instruction file implements
+its matching stage. The optional API and selector inputs are supporting contracts, not extra
+authoring stages. Existing Storybook stories may clarify a selector/state; a preview check
+never substitutes for running the application.
 
-API design/adoption runs alongside charter/scenario authoring after joint approval. Its
-contract and mocked-versus-live test policy must be ready before API-dependent step implementation. A
-backend-free feature records N/A with a reason; this does not waive Storybook or browser tests.
+## Entry and exit contracts
 
-An optional [application shell](step-04a-app-shell.md) uses a shared Storybook decorator; an
-optional [walkthrough](step-05b-prototype.md) composes stories with approved navigation. Both are optional preview aids and create no extra
-approval gate. This workflow ends with frontend test evidence; application delivery is outside
-its scope. Release approval remains a separate owner decision.
+Entry: selected Gherkin files and revision, project slug, target application, scope owner, and
+any relevant existing API/selector contracts. Intake can record unanswered questions; affected
+cases cannot be treated as reviewed acceptance tests until their outcomes are resolved.
 
-Optional [solution analysis](step-02-business-solution.md) and
-[process analysis](step-03-business-process.md) feed the BRD. Use the
-[epic manifest](../epic-template/index.md) to record scope and approvals, the
-[resource catalog](CATALOG.md) to find templates, and the
-[test harness guide](../../../tests/e2e/README.md) for executable commands.
+Exit: exact requested and executed scope, test revision, environment and API boundary, process
+status, verified machine result, evidence references, unresolved failures and honest unrun scope.
+The workflow ends at test evidence. Application fixes, deployment and release approval are
+separate work and require their own authorization.
+
+Review must be independent of implementation. Re-review changed assertions, scenarios or
+contracts. Generated maps and a green typecheck do not establish semantic correctness.
+The execution gate is strict: no empty selection, missing cases, skips, retry-based passes,
+flaky results or silent known-failure subtraction. Source/tool failures are reported separately
+from reproduced application failures.
+
+## Artifact routing
+
+Use [path rules](references/path-rule.md), [project binding](../../../docs/PROJECT.md),
+[templates](CATALOG.md), and the optional [epic manifest](../epic-template/index.md).
+The [harness guide](../../../tests/e2e/README.md) documents executable commands.
+[Verification mechanics](../../../docs/VERIFICATION.md) explains what is automated and what
+requires review. The legacy [e2e entrypoint](step-06-e2e-test-cases.md) routes to this flow.

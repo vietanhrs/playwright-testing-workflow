@@ -17,6 +17,7 @@ function fixture() {
   put('docs/sample/quality/spec-review/charter.md', '# Charter\n\n## Submit request\nScope.\n');
   put('docs/sample/features/design/screens/form.md', '# Form\n');
   put('docs/sample/contracts/openapi.yaml', 'openapi: 3.1.0\npaths:\n  /requests:\n    post:\n      operationId: createRequest\n      responses:\n        "503":\n          description: Service unavailable\n');
+  put('tests/e2e/src/steps/sample/test.steps.ts', `Given('a valid request', async () => {}); When('it is submitted', async () => {}); Then('the request is saved', async () => {});`);
   put('tests/e2e/features/sample/submit.test.feature', '# charter: docs/sample/quality/spec-review/charter.md#submit-request\nFeature: Requests\n\n  # ac: AC-01\n  # business: Submit a valid request.\n  # business_expected: The request is saved.\n  # oracle: docs/sample/features/srs/requests.md#uc-01 ("A valid request is saved.")\n  # trace: req=srs:requests#UC-01 screen=docs/sample/features/design/screens/form.md\n  # srs_ref: UC-01-MAIN-S1\n  @TC-REQUEST-1000 @ui\n  Scenario: Save request\n    Given a valid request\n    When it is submitted\n    Then the request is saved\n');
   return { root, put, close: () => fs.rmSync(root, { recursive: true, force: true }) };
 }
@@ -46,17 +47,17 @@ test('a quote elsewhere in a document does not validate a cited section', () => 
     assert.throws(() => validateRecord({ ...r, comments: r.comments.map(c => c.startsWith('# oracle:') ? c.replace('A valid request is saved.', 'An unrelated quotation.') : c) }, f.root), /cited section/);
   } finally { f.close(); }
 });
-test('undefined condition references and absent business descriptions fail', () => {
+test('optional upstream references still fail when fabricated', () => {
   const f = fixture(); try {
     const r = records(f.root)[0];
     assert.throws(() => validateRecord({ ...r, comments: r.comments.map(c => c.startsWith('# srs_ref:') ? '# srs_ref: UC-01-E9' : c) }, f.root), /undefined SRS/);
-    assert.throws(() => validateRecord({ ...r, comments: r.comments.filter(c => !c.startsWith('# business:')) }, f.root), /business/);
+    assert.doesNotThrow(() => validateRecord({ ...r, comments: r.comments.filter(c => !c.startsWith('# business:')) }, f.root));
   } finally { f.close(); }
 });
 test('coverage preserves gaps and does not count excluded scenarios', () => {
   const f = fixture(); try {
     const all = records(f.root);
-    assert.deepEqual([buildCoverage(all, 'sample', f.root).covered, buildCoverage(all, 'sample', f.root).gaps], [1, 1]);
+    assert.deepEqual([buildCoverage(all, 'sample', f.root).covered, buildCoverage(all, 'sample', f.root).gaps], [1, 0]);
     const excluded = { ...all[0], tags: [...all[0].tags, '@out-of-scope'], comments: [...all[0].comments, '# scope-decision: approved by reviewer in scope.md'] };
     assert.equal(buildCoverage([excluded], 'sample', f.root).covered, 0);
   } finally { f.close(); }
@@ -90,9 +91,9 @@ test('API boundaries reject missing operations and undocumented mock responses',
 });
 const passing: CaseResult = { id: 'TC-X-1000', title: 'Example', outcome: 'expected', expectedStatus: 'passed', tags: [], attempts: [{ status: 'passed', retry: 0, errors: [], attachments: [] }] };
 test('requested scope cannot pass when one ID is filtered out or an extra runs', () => {
-  assert.equal(assessGate('passed', [passing], [], ['TC-X-1000', 'TC-X-1001']).verdict, 'FAIL');
-  assert.equal(assessGate('passed', [passing], [], ['TC-X-1001']).verdict, 'FAIL');
-  assert.equal(assessGate('passed', [passing, passing]).verdict, 'FAIL');
+  assert.equal(assessGate('passed', [passing], [], ['TC-X-1000', 'TC-X-1001']).verdict, 'ERROR');
+  assert.equal(assessGate('passed', [passing], [], ['TC-X-1001']).verdict, 'ERROR');
+  assert.equal(assessGate('passed', [passing, passing]).verdict, 'ERROR');
   assert.equal(assessGate('passed', [passing], [], ['TC-X-1000']).verdict, 'PASS');
 });
 test('requested ID syntax rejects empty and duplicate scopes', () => {
@@ -107,10 +108,10 @@ test('excluded tags match tokens, not longer names or domain-like text', () => {
   assert.equal(re.test('Scenario @monkey-help @monkey.example'), false);
 });
 test('history rejects forged passes and incompatible report schemas', () => {
-  const report = { schema: 'workflow-run/v1', runId: 'round-1', startedAt: '2026-01-01T00:00:00Z', finishedAt: '2026-01-01T00:01:00Z', project: 'sample', requested: null, notRun: [], selected: 1, verdict: 'PASS', reasons: [], cases: [passing], command: ['test'] };
+  const report = { schema: 'workflow-run/v2', runId: 'round-1', startedAt: '2026-01-01T00:00:00Z', finishedAt: '2026-01-01T00:01:00Z', project: 'sample', requested: ['TC-X-1000'], notRun: [], selected: 1, verdict: 'PASS', reasons: [], cases: [passing], command: ['test'], inputHash: 'a'.repeat(64), runnerStatus: 'passed', revision: null, dirty: false, target: 'example' };
   assert.doesNotThrow(() => validateRunReport(report));
-  assert.throws(() => validateRunReport({ ...report, requested: ['TC-X-1001'] }), /omitted/);
-  assert.throws(() => validateRunReport({ ...report, cases: [], selected: 0 }), /invalid PASS/);
+  assert.throws(() => validateRunReport({ ...report, requested: ['TC-X-1001'] }), /unexpected/);
+  assert.throws(() => validateRunReport({ ...report, cases: [], selected: 0, notRun: ['TC-X-1000'] }), /invalid PASS/);
   assert.throws(() => validateRunReport({ ...report, schema: 'qa-report/v1' }), /Invalid/);
 });
 test('buffered browser screenshots become durable evidence paths', () => {
@@ -121,6 +122,8 @@ test('buffered browser screenshots become durable evidence paths', () => {
     assert.ok(result.path);
     assert.deepEqual(fs.readFileSync(result.path), body);
     assert.equal(path.extname(result.path), '.png');
-    assert.deepEqual(persistAttachment({ name: 'trace', path: 'existing.zip' }, dir, 2), { name: 'trace', path: 'existing.zip' });
+    const original = path.join(dir, 'existing.zip'); fs.writeFileSync(original, body);
+    const copied = persistAttachment({ name: 'trace', path: original }, dir, 2);
+    assert.notEqual(copied.path, original); assert.deepEqual(fs.readFileSync(copied.path!), body);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

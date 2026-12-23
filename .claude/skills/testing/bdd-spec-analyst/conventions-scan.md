@@ -1,20 +1,9 @@
-# Review project testing conventions
+# Optional conventions scan
 
-Use this optional mode when adopting an existing suite or investigating inconsistent expectations.
-Read current scenarios, their source citations, documented decisions and the project's
-`quality/spec-review/project-conventions.md`. Do not edit the tests while scanning them.
+Use during adoption or when existing scenarios assert inconsistent outcomes. Inspect the affected scenarios, actual cited contracts and decisions; do not repair tests while reviewing them.
 
-Group observations by relevant axes such as display format, session setup, data ownership,
-repeated-action handling and error presentation. For each axis list the asserted alternatives,
-scenario counts, exceptions and whether the requirement actually states the behavior.
-Frequent behavior is evidence of consistency, not evidence that it is correct.
+Group alternatives by relevant axes such as formatting, session setup, data ownership or error presentation. Record scenario IDs, source support and exceptions. Frequency shows consistency, not correctness. Missing or contradictory intent becomes a decision in [the shared scenario report](spec-review-report.md).
 
-Write `quality/spec-review/conventions-scan-report.md` and shared QD cards for uncertain or
-conflicting conventions. The business owner decides business rules; the QA lead decides test
-conventions. Only actual decisions can enter
-[the approved conventions template](../../ba-doc-standard/templates/project-conventions-template.md).
-An approved business decision must be reflected in the SRS before becoming an executable oracle.
-Existing source-grounded scenarios take precedence over a statistically common convention.
+Use the [project-conventions template](../../../../.prompts/tasks/feature-workflow/assets/project-conventions-template.md) for decided testing conventions. A convention may standardize fixture/locator practices but cannot silently override a supplied scenario's business outcome.
 
-Report changed inputs and repeat the scan when they materially change. A scan does not authorize
-changing application behavior, posting issues or replacing expected values with observed results.
+This scan does not authorize application changes, new business rules or external publication.

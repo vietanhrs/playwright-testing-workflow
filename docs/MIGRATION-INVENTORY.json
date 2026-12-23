@@ -1,41 +1,128 @@
 {
   "schema": 1,
-  "description": "Maintained portable workflow files. Removed legacy paths are explicitly mapped or scoped out; generated execution evidence and dependencies are excluded.",
+  "description": "Gherkin-first workflow resources and runnable verification mechanics; runtime evidence excluded.",
+  "source": {
+    "kind": "supplied-main-snapshot",
+    "inspected_on": "2026-12-23",
+    "revision": null,
+    "revision_note": "Source snapshot has no Git metadata.",
+    "external_qc_dependency": "Not supplied; SSH and HTTPS read access timed out. Latest moved QC implementations were not imported.",
+    "files": [
+      {
+        "path": ".claude/skills/testing/_shared/agent-operating-rules.md",
+        "sha256": "5dda8cd98e8c612eb41eb18bb83bd15abd5614d273e5b2756b0ebd1e2868df9b"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/doc-sources.md",
+        "sha256": "6aa295403dddf5b0dfc0fc70c7a782070f24a4fc75735bb063d87d70bc0b620c"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/env-rules.md",
+        "sha256": "9e155bef0b095d67b9f4e2fed66c34004190e56fefb260ba25edd89d26d46c8b"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/gherkin-style.md",
+        "sha256": "e50f7d54501a18e5b9166032de11ddd5027df758f55b40b6089912f3ea6065c6"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/no-fake-finding.md",
+        "sha256": "93fe3d71d7814d22cb9c9cb5bf9e23f285b57291e1507a86c8d5091f4a77c9d8"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/no-fake-pass.md",
+        "sha256": "f5083a364b18098dd6b813e4ae111903afad823ad0aafc203ca84b2367952209"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/oracle-source.md",
+        "sha256": "c7d9da33a1195026fa140f14b0d9634a1de34e1150eb5985a47f128efa119657"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/project-conventions.md",
+        "sha256": "41793d7beec37aa4a34a73384e03021cc48f636af39f47f1586c754222117bb5"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/stop-format.md",
+        "sha256": "de31ab8105de945a0c463140f82fdf88df2c7088ac7086820d8bedb6db5ef132"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/test-design-techniques.md",
+        "sha256": "c0de683843e6c5b9561674e5911b53601d2032253fbe6b3fd2f183a7ee4e0693"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/ui-fn-classification.md",
+        "sha256": "f89023f32c360a05d8ff2d333878172a356afae0d34885196707851a9406d06c"
+      },
+      {
+        "path": ".claude/skills/testing/_shared/usability-heuristics.md",
+        "sha256": "7ee83679f27712acf659088e5446caf6fbcca8d02e6bcf1ebe3a70df2a6485f1"
+      },
+      {
+        "path": "CLAUDE.md",
+        "sha256": "d01049d8664f180b481131f21e1c6b53c14db8c75a4a6b488424ec3dc3bfc9c6"
+      },
+      {
+        "path": ".prompts/tasks/feature-workflow/step-06-e2e-test-cases.md",
+        "sha256": "a5e9ffd308b628aa37d7afa8201aaa6b079177181976b6e426ae2c2f832fb0c0"
+      },
+      {
+        "path": ".prompts/tasks/feature-workflow/step-12-automated-qc-acceptance.md",
+        "sha256": "c99eace77058b6b87c868f5c1214e745dc39a3bd0e1db7a688082ea8215f094c"
+      },
+      {
+        "path": ".prompts/tasks/feature-workflow/references/delivery-gate-guide.md",
+        "sha256": "7c5a1774a527a01d73b84dbccefbbfcdc46a2740140cf1417e01b53f19b2d489"
+      },
+      {
+        "path": ".prompts/tasks/feature-workflow/assets/task-manifest-v1.schema.json",
+        "sha256": "f18294a022c1ac4d55672218895ebf9067419da335e1652a2b2d514679afdc47"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/qc_runner.py",
+        "sha256": "0ea4a416f95e4bf35819b0a9e8246eac524c51b94faedd1099a971f3c84f455d"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/manifest.py",
+        "sha256": "be9242f2d5fa85d22bf92f3e62603233a6de227f28a43cd8c1b3774368a05233"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/paths.py",
+        "sha256": "ddb750f0f9fe61c6e06d1ecdbe42573681933dc76f4390387702f3dfd5bab409"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/redact.py",
+        "sha256": "3455dbc80a4ce60f847a439eb0fd66e948656685e399c6a0f1eb3c4b18153e9c"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/delivery_result.py",
+        "sha256": "3212bb4fd9f66394a118e278d54206d05d4c50ca6f2c0c95058836f3791dbaba"
+      },
+      {
+        "path": ".claude/tools/gate4_delivery/state_machine.py",
+        "sha256": "41cf898b65d1cf31674ca16822e0e3a95728891c66c1e41406327c3ebb692387"
+      }
+    ]
+  },
   "files": [
     ".claude/agents/README.md",
-    ".claude/agents/bdd-ba.md",
     ".claude/agents/bdd-feature-writer.md",
     ".claude/agents/bdd-reviewer.md",
     ".claude/agents/bdd-runner.md",
     ".claude/agents/bdd-spec-analyst.md",
     ".claude/agents/bdd-step-writer.md",
     ".claude/skills/README.md",
-    ".claude/skills/ba-doc-standard/SKILL.md",
-    ".claude/skills/ba-doc-standard/scripts/validate-ba.mjs",
-    ".claude/skills/ba-doc-standard/templates/brd-template.md",
-    ".claude/skills/ba-doc-standard/templates/charter-template.md",
-    ".claude/skills/ba-doc-standard/templates/project-conventions-template.md",
-    ".claude/skills/ba-doc-standard/templates/risk-map-template.md",
-    ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
-    ".claude/skills/ba-doc-standard/templates/srs-template.md",
     ".claude/skills/feature-workflow/SKILL.md",
+    ".claude/skills/testing/_shared/agent-operating-rules.md",
     ".claude/skills/testing/_shared/doc-sources.md",
     ".claude/skills/testing/_shared/env-rules.md",
     ".claude/skills/testing/_shared/gherkin-style.md",
     ".claude/skills/testing/_shared/no-fake-finding.md",
     ".claude/skills/testing/_shared/no-fake-pass.md",
+    ".claude/skills/testing/_shared/oracle-source.md",
     ".claude/skills/testing/_shared/project-conventions.md",
+    ".claude/skills/testing/_shared/stop-format.md",
     ".claude/skills/testing/_shared/test-design-techniques.md",
     ".claude/skills/testing/_shared/ui-fn-classification.md",
     ".claude/skills/testing/_shared/usability-heuristics.md",
-    ".claude/skills/testing/bdd-ba/SKILL.md",
-    ".claude/skills/testing/bdd-ba/business-language.md",
-    ".claude/skills/testing/bdd-ba/change-impact.md",
-    ".claude/skills/testing/bdd-ba/house-format.md",
-    ".claude/skills/testing/bdd-ba/screen-spec.md",
-    ".claude/skills/testing/bdd-ba/sources.md",
-    ".claude/skills/testing/bdd-ba/srs-review.md",
-    ".claude/skills/testing/bdd-ba/validation.md",
     ".claude/skills/testing/bdd-feature-writer/SKILL.md",
     ".claude/skills/testing/bdd-feature-writer/write-e2e-feature.md",
     ".claude/skills/testing/bdd-feature-writer/write-feature.md",
@@ -61,79 +148,32 @@
     ".github/pull_request_template.md",
     ".github/workflows/ci.yml",
     ".gitignore",
-    ".prompts/tasks/epic-template/00-business-research/inputs/GUIDE.md",
-    ".prompts/tasks/epic-template/00-business-research/inputs/index.md",
-    ".prompts/tasks/epic-template/00-business-research/outputs/.gitkeep",
-    ".prompts/tasks/epic-template/01-business-solution/inputs/GUIDE.md",
-    ".prompts/tasks/epic-template/01-business-solution/inputs/formulas.md",
-    ".prompts/tasks/epic-template/01-business-solution/inputs/index.md",
-    ".prompts/tasks/epic-template/01-business-solution/outputs/.gitkeep",
-    ".prompts/tasks/epic-template/02-business-processes/inputs/GUIDE.md",
-    ".prompts/tasks/epic-template/02-business-processes/inputs/PUBLISH.md",
-    ".prompts/tasks/epic-template/02-business-processes/inputs/formulas.md",
-    ".prompts/tasks/epic-template/02-business-processes/inputs/index.md",
-    ".prompts/tasks/epic-template/02-business-processes/outputs/.gitkeep",
-    ".prompts/tasks/epic-template/50-strategy-analysis/inputs/GUIDE.md",
-    ".prompts/tasks/epic-template/50-strategy-analysis/inputs/index.md",
-    ".prompts/tasks/epic-template/50-strategy-analysis/outputs/.gitkeep",
-    ".prompts/tasks/epic-template/51-radd/inputs/GUIDE.md",
-    ".prompts/tasks/epic-template/51-radd/inputs/index.md",
-    ".prompts/tasks/epic-template/51-radd/outputs/.gitkeep",
     ".prompts/tasks/epic-template/index.md",
     ".prompts/tasks/feature-workflow/CATALOG.md",
     ".prompts/tasks/feature-workflow/README.md",
     ".prompts/tasks/feature-workflow/assets/api-contract-template.md",
-    ".prompts/tasks/feature-workflow/assets/bp-template.md",
-    ".prompts/tasks/feature-workflow/assets/br-from-customer-template.md",
-    ".prompts/tasks/feature-workflow/assets/br-from-market-sizing-template.md",
-    ".prompts/tasks/feature-workflow/assets/br-from-market-template.md",
-    ".prompts/tasks/feature-workflow/assets/bs-template.md",
     ".prompts/tasks/feature-workflow/assets/bug-report-template.md",
-    ".prompts/tasks/feature-workflow/assets/component-template.md",
+    ".prompts/tasks/feature-workflow/assets/charter-template.md",
     ".prompts/tasks/feature-workflow/assets/coverage-map-template.md",
     ".prompts/tasks/feature-workflow/assets/gate-report-template.md",
+    ".prompts/tasks/feature-workflow/assets/project-conventions-template.md",
     ".prompts/tasks/feature-workflow/assets/review-report-template.md",
-    ".prompts/tasks/feature-workflow/assets/screen-flow-template.md",
-    ".prompts/tasks/feature-workflow/assets/screen-template.md",
-    ".prompts/tasks/feature-workflow/assets/storybook-preview-template.md",
-    ".prompts/tasks/feature-workflow/assets/strategy-template.md",
-    ".prompts/tasks/feature-workflow/assets/ux-template.md",
+    ".prompts/tasks/feature-workflow/assets/risk-map-template.md",
+    ".prompts/tasks/feature-workflow/assets/scenario-review-template.md",
+    ".prompts/tasks/feature-workflow/assets/selector-contract-template.md",
+    ".prompts/tasks/feature-workflow/assets/verification-commands.example.json",
     ".prompts/tasks/feature-workflow/references/api-contract-guide.md",
-    ".prompts/tasks/feature-workflow/references/babok-guide.md",
-    ".prompts/tasks/feature-workflow/references/bp-guide.md",
-    ".prompts/tasks/feature-workflow/references/bpmn-uml-guide.md",
-    ".prompts/tasks/feature-workflow/references/br-guide.md",
-    ".prompts/tasks/feature-workflow/references/bs-guide.md",
     ".prompts/tasks/feature-workflow/references/coverage-guide.md",
     ".prompts/tasks/feature-workflow/references/path-rule.md",
-    ".prompts/tasks/feature-workflow/references/plantuml-generation.md",
-    ".prompts/tasks/feature-workflow/references/read-assumptions-constraints.md",
-    ".prompts/tasks/feature-workflow/references/read-brd.md",
-    ".prompts/tasks/feature-workflow/references/read-code-audit.md",
-    ".prompts/tasks/feature-workflow/references/read-feasibility.md",
-    ".prompts/tasks/feature-workflow/references/read-glossary.md",
-    ".prompts/tasks/feature-workflow/references/read-market-sizing.md",
-    ".prompts/tasks/feature-workflow/references/read-problem-statement.md",
-    ".prompts/tasks/feature-workflow/references/read-qa.md",
-    ".prompts/tasks/feature-workflow/references/read-srs.md",
-    ".prompts/tasks/feature-workflow/references/screen-guide.md",
     ".prompts/tasks/feature-workflow/references/slug-rule.md",
-    ".prompts/tasks/feature-workflow/references/storybook-guide.md",
-    ".prompts/tasks/feature-workflow/references/usecase-diagram.md",
-    ".prompts/tasks/feature-workflow/references/ux-guide.md",
-    ".prompts/tasks/feature-workflow/step-00-create-epic.md",
-    ".prompts/tasks/feature-workflow/step-01-business-research.md",
-    ".prompts/tasks/feature-workflow/step-02-business-solution.md",
-    ".prompts/tasks/feature-workflow/step-03-business-process.md",
-    ".prompts/tasks/feature-workflow/step-04-ux-design.md",
-    ".prompts/tasks/feature-workflow/step-04a-app-shell.md",
-    ".prompts/tasks/feature-workflow/step-05-screen-ui-design.md",
-    ".prompts/tasks/feature-workflow/step-05a-storybook-preview.md",
-    ".prompts/tasks/feature-workflow/step-05b-prototype.md",
+    ".prompts/tasks/feature-workflow/step-01-scenario-intake.md",
+    ".prompts/tasks/feature-workflow/step-02-scenario-validation.md",
+    ".prompts/tasks/feature-workflow/step-03-step-implementation.md",
+    ".prompts/tasks/feature-workflow/step-04-validation-and-mapping.md",
+    ".prompts/tasks/feature-workflow/step-05-test-review.md",
     ".prompts/tasks/feature-workflow/step-06-e2e-test-cases.md",
-    ".prompts/tasks/feature-workflow/step-07-api-design.md",
-    ".prompts/tasks/feature-workflow/step-50-strategy-analysis.md",
-    ".prompts/tasks/feature-workflow/step-51-radd.md",
+    ".prompts/tasks/feature-workflow/step-06-test-execution.md",
+    ".prompts/tasks/feature-workflow/step-07-results-and-evidence.md",
     "AGENTS.md",
     "CLAUDE.md",
     "CONTRIBUTING.md",
@@ -148,36 +188,26 @@
     "docs/PROJECT.md",
     "docs/README.md",
     "docs/SDLC_OVERVIEW.md",
+    "docs/VERIFICATION.md",
     "docs/example/README.md",
     "docs/example/contracts/api-contract.md",
     "docs/example/contracts/openapi.yaml",
+    "docs/example/contracts/selectors.md",
     "docs/example/epics/request-v1/index.md",
-    "docs/example/features/brd/requests.md",
-    "docs/example/features/design/screens/RequestForm.md",
-    "docs/example/features/design/storybook.md",
-    "docs/example/features/design/ux/submit-request.md",
-    "docs/example/features/srs/requests.md",
     "docs/example/quality/coverage/coverage-review.html",
     "docs/example/quality/coverage/coverage.md",
     "docs/example/quality/spec-review/charter.md",
     "docs/example/quality/spec-review/risk-map.md",
+    "docs/example/quality/spec-review/scenario-review.md",
     "docs/example/quality/spec-review/submit-request/review.md",
     "docs/example/quality/spec-review/submit-request/tc-map.md",
-    "docs/example/quality/srs-review/srs-review.md",
-    "examples/storybook/.storybook/main.ts",
-    "examples/storybook/.storybook/preview.ts",
-    "examples/storybook/README.md",
-    "examples/storybook/checks/preview.spec.ts",
-    "examples/storybook/playwright.config.ts",
-    "examples/storybook/stories/RequestForm.stories.ts",
-    "examples/storybook/stories/preview.css",
-    "examples/storybook/tsconfig.json",
     "examples/web/index.html",
     "examples/web/server.mjs",
     "package-lock.json",
     "package.json",
     "scripts/lib/epic.mjs",
     "scripts/lib/metadata.mjs",
+    "scripts/lib/workflow.mjs",
     "scripts/validate-docs.mjs",
     "scripts/validate-epic-manifest.py",
     "scripts/validators.test.mjs",
@@ -188,6 +218,10 @@
     "tests/e2e/features/example/requests/submit-request.test.feature",
     "tests/e2e/package.json",
     "tests/e2e/playwright.config.ts",
+    "tests/e2e/schemas/execution-v1.schema.json",
+    "tests/e2e/schemas/run-manifest-v1.schema.json",
+    "tests/e2e/schemas/verification-commands-v1.schema.json",
+    "tests/e2e/schemas/workflow-run-v2.schema.json",
     "tests/e2e/scripts/contracts.test.ts",
     "tests/e2e/scripts/gate.test.ts",
     "tests/e2e/scripts/gen-coverage.ts",
@@ -196,13 +230,20 @@
     "tests/e2e/scripts/lib/coverage.ts",
     "tests/e2e/scripts/lib/features.ts",
     "tests/e2e/scripts/lib/history.ts",
+    "tests/e2e/scripts/lib/provenance.ts",
+    "tests/e2e/scripts/lib/result-verification.ts",
+    "tests/e2e/scripts/lib/schema.ts",
     "tests/e2e/scripts/lib/steps.ts",
+    "tests/e2e/scripts/lib/verification.ts",
     "tests/e2e/scripts/report-history.ts",
-    "tests/e2e/scripts/run.mjs",
+    "tests/e2e/scripts/run.ts",
     "tests/e2e/scripts/trace.test.ts",
     "tests/e2e/scripts/validate-feature.ts",
     "tests/e2e/scripts/validate-steps.ts",
     "tests/e2e/scripts/validate-tcid.ts",
+    "tests/e2e/scripts/verification.test.ts",
+    "tests/e2e/scripts/verify-commands.ts",
+    "tests/e2e/scripts/verify-result.ts",
     "tests/e2e/src/fixtures/test.ts",
     "tests/e2e/src/pages/_base/BasePage.ts",
     "tests/e2e/src/pages/example/RequestPage.ts",
@@ -215,24 +256,187 @@
   ],
   "retired": [
     {
+      "path": ".claude/agents/bdd-ba.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/SKILL.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/scripts/validate-ba.mjs",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/brd-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/charter-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": ".prompts/tasks/feature-workflow/assets/charter-template.md"
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/project-conventions-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": ".prompts/tasks/feature-workflow/assets/project-conventions-template.md"
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/risk-map-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": ".prompts/tasks/feature-workflow/assets/risk-map-template.md"
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": ".prompts/tasks/feature-workflow/assets/scenario-review-template.md"
+    },
+    {
+      "path": ".claude/skills/ba-doc-standard/templates/srs-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/SKILL.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/business-language.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/change-impact.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/house-format.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/screen-spec.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/sources.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/srs-review.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".claude/skills/testing/bdd-ba/validation.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
       "path": ".claude/skills/testing/bdd-spec-analyst/spec-issue-reporter.md",
       "replacement": ".claude/skills/testing/bdd-spec-analyst/spec-review-report.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": ".claude/skills/testing/bdd-spec-analyst/spec-review-for-ba.md",
-      "replacement": ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/00-business-research/inputs/GUIDE.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/00-business-research/inputs/index.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/00-business-research/outputs/.gitkeep",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/01-business-solution/inputs/GUIDE.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/01-business-solution/inputs/formulas.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/01-business-solution/inputs/index.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/01-business-solution/outputs/.gitkeep",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/02-business-processes/inputs/GUIDE.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/02-business-processes/inputs/PUBLISH.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/02-business-processes/inputs/formulas.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/02-business-processes/inputs/index.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/02-business-processes/outputs/.gitkeep",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/50-strategy-analysis/inputs/GUIDE.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/50-strategy-analysis/inputs/index.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/50-strategy-analysis/outputs/.gitkeep",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/51-radd/inputs/GUIDE.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/51-radd/inputs/index.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/epic-template/51-radd/outputs/.gitkeep",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/bp-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/br-from-customer-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/br-from-market-sizing-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/br-from-market-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/assets/brd-template.md",
-      "replacement": ".claude/skills/ba-doc-standard/templates/brd-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
-      "path": ".prompts/tasks/feature-workflow/assets/charter-template.md",
-      "replacement": ".claude/skills/ba-doc-standard/templates/charter-template.md",
-      "reason": "Superseded by the current canonical artifact contract."
+      "path": ".prompts/tasks/feature-workflow/assets/bs-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/component-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/assets/impl-seed-template.md",
@@ -240,22 +444,62 @@
     },
     {
       "path": ".prompts/tasks/feature-workflow/assets/mockup-index-template.md",
-      "replacement": ".prompts/tasks/feature-workflow/assets/storybook-preview-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
+      "path": ".prompts/tasks/feature-workflow/assets/screen-flow-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/screen-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
       "path": ".prompts/tasks/feature-workflow/assets/spec-issues-template.md",
-      "replacement": ".claude/skills/ba-doc-standard/templates/srs-review-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": ".prompts/tasks/feature-workflow/assets/srs-template.md",
-      "replacement": ".claude/skills/ba-doc-standard/templates/srs-template.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/storybook-preview-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/strategy-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/assets/tdd-template.md",
       "reason": "Technical design or application implementation is outside the frontend testing workflow."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/assets/ux-template.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/babok-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/bp-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/bpmn-uml-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/br-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/bs-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/references/impl-seed-guide.md",
@@ -263,17 +507,113 @@
     },
     {
       "path": ".prompts/tasks/feature-workflow/references/mockup-guide.md",
-      "replacement": ".prompts/tasks/feature-workflow/references/storybook-guide.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/plantuml-generation.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-assumptions-constraints.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-brd.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-code-audit.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-feasibility.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-glossary.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-market-sizing.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-problem-statement.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-qa.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/read-srs.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/screen-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/storybook-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/references/tdd-guide.md",
       "reason": "Technical design or application implementation is outside the frontend testing workflow."
     },
     {
+      "path": ".prompts/tasks/feature-workflow/references/usecase-diagram.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/references/ux-guide.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-00-create-epic.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-01-business-research.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-02-business-solution.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-03-business-process.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-04-ux-design.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-04a-app-shell.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-05-screen-ui-design.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
       "path": ".prompts/tasks/feature-workflow/step-05a-html-mockup.md",
-      "replacement": ".prompts/tasks/feature-workflow/step-05a-storybook-preview.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-05a-storybook-preview.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-05b-prototype.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-07-api-design.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
     },
     {
       "path": ".prompts/tasks/feature-workflow/step-08-technical-design.md",
@@ -284,43 +624,76 @@
       "reason": "Technical design or application implementation is outside the frontend testing workflow."
     },
     {
+      "path": ".prompts/tasks/feature-workflow/step-50-strategy-analysis.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": ".prompts/tasks/feature-workflow/step-51-radd.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
       "path": "docs/example/components/design.md",
-      "replacement": "docs/example/features/design/screens/RequestForm.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/epics/request-v1/51-radd/outputs/BRD.md",
-      "replacement": "docs/example/features/brd/requests.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/epics/request-v1/51-radd/outputs/SRS.md",
-      "replacement": "docs/example/features/srs/requests.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
+      "path": "docs/example/features/brd/requests.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "docs/example/features/design/screens/RequestForm.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "docs/example/features/design/storybook.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "docs/example/features/design/ux/submit-request.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "docs/example/features/srs/requests.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
       "path": "docs/example/features/ux/submit-request.md",
-      "replacement": "docs/example/features/design/ux/submit-request.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/mockup/README.md",
-      "replacement": "docs/example/features/design/storybook.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/mockup/screens/RequestForm.html",
-      "replacement": "examples/storybook/stories/RequestForm.stories.ts",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
+      "path": "docs/example/quality/srs-review/srs-review.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": "docs/example/quality/spec-review/scenario-review.md"
+    },
+    {
       "path": "docs/example/screens/RequestForm.md",
-      "replacement": "docs/example/features/design/screens/RequestForm.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/spec-review/submit-request/SPEC-REVIEW-for-BA.md",
-      "replacement": "docs/example/quality/srs-review/srs-review.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
@@ -335,31 +708,50 @@
     },
     {
       "path": "docs/example/spec-review/submit-request/spec-issues.md",
-      "replacement": "docs/example/quality/srs-review/srs-review.md",
+      "replacement": ".prompts/tasks/feature-workflow/README.md",
       "reason": "Superseded by the current canonical artifact contract."
     },
     {
       "path": "docs/example/spec-review/submit-request/tc-map.md",
       "replacement": "docs/example/quality/spec-review/submit-request/tc-map.md",
       "reason": "Superseded by the current canonical artifact contract."
+    },
+    {
+      "path": "examples/storybook/.storybook/main.ts",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/.storybook/preview.ts",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/README.md",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/checks/preview.spec.ts",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/playwright.config.ts",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/stories/RequestForm.stories.ts",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/stories/preview.css",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "examples/storybook/tsconfig.json",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results."
+    },
+    {
+      "path": "tests/e2e/scripts/run.mjs",
+      "reason": "Retired when the active scope moved to supplied Gherkin through verified test results.",
+      "replacement": "tests/e2e/scripts/run.ts"
     }
-  ],
-  "scope": {
-    "included": [
-      "business requirements",
-      "UX and screen specifications",
-      "Storybook preview",
-      "API contracts",
-      "BDD test implementation and review",
-      "frontend integration with Playwright",
-      "coverage and evidence"
-    ],
-    "excluded": [
-      "technical design documents",
-      "application implementation",
-      "application-code review",
-      "delivery orchestration",
-      "independent API test suite"
-    ]
-  }
+  ]
 }

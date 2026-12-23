@@ -1,21 +1,14 @@
-# Requirements-to-test checkpoints
+# Testing flow overview
 
-| Checkpoint | Input | Deliverables | Decision owner |
-|---|---|---|---|
-| Business scope | Research, processes, constraints, decisions | Reviewed BRD with stable objectives/rules | Business owner |
-| Joint design approval | Approved BRD, UX and screens | SRS + screen specs + Storybook state previews | Business / design owners |
-| Test readiness | Approved design and relevant API contracts | Feature charter, resolved blocking questions, risk/exploratory scope | QA / business owner |
-| Test review | Gherkin, steps/POMs, requirement map and condition coverage | Findings, corrected artifacts, PASS / CHANGES-REQUESTED | Test reviewer |
-| Execution gate | Reviewed tests and ready target environment | Actual results, evidence, strict selected-scope verdict | Runner; human acceptance remains separate |
+This repository owns the testing segment: existing Gherkin → scenario validation → steps and
+Page Objects → binding checks and scenario-to-test mapping → independent BDD review → scoped
+Playwright execution → verified evidence and result. The authoritative
+[diagram and matching table](../.prompts/tasks/feature-workflow/README.md) include every stage.
 
-API contract design or adoption runs alongside test design and completes before tests depend
-on it. API-free features record N/A with a reason. Technical design, application implementation,
-and application-code review are managed by the host project and have no mandatory artifacts here.
+The feature writer normalizes supplied scenarios; it does not derive them from a mandatory
+BRD/SRS. Existing API and selector contracts feed implementation and review. Business/design
+authoring and application delivery remain outside this repository.
 
-The strict gate requires every selected case to pass on its first attempt. Skips, missing cases,
-flaky retries, known-fail markers and expected-failure tricks cannot produce PASS. Requirement
-coverage is assessed separately; a successful subset does not establish full feature coverage.
-
-Draft artifacts remain draft until an authorized owner approves them. The [worked example](example/README.md)
-has illustrative readiness only. [Workflow steps](../.prompts/tasks/feature-workflow/README.md)
-define the handoffs; [adoption](ADOPTION.md) covers host integration.
+Coverage, review, and execution answer different questions: whether cases have bindings,
+whether those bindings faithfully test the expected behavior, and what actually happened.
+A result report must preserve those distinctions and the live/mocked API boundary.

@@ -1,25 +1,22 @@
 # Agent instructions
 
-This repository is a portable workflow and a working browser-test scaffold.
-Read [README.md](README.md), [the workflow](.prompts/tasks/feature-workflow/README.md),
-and [project conventions](.claude/skills/testing/_shared/project-conventions.md) before changing its contracts.
+This repository starts with existing Gherkin scenarios and ends with verified Playwright
+execution evidence. Read [README.md](README.md), [the workflow](.prompts/tasks/feature-workflow/README.md),
+and [project conventions](.claude/skills/testing/_shared/project-conventions.md).
 
-- Keep reusable guidance in English and free of customer, employer, individual, internal hostname, and application names. Generic examples and required tool/package names are allowed.
-- Resolve project-specific behavior from approved requirements. Do not invent expected results from a live application.
-- Distinguish documents, agent roles, generated test code, and execution evidence.
-- Keep all browser tests in `tests/e2e/`; namespace features, steps, and Page Objects by project.
-- Keep selectors in the screen specification; change the screen contract before renaming an implementation selector.
-- Use Storybook for design preview and record story IDs for relevant screen states. Preview checks and application integration runs have separate scopes.
-- Follow the design-first chain: approved BRD → UX/screens → SRS and Storybook → joint approval → BDD authoring/review/execution. Reconcile existing approved SRS documents instead of rewriting them without cause.
-- Retain API contract design/adoption as a test input. Technical design, application implementation, application-code review, and cross-provider delivery are outside this scaffold.
-- Keep one anchored project charter and one shared decision/fix report. Stable requirement, acceptance, condition, and TC IDs link artifacts through the run evidence.
-- Label mocked and live API boundaries. A passing mock-backed scenario proves frontend behavior against the stubbed contract only.
-- Use local relative links for supporting guidance. Template destinations contain `{project}` and are instantiated during adoption.
-- Preserve assertion failures. Never use skips, broad catches, weaker assertions, or retries to manufacture a pass.
-- A review or test-run request does not authorize posting to an issue tracker, changing the application, or deploying it.
-- Follow existing user authorization. Draft documents remain draft until a responsible reviewer approves them; the bundled example is illustrative, not a production approval.
-- Validate changes with `npm run check`, `npm run test:unit`, and relevant browser tests. Build/check Storybook when stories change. Do not commit credentials, sessions, generated browser specs, preview builds, or execution evidence.
+- Keep reusable instructions and examples generic and English. Preserve the adopting project's domain terminology in its own artifacts.
+- Gherkin Given/When/Then and Examples define the requested behavior. Do not weaken them to match the application. Resolve ambiguous outcomes through the scenario owner.
+- BRD/SRS, UX, screen design, Storybook creation, API design, technical design, application implementation and deployment are outside this workflow. Existing contracts and previews may support testing without becoming prerequisite authoring stages.
+- Distinguish source scenarios, agent roles, test code, structural coverage, review decisions, and actual execution evidence.
+- Keep browser tests under `tests/e2e/`, namespaced by project. Preserve stable TC IDs and account for every selected scenario and Examples row.
+- Adopt selector and API contracts where relevant. Declare mocked/live/none boundaries and never imply that a mock validates the live service.
+- Review test implementation independently, against the exact scenario/test revision. Changed inputs invalidate stale review and run evidence.
+- Preserve failures. Skips, retries, flaky results, missing tests and known-failure labels cannot manufacture a strict PASS. No assertion swallowing or relaxed expected results.
+- Use [shared operating rules](.claude/skills/testing/_shared/agent-operating-rules.md), [oracle rules](.claude/skills/testing/_shared/oracle-source.md), and [stop format](.claude/skills/testing/_shared/stop-format.md).
+- Environment/data blockers are different from reproduced application defects and unresolved scenario decisions. Keep them separate in reports.
+- A test request does not authorize changing the application, posting tracker messages, or deploying. Follow authorization already given in the session.
+- Validate with `npm run check`, `npm run test:unit`, and relevant browser runs. Check evidence using the result verifier before publishing a verdict.
+- Never commit credentials, sessions, generated browser specs, reports or runtime evidence. Use local relative links and keep the migration inventory current.
 
-Agent role definitions: [agent index](.claude/agents/README.md). Skill entrypoints:
-[skill index](.claude/skills/README.md). These are instructions for an AI assistant;
-installing packages does not automatically run agents or require any AI provider.
+[Agent roles](.claude/agents/README.md) and [skills](.claude/skills/README.md) guide an assistant;
+they are optional and do not require any particular AI provider.

@@ -3,19 +3,15 @@
 <a id="submit-request"></a>
 ## Submit request
 
-Source: [charter](charter.md#submit-request), [SRS](../../features/srs/requests.md).
+Source: [charter](charter.md#submit-request) and its linked Gherkin inputs.
 
-| Risk | Consequence | Severity | Source | Covered by | State |
-|---|---|---|---|---|---|
-| R-REQUEST-01 | UI confirms a request that was not saved | Major | UC-01-MAIN-S2 | TC-REQUEST-001, TC-JOURNEY-001 | covered |
-| R-REQUEST-02 | Blank input creates an unintended record | Major | UC-01-E1 | TC-REQUEST-002a, TC-REQUEST-003 | covered |
-| R-REQUEST-03 | Service failure loses input or falsely confirms | Major | UC-01-E2 | TC-REQUEST-005 | covered by contract stub |
-| R-REQUEST-04 | Keyboard behavior differs from pointer behavior | Minor | NFR-02 | EC-REQUEST-01 | manual-exploratory |
+| Risk | Consequence | Scenario evidence | Status / limit |
+|---|---|---|---|
+| False confirmation | UI confirms a record that was not saved | TC-REQUEST-001, TC-JOURNEY-001 | Browser and saved-record assertions |
+| Blank input | Invalid record sent to service | TC-REQUEST-002a, TC-REQUEST-003 | Error, focus and no-request assertions |
+| Boundary handling | Input beyond allowed length reaches service | TC-REQUEST-004 | Exact length and persistence assertions |
+| Service outage | Input lost or success falsely shown | TC-REQUEST-005 | Contract stub; live outage not tested |
+| Keyboard accessibility | Non-pointer interaction differs | No complete scenario supplied | Uncovered; propose scope to owner |
 
-## Exploratory charters
-
-| ID | Mission | Data / role | Source | Status | Result |
-|---|---|---|---|---|---|
-| EC-REQUEST-01 | Explore correction and submission with keyboard only | Visitor, synthetic title | NFR-02 | manual-exploratory | Not executed; no automated pass claimed |
-
-Severity is illustrative and should be calibrated to the adopting project's consequences.
+These are test-design risks, not additional expected results. Binding coverage and actual run
+results must be checked separately; this table does not claim execution.

@@ -1,8 +1,0 @@
-body{font:18px system-ui;background:#f6f8fb;color:#142034}
-main{width:min(36rem,calc(100vw - 4rem));padding:1rem}
-form{display:grid;gap:1rem;background:white;padding:2rem;border-radius:1rem}
-input,button{font:inherit;padding:.7rem;min-width:0}
-button{background:#2255bb;color:white;border:0;border-radius:.4rem}
-button:disabled{opacity:.6}
-[role=alert]{color:#a01824}
-label{font-weight:600}

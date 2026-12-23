@@ -1,45 +1,35 @@
-# Frontend test gate — {feature-slug}
+# E2E gate report — {scope}
 
-Status: {draft / generated / reviewed} · Run ID: {id} · Revision: {commit or working-tree fingerprint}
+Status: {generated/reviewed/not run} · Run ID: {id} · Previous attempt: {id or none}
 
-## Execution boundary
+## Scope and provenance
 
-| Field | Recorded value |
+| Field | Actual value |
 |---|---|
-| Command and working directory | {exact command, project/feature filter} |
-| Target | {application / Storybook; non-secret base URL} |
-| API mode / contract | {mocked / live / none; contract revision or N/A reason} |
-| Browser, viewport and environment | {actual values} |
-| Source / test / preview revisions | {revisions} |
-| Selected TC IDs / count | {ids and count; requested versus discovered} |
-| Start / end | {timestamps} |
+| Command / working directory / timeout | {exact values, with secrets redacted} |
+| Requested TC IDs and Examples | {nonempty scope; explicit exclusions} |
+| Scenario / test / supporting contract identity | {reviewed and executed revisions/content identities} |
+| Target / browser / environment | {non-secret values} |
+| Application build | {observed build/deployment identity, or unknown} |
+| API boundary | {live/mock/none and contract reference} |
+| Start / finish / process exit | {actual timestamps and status} |
+| Result and evidence directory | {canonical paths for this run} |
+| Verification command and status | {actual result; unavailable reason if not run} |
 
-## Machine result
-
-| Passed | Failed | Skipped | Not run / interrupted | Retried / flaky | Selected |
+| Passed | Failed | Skipped | Not run / interrupted | Retried / flaky | Expected executions |
 |---|---|---|---|---|---|
-| {count} | {count} | {count} | {count} | {count} | {count} |
+| {n} | {n} | {n} | {n} | {n} | {n} |
 
-Machine verdict: {PASS / FAIL / NOT RUN}; process exit code: {code or unavailable reason}.
-Preserve the reporter's machine result. A strict passing gate requires selected tests to exist,
-run and pass without skips, interruption or retries; report unsupported checks as not run.
-Do not convert a human exception into a machine pass.
+Machine verdict: {PASS / FAIL / ERROR / NOT RUN}. Preserve the actual verifier status.
+Strict PASS requires every selected execution to pass first attempt, with consistent scope,
+provenance and evidence. A human waiver or known-failure label cannot rewrite the result.
 
-## Evidence
+## Evidence and triage
 
-| Artifact | Path / run reference | Availability / missing reason |
-|---|---|---|
-| Machine gate / result JSON | {path} | {status} |
-| HTML report | {path} | {status} |
-| Screenshots / trace / logs | {TC-specific paths} | {status or reason} |
-| Requirement coverage and TC map | {paths and generation revision} | {status} |
-| Triage / bug report | {path} | {status or none} |
+| Artifact / finding | TC ID / run reference | Path / expected-versus-actual evidence | Owner / disposition |
+|---|---|---|---|
+| {result/report/trace/screenshot/log/bug} | {id} | {reference or unavailable reason} | {role/action} |
 
-## Scope and disposition
-
-[Excluded or unrun requirements/risks, approved exclusion references, unresolved findings and
-owner roles. State what a Storybook target or mocked API proves and leaves untested. Coverage
-inventory and execution counts are separate facts.]
-
-Responsible review: {role, decision, date, evidence}. This report ends the testing workflow;
-it does not authorize application changes, publication or release.
+Classify scenario uncertainty, test defects, environment/data blockers, and reproduced application
+failures separately. Keep missing/unexpected/duplicate IDs and unrun scope visible. Report what
+mocked dependencies leave untested. This report does not authorize application changes or release.

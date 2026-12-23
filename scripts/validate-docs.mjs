@@ -3,8 +3,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateFrontmatter } from './lib/metadata.mjs';
 import { validateEpicRows } from './lib/epic.mjs';
+import { validateWorkflowFlow } from './lib/workflow.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ignored = new Set(['node_modules', '.git', '.features-gen', 'reports', 'storybook-static', '.storybook-cache']);
+const ignored = new Set(['node_modules', '.git', '.features-gen', 'reports', 'test-results', 'playwright-report', '.auth', '__pycache__', 'storybook-static', '.storybook-cache']);
 function walk(dir) {
   return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => ignored.has(e.name) ? [] : e.isDirectory() ? walk(path.join(dir,e.name)) : [path.join(dir,e.name)]);
 }
@@ -18,6 +19,12 @@ for(const relative of manifest.files) {
   const absolute = path.resolve(root,relative);
   if (!absolute.startsWith(root + path.sep) || !fs.existsSync(absolute) || !fs.statSync(absolute).isFile()) errors.push(`Missing or invalid migrated file: ${relative}`);
 }
+const inventory = new Set(manifest.files);
+for (const file of files) {
+  const relative = path.relative(root, file).split(path.sep).join('/');
+  if (/\.(?:md|mjs|ts|json|yaml|yml|feature|html|py)$/.test(relative) && !inventory.has(relative)) errors.push(`Maintained source missing from inventory: ${relative}`);
+}
+errors.push(...validateWorkflowFlow(fs.readFileSync(path.join(root, 'README.md'), 'utf8'), fs.readFileSync(path.join(root, '.prompts/tasks/feature-workflow/README.md'), 'utf8')));
 const retired = new Set();
 for (const entry of manifest.retired || []) {
   if (!entry || typeof entry.path !== 'string' || typeof entry.reason !== 'string' || !entry.reason.trim()) {
