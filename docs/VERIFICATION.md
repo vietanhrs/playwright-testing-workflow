@@ -28,6 +28,9 @@ npm run report:history -- example
 npm run verify:commands -- .prompts/tasks/feature-workflow/assets/verification-commands.example.json
 ```
 
+CI pins Ubuntu 24.04 to match the bundled Playwright version. Upgrade the browser dependency
+and runner image together rather than relying on a moving `ubuntu-latest` image.
+
 Use `REQUESTED_TC_IDS=TC-REQUEST-001,TC-REQUEST-005 npm test` for an explicit sample subset.
 The runner freezes the requested set; absent or excluded IDs block the run. Scope layers need
 the documented opt-in flags. Only supported wrapper options are accepted, so an override cannot
