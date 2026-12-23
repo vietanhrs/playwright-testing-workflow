@@ -14,6 +14,14 @@ use these same seven stages.
 | 6. Preflight and execution | Nonempty exact TC scope, environment checks, structured argv, timeout, fail-fast execution, fresh run identity | Verify readiness, accounts, data and authorization for target; report blockers rather than weakening tests |
 | 7. Result verification | Scope/count/status reconciliation, process-exit check, input/artifact fingerprints and immutable run evidence | Explain boundary, unrun scope, defect classification and next owner; retain earlier attempts |
 
+## First-input authoring checks
+
+The optional [authoring procedure](GHERKIN-AUTHORING.md) produces Gherkin before stage 1.
+`npm run gherkin:check` runs source-only validators without needing step definitions or a browser.
+Scripts check structure and references; AI review checks fidelity to supplied behavior. A human
+resolves missing/conflicting intent or performs the review directly. No script proves semantic
+correctness, and clear supplied behavior does not need an additional blanket human sign-off.
+
 ## Commands
 
 ```bash

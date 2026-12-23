@@ -15,7 +15,10 @@ Dispatch [intake](../testing/bdd-spec-analyst/SKILL.md),
 [independent review](../testing/bdd-reviewer/SKILL.md), and
 [execution/result verification](../testing/bdd-runner/SKILL.md) in that order.
 
-Existing Gherkin is the first input. Preserve its meaning and stable IDs; unresolved expectations
+Gherkin is the first automation input. If only behavior notes or acceptance criteria are supplied,
+first use [feature-writer author mode](../testing/bdd-feature-writer/SKILL.md) and
+[the first-input guide](../../../docs/GHERKIN-AUTHORING.md). Validate those inputs with
+`npm run gherkin:check`, then dispatch the existing stages. Preserve its meaning and stable IDs; unresolved expectations
 remain owner decisions. Adopt relevant API/selector contracts without adding upstream BRD/SRS,
 UX, Storybook or API-design stages. Use [templates](../../../.prompts/tasks/feature-workflow/CATALOG.md)
 for artifacts that the selected scope actually needs.

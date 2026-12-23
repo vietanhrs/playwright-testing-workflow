@@ -1,5 +1,6 @@
 # Documentation index
 
+- [Write first Gherkin inputs](GHERKIN-AUTHORING.md)
 - [Workflow, diagram and stage table](../.prompts/tasks/feature-workflow/README.md)
 - [Adoption](ADOPTION.md), [project binding](PROJECT.md), [environment binding](ARCHITECTURE.md)
 - [Verification mechanics](VERIFICATION.md), [flow overview](SDLC_OVERVIEW.md)
@@ -8,5 +9,5 @@
 - [Worked example](example/README.md), [runtime commands](../tests/e2e/README.md)
 - [Migration inventory and source limits](MIGRATION-INVENTORY.md)
 
-Start with existing Gherkin. Business requirements and design-authoring artifacts are outside
+Start with Gherkin; the authoring guide helps create it from supplied behavior when needed. Business requirements and design-authoring artifacts are outside
 this scaffold; existing contracts remain useful supporting inputs.

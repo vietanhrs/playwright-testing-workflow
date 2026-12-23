@@ -11,6 +11,7 @@ Validate syntax, duplicate IDs, scope, unresolved placeholders, metadata and ref
 contracts. Preserve supplied tags/IDs where compatible and document any migration mapping.
 Optional supplemental oracle references must resolve and support the assertion.
 
+Use `npm run gherkin:check` from the repository root for source-only validation.
 Input validation may run before step bindings exist; record binding work as pending. Full
 generation/type checks follow implementation. Handoff validated scenarios and unresolved
 questions to [stage 3](step-03-step-implementation.md).

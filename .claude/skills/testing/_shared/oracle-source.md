@@ -1,15 +1,22 @@
 # Verify the expected-result source
 
-Classify the source of each asserted outcome. Open the cited scenario, Examples row or supplemental contract; do not trust the presence of a citation alone.
+Classify the source of each asserted outcome. For first-input authoring, compare the draft
+with the supplied behavior or acceptance notes. For automation, open the scenario, Examples
+row and applicable supplemental contract; do not trust the presence of a citation alone.
 
 | Class | Meaning | Treatment |
 |---|---|---|
-| `scenario` | The supplied Given/When/Then and Examples state the outcome | Primary oracle; preserve its original intent through normalization and implementation |
+| `behavior` | The user supplies intended behavior, acceptance notes or an explicit decision | Authoring authority; translate it faithfully into Gherkin and retain the original reference |
+| `scenario` | Given/When/Then and Examples state the supplied or faithfully authored outcome | Automation oracle; preserve intent through normalization and implementation |
 | `contract` | An applicable API, selector or other supplied contract states the additional expectation | Check the actual operation/section and applicability to the scenario |
 | `requirement` | An optional approved requirement states the additional expectation | Verify the source actually defines that outcome; it is not a mandatory input category |
 | `pending` | An unresolved decision or proposed scenario chooses no settled answer | Keep outside executable acceptance claims until resolved; report affected IDs explicitly |
 | `as-built` | Code, a response, a screenshot or an old run supplies the expected result | Observation only; do not promote it to an acceptance oracle |
-| `none` | No supplied scenario or valid supplemental source supports the assertion | Missing oracle; return the affected assertion for clarification |
+| `none` | No supplied behavior, scenario or valid supplemental source supports the assertion | Missing oracle; return the affected assertion for clarification |
+
+An AI-authored scenario does not independently validate an outcome invented during authoring.
+Review new Gherkin against the original behavior notes; clear intent needs no additional blanket
+human approval, while unresolved choices remain owner decisions.
 
 A self-citation is optional: the supplied scenario itself is enough when its expected outcome is explicit. Intake records its source revision/content identity. Test code must not redefine its meaning. When `# oracle:` is supplied, compare its exact quote and anchor with the actual source and the Then it supports.
 

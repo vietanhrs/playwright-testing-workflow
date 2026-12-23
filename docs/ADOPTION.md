@@ -2,7 +2,8 @@
 
 1. Inspect the target repository instructions, existing testing setup and local changes. Merge
    only needed workflow/harness resources; preserve the target package manager and configuration.
-2. Supply the existing Gherkin files. Record source revision and scope in [PROJECT.md](PROJECT.md).
+2. Supply existing Gherkin or [write the first inputs](GHERKIN-AUTHORING.md) from known behavior.
+   Run `npm run gherkin:check` for input-only validation. Record source revision and scope in [PROJECT.md](PROJECT.md).
    Keep expected outcomes intact; use scenario-owner decisions for ambiguities.
 3. Adopt the five agent roles, six skill entrypoints, shared rules, relevant templates and
    their linked resources. Agents are optional; the same procedure can be followed manually.

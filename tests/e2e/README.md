@@ -1,6 +1,8 @@
 # Gherkin and Playwright harness
 
-The first input is a supplied `.feature` file. Its Given/When/Then steps and Examples define
+The first input is a supplied `.feature` file. To write it from behavior or acceptance notes,
+use [the authoring guide](../../docs/GHERKIN-AUTHORING.md). Root `npm run gherkin:check` validates
+source inputs before step implementations exist. Its Given/When/Then steps and Examples define
 expected behavior. BRD, SRS, UX documents and Storybook are not prerequisites. Existing API
 contracts and selector bindings support only the assertions that depend on them.
 

@@ -2,7 +2,8 @@
 
 Project: {project} · Scope: {feature/TC IDs} · Responsible owner: {role}
 
-Optional coordination manifest for existing scenarios and their automation. Copy to
+Optional coordination manifest for scenarios and their automation. Use
+[the first-input guide](../../../docs/GHERKIN-AUTHORING.md) when scenarios still need authoring. Copy to
 `docs/{project}/epics/{epic}/index.md`. This does not create an upstream business/design workflow.
 
 ## Rows

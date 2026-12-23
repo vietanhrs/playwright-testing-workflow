@@ -1,6 +1,8 @@
 # Independent test review
 
-Review the supplied scenario baseline, normalized features and test implementation independently. Write findings only. Do not run an authoring fix in the same reviewer pass or silently update expected values from browser results.
+Review the supplied scenario baseline, normalized features and test implementation independently.
+For newly authored first inputs, also compare the scenarios with the original behavior/acceptance notes
+and explicit owner decisions. The author's generated wording cannot independently justify a new rule. Write findings only. Do not run an authoring fix in the same reviewer pass or silently update expected values from browser results.
 
 ## Inventory and coverage
 

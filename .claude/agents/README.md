@@ -1,11 +1,11 @@
 # Testing agent roles
 
-The first input is supplied Gherkin. These five optional AI roles carry it to verified browser-test results; installing packages does not dispatch agents.
+The first automation input is Gherkin. These five optional AI roles carry it to verified browser-test results; installing packages does not dispatch agents. The feature writer can also [author the first inputs](../../docs/GHERKIN-AUTHORING.md) from supplied behavior before intake.
 
 | Agent | Responsibility | Writes |
 |---|---|---|
 | [bdd-spec-analyst](bdd-spec-analyst.md) | Inspect scenario intent, scope, ambiguity and test prerequisites | Intake charter, scenario decisions and risk notes |
-| [bdd-feature-writer](bdd-feature-writer.md) | Normalize supplied scenarios and validate their inventory without changing expected behavior | Gherkin metadata/format, scenario maps and scoped risk links |
+| [bdd-feature-writer](bdd-feature-writer.md) | Author initial scenarios from supplied behavior, or normalize existing scenarios without changing meaning | Gherkin, metadata/format, scenario maps and scoped risk links |
 | [bdd-step-writer](bdd-step-writer.md) | Bind scenarios to TypeScript steps, fixtures and Playwright Page Objects | Test implementation and generated vocabulary |
 | [bdd-reviewer](bdd-reviewer.md) | Independently verify scenario coverage, expected results and implementation | Review findings only |
 | [bdd-runner](bdd-runner.md) | Preflight, execute exact scope, triage and retain fresh evidence | Ignored execution results and history |

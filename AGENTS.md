@@ -1,7 +1,8 @@
 # Agent instructions
 
 This repository starts with existing Gherkin scenarios and ends with verified Playwright
-execution evidence. Read [README.md](README.md), [the workflow](.prompts/tasks/feature-workflow/README.md),
+execution evidence. The existing feature-writer also supports [first-input authoring](docs/GHERKIN-AUTHORING.md)
+from supplied behavior before those stages. Read [README.md](README.md), [the workflow](.prompts/tasks/feature-workflow/README.md),
 and [project conventions](.claude/skills/testing/_shared/project-conventions.md).
 
 - Keep reusable instructions and examples generic and English. Preserve the adopting project's domain terminology in its own artifacts.

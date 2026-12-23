@@ -2,7 +2,9 @@
 
 Owner: [bdd-spec-analyst](../../../.claude/agents/bdd-spec-analyst.md).
 
-Read the supplied feature files and their revision. Resolve project/feature scope, selected TC
+Read the supplied feature files and their revision. Newly authored inputs include their source
+behavior/acceptance notes and unresolved decisions. If only those notes exist, prepare Gherkin
+with [the authoring guide](../../../docs/GHERKIN-AUTHORING.md) before intake. Resolve project/feature scope, selected TC
 IDs, actor/session needs, browser matrix, environment, test data and supporting contracts.
 Record the original outcomes before normalization. Preserve existing IDs and tag exclusions
 with reasons; do not silently reduce the requested scope.

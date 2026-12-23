@@ -1,11 +1,14 @@
 # Gherkin to verified e2e results
 
-The first input is an existing `.feature` file. Preserve its intended Given/When/Then behavior
+The first automation input is a `.feature` file. If it has not been written, use the optional
+[first-input authoring guide](../../../docs/GHERKIN-AUTHORING.md) and `bdd-feature-writer` in author mode
+to express supplied behavior as Gherkin first. Preserve its intended Given/When/Then behavior
 through normalization, implementation, review and execution. Resolve unclear outcomes with the
 scenario owner instead of creating a new requirements-authoring workflow.
 
 ```mermaid
 flowchart TD
+    P["Optional input preparation: author Gherkin from supplied behavior"] --> A
     A["1. Gherkin intake and scope"] --> B["2. Scenario validation and normalization"]
     B --> C["3. TypeScript steps, fixtures and Page Objects"]
     C --> D["4. Validate bindings and generate scenario-to-test map"]
@@ -33,7 +36,8 @@ flowchart TD
 | 6. Preflight and scoped Playwright execution | `bdd-runner`; [06](step-06-test-execution.md) | Checked environment, exact selected scope, bounded command, fresh report and process status |
 | 7. Verify result, evidence and gate report | Reporter, verifier and `bdd-runner`; [07](step-07-results-and-evidence.md) | Reconciled counts, provenance, artifact references, strict verdict, triage and optional history |
 
-The diagram and table have the same seven stages. Each numbered instruction file implements
+The diagram and table have the same seven automation stages. The unnumbered preparation node
+helps write their first input and is unnecessary when scenarios already exist. Each numbered instruction file implements
 its matching stage. The optional API and selector inputs are supporting contracts, not extra
 authoring stages. Existing Storybook stories may clarify a selector/state; a preview check
 never substitutes for running the application.

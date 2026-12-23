@@ -6,6 +6,9 @@ who does the work and how. Runtime commands are in the [harness guide](../../../
 
 ## Templates
 
+- [Gherkin scenario template](assets/scenario-template.feature)
+- [Gherkin Scenario Outline template](assets/scenario-outline-template.feature)
+
 - [api contract template](assets/api-contract-template.md)
 - [bug report template](assets/bug-report-template.md)
 - [charter template](assets/charter-template.md)
@@ -20,6 +23,9 @@ who does the work and how. Runtime commands are in the [harness guide](../../../
 - [Structured verification commands](assets/verification-commands.example.json)
 
 ## References
+
+- [Write the first Gherkin inputs](../../../docs/GHERKIN-AUTHORING.md)
+- [Canonical Gherkin format and rules](../../../.claude/skills/testing/_shared/gherkin-style.md)
 
 - [api contract guide](references/api-contract-guide.md)
 - [coverage guide](references/coverage-guide.md)

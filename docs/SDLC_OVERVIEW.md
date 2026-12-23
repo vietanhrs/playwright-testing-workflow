@@ -5,8 +5,8 @@ Page Objects → binding checks and scenario-to-test mapping → independent BDD
 Playwright execution → verified evidence and result. The authoritative
 [diagram and matching table](../.prompts/tasks/feature-workflow/README.md) include every stage.
 
-The feature writer normalizes supplied scenarios; it does not derive them from a mandatory
-BRD/SRS. Existing API and selector contracts feed implementation and review. Business/design
+The feature writer supports optional [authoring of first inputs](GHERKIN-AUTHORING.md) from supplied
+behavior/acceptance notes, and normalization of existing scenarios. Neither mode requires a BRD/SRS. Existing API and selector contracts feed implementation and review. Business/design
 authoring and application delivery remain outside this repository.
 
 Coverage, review, and execution answer different questions: whether cases have bindings,

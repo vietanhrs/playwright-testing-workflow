@@ -17,7 +17,8 @@
     "coverage": "npm --prefix tests/e2e run gen:coverage --",
     "report:history": "npm --prefix tests/e2e run report:history --",
     "verify:result": "npm --prefix tests/e2e run verify:result --",
-    "verify:commands": "npm --prefix tests/e2e run verify:commands --"
+    "verify:commands": "npm --prefix tests/e2e run verify:commands --",
+    "gherkin:check": "npm --prefix tests/e2e run validate:tcid && npm --prefix tests/e2e run validate:feature"
   },
   "workspaces": [
     "tests/e2e"

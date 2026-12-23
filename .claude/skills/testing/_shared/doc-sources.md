@@ -1,18 +1,31 @@
 # Scenario inputs and supporting context
 
-The supplied Gherkin is the first input and the primary behavioral contract for this workflow. Its Given/When/Then steps and Examples rows define preconditions, actions and expected outcomes. No BRD, SRS, UX document, Storybook preview or upstream approval artifact is required to start.
+The seven-stage automation workflow takes Gherkin as its first input. If it does not exist,
+[author mode](../bdd-feature-writer/write-first-input.md) prepares feature files from supplied
+behavior, user stories, acceptance notes or owner decisions. No BRD, SRS, UX document,
+Storybook preview or upstream approval artifact is required for either path.
 
 | Input | Use |
 |---|---|
-| Supplied `.feature` files or pasted Gherkin | Primary expected behavior and requested scenario inventory |
-| Intake charter | Selected TC IDs, source revision, assumptions, dependencies and unresolved decisions |
+| Supplied behavior, user story, acceptance notes or owner decision | Authority for writing the first scenarios; preserve original outcomes, actors, values and scope |
+| Supplied `.feature` files or pasted Gherkin | Expected behavior and requested inventory for normalization and automation |
+| Intake charter | Selected TC IDs, original source revision/reference, assumptions, dependencies and unresolved decisions |
 | Existing API contract | Request/response, operation, status and schema assertions when the scenario exercises that interface |
 | Selector/accessibility documentation | Locator binding; existing accessible roles/labels may also be discovered in the application |
 | Existing requirement/design documents | Optional corroboration or clarification when supplied or relevant |
 | Application code, browser observations and previous runs | Locate controls, understand plumbing and diagnose actual results; never replace the expected result |
 
-Preserve supplied scenarios when importing them. Record source paths/revision or an immutable intake copy for pasted input, plus any normalization changes. A new expected outcome needs an explicit source or owner decision before it becomes executable. Conflicting scenario and contract expectations remain a decision; do not silently choose whichever matches the implementation.
+Preserve supplied scenarios when importing them. For new scenarios, retain the original request
+or notes reference in the handoff/intake record so review can compare intent with the authored
+Gherkin. Use source paths/revisions or a recorded original for pasted input; do not fabricate
+citations or introduce a new document ceremony merely to hold a simple request.
 
-An absent value becomes a precise question only when it affects an in-scope assertion or setup. Missing broad product documentation is not itself a testing defect. Storybook, when available, is supporting preview context; it does not establish that a live backend works.
+Clear supplied behavior can be authored without another universal approval step. A missing
+expected outcome, policy or limit becomes a precise owner question. An AI-generated scenario
+cannot turn its own unsupported guess into a requirement. Conflicting scenario and contract
+expectations remain a decision; do not silently choose whichever matches the implementation.
 
-Use [oracle review](oracle-source.md) to classify citations and [Gherkin style](gherkin-style.md) for optional source metadata. A generic testing convention may suggest a question or test technique; it cannot supply a missing business rule.
+Missing broad product documentation is not itself a testing defect. Existing Storybook is
+supporting preview context; it does not establish that a live backend works. Read
+[oracle review](oracle-source.md) and [Gherkin format](gherkin-style.md). Testing conventions
+may suggest questions and techniques; they cannot supply missing business rules.

@@ -4,7 +4,7 @@
 |---|---|
 | [feature-workflow](feature-workflow/SKILL.md) | Coordinate the seven stages from supplied Gherkin through verified results |
 | [bdd-spec-analyst](testing/bdd-spec-analyst/SKILL.md) | Intake scenario scope, testability, supporting inputs, risks and decisions |
-| [bdd-feature-writer](testing/bdd-feature-writer/SKILL.md) | Normalize supplied Gherkin without changing expected behavior |
+| [bdd-feature-writer](testing/bdd-feature-writer/SKILL.md) | Author first Gherkin inputs from supplied behavior, or normalize existing scenarios |
 | [bdd-step-writer](testing/bdd-step-writer/SKILL.md) | Implement steps, Page Objects and isolated fixtures |
 | [bdd-reviewer](testing/bdd-reviewer/SKILL.md) | Independently review scope, oracles, assertions and test implementation |
 | [bdd-runner](testing/bdd-runner/SKILL.md) | Preflight, execute selected cases, verify strict gates and preserve evidence |

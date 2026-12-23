@@ -3,9 +3,11 @@
 A generic English scaffold that turns **existing Gherkin scenarios into reviewed Playwright
 e2e automation and verified test results**. It includes five agent roles, testing skills,
 templates, executable guardrails, scenario-to-test mapping, and a runnable application example.
+Need to create those first scenarios? Start with [Gherkin authoring](docs/GHERKIN-AUTHORING.md).
 
 ```mermaid
 flowchart TD
+    P["Optional input preparation: author Gherkin from supplied behavior"] --> A
     A["1. Gherkin intake and scope"] --> B["2. Scenario validation and normalization"]
     B --> C["3. TypeScript steps, fixtures and Page Objects"]
     C --> D["4. Validate bindings and generate scenario-to-test map"]
@@ -52,7 +54,8 @@ the local API. Reports live under ignored `tests/e2e/reports/`. See the
 
 1. Read [adoption](docs/ADOPTION.md), then bind the target in [project context](docs/PROJECT.md)
    and [environment context](docs/ARCHITECTURE.md).
-2. Supply existing `.feature` files. Preserve intended outcomes and assign stable TC IDs.
+2. Supply `.feature` files, or [author the first inputs](docs/GHERKIN-AUTHORING.md) from known behavior.
+   Validate their format with `npm run gherkin:check` before implementing steps.
 3. Follow the seven stages, implementing steps and Page Objects for the existing application.
 4. Run the declared scope and verify results before reporting acceptance.
 

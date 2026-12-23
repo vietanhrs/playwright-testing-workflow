@@ -5,7 +5,7 @@ Status: TEMPLATE. Fill during adoption; the bundled `example` is synthetic.
 | Field | Supply |
 |---|---|
 | Project slug | Lowercase slug shared by documentation and test folders |
-| First input | Existing `.feature` files, revision, selected TC IDs and scenario owner |
+| First input | Existing or newly authored `.feature` files, source behavior/revision, selected TC IDs and scenario owner |
 | Scope | Features, roles, browser matrix, selected Examples and exclusions |
 | Expected behavior | Given/When/Then and Examples; optional explicit oracle references |
 | Supporting contracts | Applicable API definition and selector mapping; version or content identity |

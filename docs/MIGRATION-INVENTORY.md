@@ -22,8 +22,8 @@ The scaffold has no runtime dependency on that external repository.
 
 | Area | Maintained behavior |
 |---|---|
-| Entry | Supplied Gherkin; clear Then outcomes and stable TC/Examples IDs |
-| Agents | Intake analyst, scenario normalizer, step writer, independent reviewer, runner |
+| Entry | Supplied Gherkin, with optional first-input authoring from behavior notes; clear Then outcomes and stable TC/Examples IDs |
+| Agents | Intake analyst, scenario author/normalizer, step writer, independent reviewer, runner |
 | Skills and rules | Explicit operating scope, oracle evidence, honest blockers, no fake pass/finding |
 | Supporting inputs | Existing API and selector contracts; optional existing design context |
 | Traceability | Scenario-to-test map and structural binding coverage; no mandatory SRS parser |
