@@ -30,6 +30,24 @@ stages and identifies every owner, artifact and verification gate. Gherkin is th
 Existing API/selector contracts support implementation where needed. Creating BRD/SRS, UX,
 screen designs, Storybook, API designs, or application code is outside the workflow.
 
+## Verification by step
+
+| Step | Code/script verification | AI verification | Human verification |
+|---|---|---|---|
+| Optional Gherkin authoring | [Check IDs](tests/e2e/scripts/validate-tcid.ts) and [validate features](tests/e2e/scripts/validate-feature.ts) before step definitions exist. | Compare scenarios and Examples with the original behavior notes. | Resolve unclear or conflicting expectations. |
+| 1. Gherkin intake and scope | [Inventory scenarios and Examples rows](tests/e2e/scripts/lib/features.ts) and [detect duplicate IDs](tests/e2e/scripts/validate-tcid.ts). | Compare the inventory with requested cases, roles and dependencies. | Clarify scope or exclusions when needed. |
+| 2. Scenario validation and normalization | [Validate Gherkin](tests/e2e/scripts/validate-feature.ts) against [tag, outcome and contract rules](tests/e2e/scripts/lib/features.ts). | Check that normalization preserves actors, data, branches and expected outcomes. | Decide unresolved behavior or contract conflicts. |
+| 3. TypeScript steps, fixtures and Page Objects | [Type-check the suite](tests/e2e/package.json) and [scan step definitions](tests/e2e/scripts/validate-steps.ts) for duplicates, fixed waits, skips and suppressed assertions. | Inspect assertions, locators, fixture isolation and mock fidelity. | Review implementation when needed. |
+| 4. Validate bindings and generate scenario-to-test map | [Map steps to cases](tests/e2e/scripts/gen-tc-map.ts) and [fail on binding gaps](tests/e2e/scripts/gen-coverage.ts) with `--require-complete`. | Reconcile the map with requested cases and check what each binding actually proves. | Review coverage gaps or disputed exclusions. |
+| 5. Independent BDD review | Rerun [static checks and BDD generation](tests/e2e/package.json) and [check binding coverage](tests/e2e/scripts/lib/coverage.ts). | An independent reviewer compares each Then with its assertion and records PASS, CHANGES-REQUESTED or BLOCKED. | Can perform the independent review or resolve disputed findings. |
+| 6. Preflight and scoped Playwright execution | [Check target and select cases](tests/e2e/scripts/run.ts), [freeze run inputs](tests/e2e/scripts/lib/provenance.ts) and [enforce timeouts and fail-fast execution](tests/e2e/scripts/lib/verification.ts). | Confirm review still applies, check roles and data, and verify live or mocked dependencies. | Resolve access or environment blockers when needed. |
+| 7. Verify result, evidence and gate report | [Evaluate attempts and scope](tests/e2e/src/support/gate.ts), [verify results](tests/e2e/scripts/verify-result.ts) and [reconcile commands, exit codes and evidence](tests/e2e/scripts/lib/result-verification.ts). | Classify failures and explain what ran, what failed and what remains untested. | Resolve disputed findings or decide follow-up actions. |
+
+**Step 5 is a procedural gate.** The workflow requires an independent review PASS before
+execution. The [runner](tests/e2e/scripts/run.ts) can start without reading the review report.
+Its input checks begin at run start. A reviewer must confirm that the selected scenarios and
+test code still match the reviewed revision.
+
 ## Run the example
 
 Requires Node.js 22.12+ and npm. The local sample uses synthetic data and needs no account.
